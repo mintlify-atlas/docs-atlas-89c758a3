@@ -1,0 +1,192 @@
+---
+title: "Awards and morale"
+description: "How the awards system, unit morale, fatigue, turnover and retention, random dependents, and random personalities work in MekHQ."
+---
+
+Keeping your unit motivated and intact is as important as winning battles. MekHQ models personnel satisfaction, recognition, and cohesion through a suite of interconnected systems: awards, morale, fatigue, and turnover. This page explains how each system works and how they interact.
+
+## Awards system
+
+Awards are formal recognitions given to personnel for service, valor, or specific accomplishments. Each award is defined in an award set (an XML data file) and can include medals, ribbons, miscellaneous items, and associated bonuses.
+
+### Award properties
+
+Each award has:
+
+- **Name and description** — displayed in the person's award record
+- **Group** — the organizational category the award belongs to
+- **Medal, ribbon, or misc** — visual representation used in the personnel portrait display
+- **XP bonus** — experience points granted upon receiving the award
+- **Edge bonus** — Edge points granted upon receiving the award
+- **Stackable** — whether the award can be received multiple times (with a maximum quantity)
+
+### Manual awards
+
+Awards can be granted manually at any time by a GM or player:
+
+1. Open a personnel file.
+2. Navigate to the **Awards** tab.
+3. Click **Add Award** and select from the available award sets.
+4. Confirm — the award is recorded with the current campaign date.
+
+### Automatic awards
+
+When the automatic awards system is enabled (in **Campaign Options → Personnel → Awards**), MekHQ evaluates each scenario result and grants qualifying awards automatically. Conditions for automatic awards include:
+
+<AccordionGroup>
+  <Accordion title="Kill-based awards">
+    Granted for destroying enemy units in combat. Thresholds can be set per award (e.g., first kill, five kills, twenty kills). The system tracks cumulative and per-scenario kill counts.
+  </Accordion>
+  <Accordion title="Scenario completion awards">
+    Granted for participating in or completing scenarios, regardless of outcome. Useful for campaign medals that recognize service over time.
+  </Accordion>
+  <Accordion title="Time in service awards">
+    Granted for length of service with the unit. Awards are evaluated when time milestones are reached (e.g., one year, five years of active service).
+  </Accordion>
+  <Accordion title="Mission awards">
+    Granted for completing contracts or reaching milestones within a contract. Contract type and outcome may factor into eligibility.
+  </Accordion>
+  <Accordion title="Skill-based awards">
+    Granted when a personnel member achieves a target skill level. Useful for recognizing mastery in a specific discipline.
+  </Accordion>
+</AccordionGroup>
+
+### Award categories
+
+Awards are organized into sets and groups. The default installation includes sets representing various factions and mercenary traditions. Custom award sets can be created as XML files and placed in the `data/universe/awards/` directory.
+
+| Category | Examples |
+|---|---|
+| **Combat medals** | Valor in combat, confirmed kills, unit citations |
+| **Service ribbons** | Campaign participation, years of service, theater ribbons |
+| **Commendations** | Administrative excellence, medical service, leadership recognition |
+| **Special awards** | Unique awards tied to specific story events or campaign milestones |
+
+## Morale system
+
+Unit morale represents the overall psychological state of your mercenary force. High morale keeps personnel performing at their best and reduces the risk of turnover. Low morale can accelerate resignations, defections, and reduce combat effectiveness.
+
+Morale is tracked as a unit-wide value and can be viewed on the main campaign overview.
+
+### Factors affecting morale
+
+<CardGroup cols={2}>
+  <Card title="Casualties and losses" icon="skull">
+    Personnel deaths and serious injuries reduce morale, especially when popular or senior members are lost.
+  </Card>
+  <Card title="Contract outcomes" icon="file-contract">
+    Completing contracts successfully boosts morale. Failures, especially with heavy losses, reduce it.
+  </Card>
+  <Card title="Pay and financial health" icon="coins">
+    Regular, on-time pay maintains morale. Late payments or payroll shortfalls cause significant morale drops.
+  </Card>
+  <Card title="Leadership" icon="star">
+    A commander with strong Leadership skill applies a positive modifier to unit morale checks.
+  </Card>
+  <Card title="Awards and recognition" icon="award">
+    Receiving awards contributes positively to individual and unit morale.
+  </Card>
+  <Card title="Fatigue levels" icon="person-walking-arrow-right">
+    High accumulated fatigue is a significant morale penalty. Rest and recovery improve both.
+  </Card>
+</CardGroup>
+
+## Fatigue
+
+Fatigue is a per-person resource that accumulates during sustained operations and reduces over time during rest. It is part of the Turnover and Retention module and must be enabled in Campaign Options.
+
+### How fatigue accumulates
+
+- Personnel accumulate fatigue during active deployment, particularly in AtB and StratCon contracts.
+- Continuous combat operations without adequate rest drive fatigue higher.
+- Field kitchens mounted on unit vehicles can slow fatigue accumulation for deployed forces by providing morale support.
+
+### Fatigue recovery
+
+- Fatigue recovers at a base rate of 1 point per day during non-deployment periods.
+- Rest periods (no active contract, garrison duty) allow faster recovery.
+- Personnel on leave recover fatigue faster than those on active deployment.
+
+### Effects of high fatigue
+
+High fatigue levels affect personnel in several ways:
+
+- Increased probability of triggering a turnover roll
+- Negative modifiers to morale checks
+- Potential for forced leave or medical complications at extreme levels
+
+<Tip>
+Rotating personnel through leave periods and avoiding continuous back-to-back contracts is the most effective way to manage unit fatigue.
+</Tip>
+
+## Turnover and retention
+
+The Turnover and Retention module simulates personnel deciding to leave the unit. When enabled, MekHQ periodically rolls to determine whether each personnel member stays or departs.
+
+### Turnover roll triggers
+
+Turnover rolls are evaluated based on the configured frequency (weekly, monthly, or at contract end). Factors that influence the roll include:
+
+| Factor | Direction |
+|---|---|
+| High morale | Reduces turnover probability |
+| High fatigue | Increases turnover probability |
+| Recent casualties | Increases turnover probability |
+| Competitive salary | Reduces turnover probability |
+| Poor contract outcomes | Increases turnover probability |
+| Length of service | Mixed; long-serving members may have stronger loyalty or seek retirement |
+| HR administrator present | Reduces turnover probability |
+
+### Retirement age
+
+Personnel who reach retirement age (default: 50 years old) become eligible for retirement rolls. Older personnel have an increasing base probability of choosing to retire.
+
+### Payout on departure
+
+When a person departs through the retirement system, they may be owed a separation payout. The payout calculation considers years of service, rank, and whether the departure occurs mid-contract. Breaking a contract early increases the payout due to the unit.
+
+### Defection
+
+In some circumstances, personnel may defect rather than retire. Defection results in no payout and may trigger other consequences depending on your campaign settings. Personnel with high fatigue, low morale, or specific personality traits are more susceptible to defection.
+
+## Random dependents
+
+When the random dependents system is enabled, some personnel have family members (dependents) associated with them. Dependents:
+
+- Are tracked in the personnel system as Dependent-role members
+- Can be affected by campaign events
+- May influence personnel morale and turnover probability
+- Represent spouses, children, or other family members
+
+The number and type of dependents generated is configurable in Campaign Options.
+
+## Random personalities
+
+When the random personalities system is enabled, personnel are generated with personality traits that influence how they interact with the unit and respond to events. Personality dimensions include:
+
+- **Aggression** — affects how the character behaves in conflict situations and some event outcomes
+- **Reasoning** — influences learning rate and decision-making in certain events
+- **Other traits** — additional personality dimensions influence relationships, morale sensitivity, and special event triggers
+
+Personalities are displayed in the personnel file and are referenced in certain campaign events and story arcs.
+
+<Info>
+Random personalities are a flavor system. Their primary impact is on the narrative feel of events and on some morale and turnover modifiers. They do not directly affect skill rolls.
+</Info>
+
+## Related topics
+
+<CardGroup cols={2}>
+  <Card title="Personnel overview" icon="users" href="/guides/personnel/overview">
+    Understand personnel statuses and roles.
+  </Card>
+  <Card title="Hiring and recruitment" icon="user-plus" href="/guides/personnel/hiring-and-recruitment">
+    Replace personnel lost to turnover.
+  </Card>
+  <Card title="Skills and experience" icon="graduation-cap" href="/guides/personnel/skills-and-experience">
+    Awards can grant XP and Edge to recipients.
+  </Card>
+  <Card title="Contracts" icon="file-signature" href="/guides/missions/contracts">
+    Contract outcomes are a major driver of morale.
+  </Card>
+</CardGroup>

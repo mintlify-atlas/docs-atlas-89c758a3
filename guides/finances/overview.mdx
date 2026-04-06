@@ -1,0 +1,156 @@
+---
+title: "Finances overview"
+description: "Understand how C-Bills flow through your mercenary company — income, expenses, the transaction ledger, and daily financial processing."
+---
+
+The Finances tab is your mercenary unit's accounting office. Every C-Bill earned and spent is recorded here, giving you a full picture of your company's financial health at a glance.
+
+## C-Bills: the BattleTech currency
+
+All monetary values in MekHQ are denominated in C-Bills (Combat Bills), the dominant interstellar currency of the BattleTech universe. The `Money` class internally uses arbitrary-precision arithmetic to avoid rounding errors across large sums — important when a single BattleMech can be worth tens of millions of C-Bills.
+
+## Income sources
+
+<CardGroup cols={2}>
+  <Card title="Contract payments" icon="file-contract" href="/guides/missions/contracts">
+    Monthly disbursements from active mercenary contracts. Each contract's `getMonthlyPayOut()` is credited on the first day of every month while the contract is active.
+  </Card>
+  <Card title="Salvage sales" icon="recycle" href="/guides/units/parts-and-warehouse">
+    Equipment and units recovered from the battlefield can be sold for C-Bills. Salvage exchange transactions track what you receive versus what you hand back to the employer.
+  </Card>
+  <Card title="Asset income" icon="building-columns" href="/guides/finances/loans-and-assets">
+    Non-equipment assets such as business holdings or real estate pay out on a configurable schedule — biweekly, monthly, quarterly, semi-annually, or annually.
+  </Card>
+  <Card title="Unit and equipment sales" icon="tags" href="/guides/units/hangar">
+    Selling units or spare parts from the warehouse generates equipment sale or unit sale transactions.
+  </Card>
+</CardGroup>
+
+## Expenses
+
+<CardGroup cols={2}>
+  <Card title="Salaries" icon="money-bill-wave" href="/guides/personnel/overview">
+    Paid on the first of each month when **Pay for Salaries** is enabled. Each person earns a salary based on their rank, role, and experience level. The temporary Astech and Medic pools are also paid from this budget.
+  </Card>
+  <Card title="Maintenance" icon="wrench" href="/guides/units/maintenance-and-repairs">
+    Monthly upkeep costs for units that require maintenance and have an assigned technician. Weekly costs are multiplied by four to produce the monthly figure.
+  </Card>
+  <Card title="Overhead" icon="building" href="/campaign-setup/campaign-options">
+    A flat 5 % levy on the theoretical total payroll, representing administrative and facility costs. Enabled by the **Pay for Overhead** campaign option.
+  </Card>
+  <Card title="Peacetime operating costs" icon="gas-pump" href="/campaign-setup/campaign-options">
+    Monthly costs for spare parts, ammunition, and fuel consumed during training and standby operations. These appear as separate line items when **Show Peacetime Cost** is enabled.
+  </Card>
+  <Card title="Transportation" icon="truck" href="/guides/units/transport">
+    JumpShip and DropShip operating costs and transit fees charged when moving between systems.
+  </Card>
+  <Card title="Loan payments" icon="credit-card" href="/guides/finances/loans-and-assets">
+    Scheduled repayments on any active loans, debited automatically on each payment date.
+  </Card>
+</CardGroup>
+
+<Note>
+  Food and housing expenses can also be enabled separately in Campaign Options. Officers, enlisted, and prisoners/dependents each have distinct per-person monthly rates.
+</Note>
+
+## The transaction log
+
+Every financial movement — credit or debit — is stored as a `Transaction` with four fields:
+
+| Field | Description |
+|---|---|
+| **Type** | A `TransactionType` enum value categorising the transaction |
+| **Date** | The in-game date the transaction occurred |
+| **Amount** | Positive for credits, negative for debits |
+| **Description** | A human-readable note shown in the ledger |
+
+### Transaction types
+
+<AccordionGroup>
+  <Accordion title="Income transactions">
+    | Type | When it appears |
+    |---|---|
+    | `CONTRACT_PAYMENT` | Monthly contract disbursement |
+    | `SALVAGE` | Battlefield salvage retained by the unit |
+    | `SALVAGE_EXCHANGE` | Value of salvage traded back to an employer |
+    | `EQUIPMENT_SALE` | Parts sold from the warehouse |
+    | `UNIT_SALE` | Entire unit sold |
+    | `LOAN_PRINCIPAL` | Funds received when a loan is taken out |
+    | `BATTLE_LOSS_COMPENSATION` | BLC payments from a contract |
+    | `RANSOM` | Ransom received for a captured enemy |
+    | `BONUS_EXCHANGE` | Contract bonus paid in equipment |
+    | `WEALTH` | Background wealth sources |
+    | `STARTING_CAPITAL` | Initial funds at campaign creation |
+    | `FINANCIAL_TERM_END_CARRYOVER` | Balance rolled over at the start of a new fiscal year |
+  </Accordion>
+  <Accordion title="Expense transactions">
+    | Type | When it appears |
+    |---|---|
+    | `SALARIES` | Monthly personnel pay |
+    | `MAINTENANCE` | Monthly unit upkeep and peacetime costs |
+    | `OVERHEAD` | Administrative overhead levy |
+    | `TRANSPORTATION` | Transit and shipping fees |
+    | `EQUIPMENT_PURCHASE` | Parts bought from the market |
+    | `UNIT_PURCHASE` | Entire unit purchased |
+    | `LOAN_PAYMENT` | Scheduled loan repayment |
+    | `REPAIRS` | One-off repair costs |
+    | `MEDICAL_EXPENSES` | Hospitalisation and treatment |
+    | `RECRUITMENT` | Hiring fees for new personnel |
+    | `EDUCATION` | Academy tuition and training |
+    | `RENT` | Facility rental charges |
+    | `FINE` | Penalties and contract violations |
+    | `TAXES` | End-of-year profit tax |
+    | `THEFT` | Losses due to theft events |
+    | `RANSOM` | Ransom paid for captured personnel |
+    | `PAYOUT` | Personnel departure payouts |
+    | `CONSTRUCTION` | Infrastructure construction costs |
+    | `MISCELLANEOUS` | Catch-all for unclassified items |
+  </Accordion>
+</AccordionGroup>
+
+The Finances tab displays the ledger as a sortable table. You can edit or delete transactions in GM mode, and export the full ledger to CSV at the end of each fiscal year.
+
+## Financial report
+
+The **Financial Report** panel summarises your balance sheet in two columns: assets and liabilities.
+
+**Assets tracked:**
+
+- Cash on hand (current balance)
+- 'Mek, vehicle, Battle Armor, infantry, small craft, large craft, and ProtoMek unit values (at sell price)
+- Spare parts inventory value
+- Non-equipment asset values
+
+**Liabilities tracked:**
+
+- Remaining value of all outstanding loans
+
+**Net worth** = Total assets − Total liabilities
+
+Monthly income and expense projections are also shown, drawing from active contract payments and current payroll, maintenance, overhead, and peacetime cost calculations.
+
+## Daily financial processing
+
+Each time you advance the campaign date, `Finances.newDay()` runs the following checks in order:
+
+1. **End of fiscal year** — If today ends the configured financial year, profits are calculated, the ledger is reset with a carryover credit, and taxes are applied if enabled.
+2. **Start of month** — Contract payments are credited for all active contracts. Peacetime costs (parts, ammo, fuel), salaries, overhead, and food/housing expenses are debited.
+3. **Asset payouts** — Each asset checks whether its financial term ends today and credits its income if so.
+4. **Loan payments** — Each active loan checks whether a payment is due and attempts to debit the payment amount.
+
+<Warning>
+  If the campaign balance is insufficient to cover a required debit (salaries, loan payment, etc.), the transaction fails and an **Insufficient Funds** notice is added to the daily report. Failing to make a loan payment marks it as overdue and can lead to loan default.
+</Warning>
+
+## Starting funds and difficulty
+
+When creating a new campaign, the **Starting Capital** transaction sets the initial balance. Campaign presets and difficulty settings control how much starting money you receive and which expense categories are enabled. Disabling expense categories (salaries, maintenance, overhead) in Campaign Options reduces the financial pressure on the player.
+
+<CardGroup cols={2}>
+  <Card title="Campaign options reference" icon="sliders" href="/reference/campaign-options-reference">
+    Full list of financial toggles and settings.
+  </Card>
+  <Card title="Loans and assets" icon="landmark" href="/guides/finances/loans-and-assets">
+    Borrow C-Bills and manage non-equipment assets.
+  </Card>
+</CardGroup>

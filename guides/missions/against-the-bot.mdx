@@ -1,0 +1,143 @@
+---
+title: "Against the Bot (AtB)"
+description: "Automated campaign system that generates contracts, scenarios, and enemy forces based on tabletop BattleTech rules."
+---
+
+Against the Bot (AtB) is an automated campaign system built on the tabletop BattleTech rules published in *Campaign Operations* and *Field Manual: Mercenaries*. It handles contract generation, random scenario creation, enemy force building, and morale tracking so you can run a full mercenary campaign without manually crafting every engagement.
+
+<Info>
+AtB is the foundation that StratCon extends. You can play AtB without StratCon, but StratCon always requires AtB to be active. The two systems share contracts, morale, and enemy force generation, but StratCon replaces AtB's random scenario roll with a strategic hex-grid layer.
+</Info>
+
+## Key concepts
+
+<AccordionGroup>
+  <Accordion title="Contract generation">
+    When AtB is active, the contract market is populated automatically. Available contracts are determined by your unit's Dragoon rating, your current location on the interstellar map, the in-game date (era), and the political relationships between factions. You receive a set of contracts to choose from each time the market refreshes.
+
+    Contract types, lengths, pay multipliers, and clause percentages are all rolled against the tables from the AtB rules. Variable contract lengths can be enabled in Campaign Options to introduce additional randomization around each contract type's base duration.
+  </Accordion>
+  <Accordion title="Enemy morale">
+    Each AtB contract tracks the enemy's morale state, which shifts based on battle outcomes. Morale affects how frequently scenarios spawn and how aggressively the enemy operates.
+
+    | Morale level | Effect |
+    |---|---|
+    | **Routed** (−3) | Enemy is collapsing; crisis rolls are easy |
+    | **Critical** (−2) | Enemy is near breaking point |
+    | **Weakened** (−1) | Enemy has taken significant losses |
+    | **Stalemate** (0) | Neither side has the advantage |
+    | **Advancing** (+1) | Enemy is pushing forward |
+    | **Dominating** (+2) | Enemy has strong operational momentum |
+    | **Overwhelming** (+3) | Enemy is crushing all resistance |
+
+    Winning scenarios improves your position (pushes enemy morale lower). Losing scenarios worsens it. Certain morale levels trigger crisis events that can end a contract early.
+  </Accordion>
+  <Accordion title="Scenario generation">
+    Without StratCon, AtB generates scenarios through a weekly event roll. Each roll produces one of several event types depending on the contract type:
+
+    - **Bonus Roll** — a financial or logistics event rather than combat
+    - **Special Scenario** — a named scenario such as an ambush, officer duel, or Star League cache
+    - **Big Battle** — a large engagement such as a convoy attack, ally rescue, or pirate free-for-all
+    - **Special Events / Reinforcements / Logistics Failure / Treachery / Betrayal** — narrative events that may or may not involve combat
+
+    The probability of each event type varies significantly by contract type. Raid contracts have higher odds of special scenarios; garrison contracts include civil disturbance and rebellion events.
+  </Accordion>
+  <Accordion title="Enemy force generation">
+    AtB builds opposing forces using the Random Assignment Tables (RATs) from the appropriate era and faction. The OpFor skill level and equipment quality are set by your Campaign Options configuration. Enemy force BV scales relative to your deployed force BV, adjusted by your Dragoon rating (the BV floor) and the configured difficulty (the BV ceiling).
+
+    The scaled BV algorithm works as follows:
+
+    1. Your Dragoon rating sets a BV floor as a percentage (50–100%) of your primary force's BV.
+    2. Your configured skill level sets a BV ceiling (80–140%) of your primary force's BV.
+    3. Enemy lances are drawn from the RAT until the floor BV is met.
+    4. Additional lances are added probabilistically until the ceiling BV is reached.
+
+    This means stronger units face proportionally stronger opposition, while inexperienced or small units get a relative break.
+  </Accordion>
+  <Accordion title="Retirement rolls and contract negotiation">
+    At contract end, personnel may choose to leave the unit. AtB models this through retirement rolls influenced by factors such as contract outcome, morale, pay relative to expectations, and individual personnel loyalty. The **Turnover and Retention** system in Campaign Options controls how aggressively this is simulated.
+
+    Between contracts, you can negotiate the clauses on new contracts. AtB constrains the available negotiation range based on your Dragoon rating — higher-rated units can negotiate better salvage rights, command autonomy, and support percentages.
+  </Accordion>
+</AccordionGroup>
+
+## AtB vs StratCon
+
+| Feature | AtB only | AtB + StratCon |
+|---|---|---|
+| Contract generation | Automatic | Automatic (same system) |
+| Scenario generation | Weekly random roll | Hex-grid strategic layer |
+| Enemy morale | Tracked | Tracked |
+| Map navigation | None | Planetary hex grid with scouting |
+| Facilities | None | Allied and enemy facilities on track |
+| Strategic objectives | None | Per-contract objectives |
+| Scenario modifiers | Limited | Full modifier system |
+| Deployment control | TO&E tab | Right-click on StratCon hex |
+
+When StratCon is enabled, the random weekly scenario roll is replaced entirely. Set **Battle Intensity** to 0 on the AtB tab in Campaign Options to avoid duplicate scenario generation from both systems.
+
+## Setting up AtB
+
+<Steps>
+  <Step title="Create a campaign with an AtB preset">
+    Start a new campaign and select one of the AtB or StratCon presets from the preset selector. Presets configure the most important AtB options automatically. See the [presets guide](/campaign-setup/presets) for details.
+  </Step>
+  <Step title="Review the AtB tab in Campaign Options">
+    Open **Manage Campaign → Campaign Options** and navigate to the **Against the Bot** tab. Key settings to review:
+
+    - **Skill level** — sets the OpFor BV ceiling percentage (Ultra-Green = 80%, Regular = 100%, Elite = 120%, Legendary = 140%)
+    - **Battle intensity** — how many scenarios per week AtB rolls for without StratCon; set to 0 if using StratCon
+    - **Use variable contract lengths** — randomizes contract durations around the base value for each contract type
+    - **Dragoon rating method** — CamOps or FMM rating system affects the BV floor calculation
+  </Step>
+  <Step title="Configure scenario options">
+    Still on the AtB tab, review the scenario generation options. When StratCon is active, most of these options (chance of battle by role, double enemy vehicles, allow enemy VTOL/aeros/turrets, DropShip use) have no effect and can be ignored.
+  </Step>
+  <Step title="Generate a unit and find a contract">
+    Use the **Company Generator** (Manage Campaign → Company Generator) to create a starting force, then open the **Contract Market** to browse available contracts. Accept one and travel to the contract location.
+  </Step>
+  <Step title="Assign roles to your lances">
+    When you arrive, go to the **Briefing** tab and assign combat roles to your lances. Lance roles affect what scenarios you draw into and how reinforcements work in StratCon.
+  </Step>
+</Steps>
+
+## Battle intensity
+
+Battle intensity controls how many scenario rolls AtB makes per week when StratCon is not active. Higher values produce more frequent combat:
+
+- **0** — no random AtB scenarios generated (use this with StratCon)
+- **1–3** — low to moderate tempo
+- **4+** — high tempo with multiple engagements per week
+
+The frequency also depends on the contract type's operations tempo multiplier. Guerrilla Warfare (2.1×) and Espionage (2.4×) contracts generate scenarios at more than twice the rate of Cadre Duty (0.8×).
+
+## Enemy force composition
+
+OpFor is drawn from faction-appropriate RATs for the current in-game year. The types of units that appear depend on the enemy faction's historical equipment access for that era:
+
+- Inner Sphere factions in 3025 field mostly medium and heavy BattleMechs with minimal electronics
+- Clan factions field OmniMechs with superior technology but observe zellbrigen (honor duels) rules
+- Pirate forces field salvaged, mixed equipment in poor condition
+
+Units generated by AtB may include BattleMechs, vehicles, VTOLs, conventional infantry, battle armor, and aerospace fighters depending on the scenario type and any active modifiers.
+
+<Info>
+The AtB configuration is stored in `data/atbconfig.xml` and controls the underlying RAT selection tables, contract generation weights, and other parameters beyond what Campaign Options exposes. Advanced users can edit this file directly to customize the available tables.
+</Info>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Contracts" icon="file-signature" href="/guides/missions/contracts">
+    How contracts are structured and negotiated
+  </Card>
+  <Card title="StratCon strategic operations" icon="map" href="/guides/missions/stratcon">
+    The strategic layer that extends AtB with a hex grid
+  </Card>
+  <Card title="Scenarios and battles" icon="sword" href="/guides/missions/scenarios">
+    How individual battles are generated and resolved
+  </Card>
+  <Card title="Campaign options reference" icon="sliders" href="/reference/campaign-options-reference">
+    Full reference for all AtB campaign options
+  </Card>
+</CardGroup>

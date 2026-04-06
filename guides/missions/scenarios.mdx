@@ -1,0 +1,173 @@
+---
+title: "Scenarios and battles"
+description: "How MekHQ generates, launches, and resolves individual battles — from briefing through salvage and XP."
+---
+
+A **scenario** is a single battle within a contract. Scenarios may be generated automatically by AtB or StratCon, created manually in the Briefing Room, or triggered by specific events such as scouting an objective on the StratCon map. Each scenario has its own map type, planetary conditions, objectives, and force compositions.
+
+## Generated vs manual scenarios
+
+**Generated scenarios** are created by the AtB or StratCon engine based on the active contract type, morale level, track state, and applicable modifiers. Generated scenarios appear automatically in the **Briefing** tab.
+
+**Manual scenarios** can be added at any time from the Briefing Room. Use **Add Scenario → Generate from Template** to build a scenario from one of the built-in or custom templates, or create an entirely custom scenario with hand-configured forces and objectives.
+
+In StratCon mode, all combat scenarios appear as red icons on the hex grid. Some special legacy scenarios (Star League caches, officer duels, big battles) appear only in the Briefing tab and not on the map. These can be ignored or GM-removed if they do not fit your campaign.
+
+## Battle workflow
+
+<Steps>
+  <Step title="Review the scenario briefing">
+    Open the **Briefing** tab and select the scenario. Read the short briefing and the detailed briefing carefully. Note:
+
+    - The map type (ground, low atmosphere, space)
+    - Planetary conditions (temperature, atmosphere, weather, light, wind)
+    - Scenario objectives and what each outcome requires
+    - Whether a VP is at stake (shown in red in StratCon mode)
+    - Any active modifiers and what forces they add
+
+    In StratCon, clicking the scenario hex shows return dates for deployed units and reinforcement options.
+  </Step>
+  <Step title="Deploy your forces">
+    Assign units to the scenario from your TO&E. In StratCon, right-click the scenario hex on the map and select **Manage** to choose lances. In standard AtB, use the deployment controls in the Briefing tab.
+
+    Consider:
+    - Does your force have the right composition for the scenario objectives?
+    - Are you deploying into a scenario that requires speed, firepower, or stealth?
+    - Do you want to spend SP or VP to bring reinforcements?
+
+    Units that are still returning from a previous deployment cannot be sent.
+  </Step>
+  <Step title="Launch the battle in MegaMek">
+    Click **Start Scenario** (or the equivalent button) in the Briefing tab. MekHQ hands the scenario off to MegaMek, which opens with the configured map, planetary conditions, and both sides' forces pre-loaded.
+
+    In the MegaMek lobby, you can review force compositions, adjust bot settings, set strategic targets for allied bots, and make any last-minute changes. If the OpFor looks wrong, close MegaMek without saving and regenerate forces from the Briefing tab before relaunching.
+  </Step>
+  <Step title="Fight the battle">
+    Play out the battle in MegaMek. Keep track of scenario objectives during play — MekHQ uses the battle results file (MUL file) to determine outcomes, but some objective conditions (unit fled vs destroyed, units scanned for recon) require manual tracking.
+
+    When the battle ends, MegaMek saves a results file and MekHQ prompts you to load it.
+  </Step>
+  <Step title="Resolve the scenario in MekHQ">
+    After the battle, MekHQ walks through scenario resolution. You will:
+
+    1. Load the MUL file from MegaMek (or select **Resolve Without MUL** for manual resolution)
+    2. Review the list of surviving, damaged, and destroyed units
+    3. Confirm pilot status — killed, wounded, or unharmed
+    4. Select a scenario outcome (see outcome types below)
+    5. Claim salvage if salvage rights apply
+    6. Receive XP awards for participating personnel
+
+    The scenario outcome is recorded and contributes to your contract score.
+  </Step>
+</Steps>
+
+## Scenario resolution options
+
+<CardGroup cols={2}>
+  <Card title="Full battle in MegaMek" icon="gamepad" href="/guides/missions/scenarios">
+    Play the battle in MegaMek and load the results file. Provides the most accurate casualty, salvage, and objective tracking. Recommended for all standard play.
+  </Card>
+  <Card title="Resolve without MUL file" icon="clipboard-check" href="/guides/missions/scenarios">
+    Manually assign outcomes without a MegaMek battle. Use for scenarios you want to skip, resolve narratively, or handle via auto-resolve logic. You manually set each unit's status and select the overall outcome.
+  </Card>
+</CardGroup>
+
+## Scenario outcome types
+
+Scenario outcomes map to score values that accumulate into your contract score:
+
+| Outcome | Score contribution | Description |
+|---|---|---|
+| **Decisive Victory** | +3 | Objectives fully achieved with minimal losses |
+| **Victory** | +2 | Primary objectives achieved |
+| **Marginal Victory** | +1 | Objectives partially achieved |
+| **Pyrrhic Victory** | +1 | Objectives achieved but at severe cost |
+| **Draw** | 0 | Neither side achieved its objectives |
+| **Marginal Defeat** | −1 | Partial objective failure |
+| **Defeat** | −2 | Objectives failed |
+| **Decisive Defeat** | −3 | Complete failure with heavy losses |
+| **Fleet in Being** | −2 | Aerospace or naval forces withheld from engagement |
+| **Refused Engagement** | −3 | Forces declined to fight when required by contract |
+
+In StratCon, required-by-employer scenarios also award or deduct VP (separate from contract score): +1 VP for a win, −1 VP for a loss or ignored scenario.
+
+## After the battle
+
+### Casualty tracking
+
+MekHQ records the status of every pilot and unit that participated. Pilots may be:
+- **Unharmed** — returned to duty immediately
+- **Wounded** — requires time in the medical bay before returning to the field; see the [injuries guide](/guides/personnel/injuries-and-medical)
+- **Killed in action** — permanently removed from the roster
+
+Damaged units are queued for repair in the Hangar. See the [maintenance guide](/guides/units/maintenance-and-repairs) for repair workflow details.
+
+### Salvage
+
+If your contract includes a salvage rights clause, you can claim a percentage of destroyed enemy equipment. After battle resolution, MekHQ presents a salvage list. You select which items to keep up to your salvage percentage entitlement.
+
+Salvage exchange contracts convert this to C-bills instead of physical equipment. The exchange rate is part of the contract clause negotiated at signing.
+
+### XP awards
+
+Personnel who participated in the battle receive XP based on their role and the battle outcome. XP accumulates toward skill improvements. Higher scenario outcome ratings generate more XP. Pilots who achieved notable feats during the battle (kills, objective completions) may receive bonus XP.
+
+## Scenario objectives
+
+Scenarios can have one or more objectives, each with its own conditions and effects:
+
+- **Destroy** a percentage of enemy forces
+- **Preserve** a percentage of allied units
+- **Reach** a map edge or specific hex
+- **Protect** a location or unit for a number of turns
+- **Capture** a facility by meeting turret and OpFor thresholds
+- **Recon** by scanning specified units or structures
+
+When multiple objectives are listed in the scenario briefing, completing one of them is usually sufficient — you typically do not need to fulfill all objectives simultaneously. Read the post-battle objective review carefully; it details which objectives were achieved and which were not, and what the consequences are.
+
+<Note>
+Some scenario resolution logic has known edge cases. If the post-battle review incorrectly marks an objective as failed when you clearly met the condition, use GM mode to correct the VP and contract score. The StratCon FAQ provides examples of common resolution quirks.
+</Note>
+
+## Map types
+
+Scenarios occur on one of three board types:
+
+- **Ground** — standard BattleTech ground combat on a planetary surface
+- **Low atmosphere** — aerospace combat at low altitude; relevant for fighters and VTOLs
+- **Space** — full space combat; relevant for aerospace fighters and WarShips
+
+In StratCon mode, map terrain is generated based on the track's temperature and biome, derived from average planetary temperature ± 35 degrees. Cold tracks produce arctic terrain, hot tracks produce desert and jungle terrain. Map themes provide a distinct visual look for many biome types.
+
+Planetary conditions (weather, wind, light, EMI, fog, blowing sand) are applied automatically based on the planet's profile in the system data.
+
+## Custom scenario templates
+
+You can create and use custom scenario templates through the **Scenario Template Editor** (accessible from the Briefing Room). Templates define:
+
+- Force alignments (player, allied, opposing, third party)
+- Force generation methods and size parameters
+- Map type and location constraints
+- Objectives and their completion conditions
+- Scenario type (used by StratCon to categorize the battle)
+
+To add custom templates to the StratCon scenario pool, create `UserScenarioManifest.xml` in `data/scenariotemplates/` following the format of `ScenarioManifest.xml`. Use unique ID numbers and filenames that do not overlap with existing entries.
+
+Test new templates using **Briefing Room → Add Scenario → Generate from Template** before adding them to the manifest.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Contracts" icon="file-signature" href="/guides/missions/contracts">
+    How scenarios contribute to your contract score
+  </Card>
+  <Card title="StratCon strategic operations" icon="map" href="/guides/missions/stratcon">
+    How scenarios are generated and deployed in StratCon mode
+  </Card>
+  <Card title="Injuries and medical" icon="heart-pulse" href="/guides/personnel/injuries-and-medical">
+    Managing wounded pilots after battle
+  </Card>
+  <Card title="Maintenance and repairs" icon="wrench" href="/guides/units/maintenance-and-repairs">
+    Repairing battle-damaged units between engagements
+  </Card>
+</CardGroup>

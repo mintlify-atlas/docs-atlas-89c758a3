@@ -1,0 +1,143 @@
+---
+title: "Loans and assets"
+description: "Borrow C-Bills from financial institutions, manage repayment schedules and collateral, and record non-equipment assets that contribute to your unit's net worth."
+---
+
+When contract payments fall short or a major equipment purchase looms, loans let you access capital immediately in exchange for a scheduled repayment commitment. Assets, by contrast, are investments outside your combat force that generate passive income and contribute to your net worth.
+
+## Taking out a loan
+
+<Steps>
+  <Step title="Open the Finances tab">
+    Navigate to the **Finances** tab and select the **Loans** sub-panel. Click **Get Loan** to open the loan configuration dialog.
+  </Step>
+  <Step title="Review your base terms">
+    MekHQ calls `Loan.getBaseLoan()` using your current unit rating to determine the default offer. Your rating controls the interest rate bracket, collateral requirement, and maximum loan duration available to you.
+  </Step>
+  <Step title="Adjust rate and collateral">
+    Interest rate and collateral percentage are inversely linked. Reducing the interest rate increases the required collateral, and vice versa. Use the sliders to find a balance that suits your cash flow. The adjustable ranges are:
+
+    | Rating tier | Interest range | Collateral range |
+    |---|---|---|
+    | F (≤ 0) | 15 % – 75 % | 60 % – 380 % |
+    | D (1–4) | 10 % – 60 % | 40 % – 210 % |
+    | C (5–9) | 5 % – 35 % | 20 % – 140 % |
+    | B (10–13) | 5 % – 25 % | 10 % – 75 % |
+    | A (14+) | 4 % – 17 % | 5 % – 35 % |
+  </Step>
+  <Step title="Choose repayment term and duration">
+    Select how often payments are made (**biweekly**, **monthly**, **quarterly**, **semi-annually**, or **annually**) and how many years the loan runs. The maximum duration equals your unit rating clamped to 1–7 years.
+
+    The payment amount is calculated using standard amortisation:
+
+    ```
+    payment = principal × (r × (1 + r)^n) / ((1 + r)^n − 1)
+    ```
+
+    where `r` is the periodic interest rate and `n` is the total number of payments.
+  </Step>
+  <Step title="Confirm and receive funds">
+    Accepting the loan credits your balance with the principal as a `LOAN_PRINCIPAL` transaction and adds the loan to your active loan list. The lending institution and a randomly generated reference number are assigned automatically.
+  </Step>
+</Steps>
+
+## Loan terms and collateral
+
+Each loan stores:
+
+- **Institution** — The financial institution providing the loan, drawn from the era-appropriate list of active lenders.
+- **Reference number** — A randomly generated alphanumeric identifier for record-keeping.
+- **Principal** — The amount borrowed.
+- **Rate** — Annual percentage rate (APR) as a whole-number integer (e.g., `10` = 10 % APR).
+- **Years** — Total loan duration.
+- **Financial term** — Payment frequency (biweekly through annually).
+- **Collateral** — Percentage of the principal secured against your assets. If you default, this value is seized.
+- **Remaining payments** — Count of payments still outstanding.
+- **Payment amount** — Fixed per-period payment calculated at origination.
+- **Next payment date** — The upcoming due date for the next installment.
+- **Overdue flag** — Set when a payment cannot be made due to insufficient funds.
+
+<Note>
+  Collateral is expressed as a percentage of the principal, not a fixed C-Bill amount. A 50 % collateral on a 10,000,000 C-Bill loan means 5,000,000 C-Bills worth of assets are at risk on default.
+</Note>
+
+## Financial institutions
+
+MekHQ maintains a database of financial institutions loaded from `data/finances/financialInstitutions.xml`. Each institution has a **foundation date** and optionally a **shutter date**. When a new loan is issued, `FinancialInstitutions.randomFinancialInstitution()` selects a lender that was active on the current in-game date — so the lenders available to you change as the campaign era progresses.
+
+You can add custom institutions by placing an additional XML file at `userdata/finances/financialInstitutions.xml`.
+
+### The Gray Monday event
+
+<Warning>
+  If the **Simulate Gray Monday** campaign option is active and the in-game date falls within the Gray Monday period (3132), lenders offer only predatory terms: a 10,000,000 C-Bill principal at **60 % APR**, a **1-year term**, and **100 % collateral**. This reflects the economic collapse following the HPG network's failure.
+</Warning>
+
+## Loan repayment
+
+Loan payments are processed automatically each day in `Finances.newDay()`. When `loan.checkLoanPayment(today)` returns true (the payment is due or overdue and payments remain), the system attempts to debit the payment amount as a `LOAN_PAYMENT` transaction.
+
+<AccordionGroup>
+  <Accordion title="Successful payment">
+    The payment amount is debited from the balance. `loan.paidLoan()` advances the next payment date and decrements the remaining payment count. When remaining payments reach zero, the loan is fully repaid and removed from the active list.
+  </Accordion>
+  <Accordion title="Insufficient funds">
+    If the balance cannot cover the payment, the debit fails and the loan is flagged as **overdue**. An insufficient funds notice appears in the daily report. The loan remains active and payment will be reattempted each subsequent day.
+  </Accordion>
+  <Accordion title="Loan default">
+    Prolonged inability to service a loan triggers a `LoanDefaultedEvent`. The collateral amount is seized (debited from the balance or taken from assets), the loan default counter increments, and your unit rating suffers. Repeated defaults compound the rating penalty and may make future borrowing impossible or only available on predatory terms.
+  </Accordion>
+</AccordionGroup>
+
+## Assets
+
+Assets represent investments outside your combat force — business holdings, property, mining rights, or other income-generating ventures. Unlike equipment, assets do not appear in the hangar; they exist purely as financial entries.
+
+Each asset has four properties:
+
+| Property | Description |
+|---|---|
+| **Name** | A label for identification in the Finances tab |
+| **Value** | The asset's current worth, counted toward total assets in the financial report |
+| **Financial term** | How often the asset pays out (biweekly through annually) |
+| **Income** | The C-Bill amount credited each period |
+
+Assets are processed in `Finances.newDay()` after contract payments. When the asset's financial term ends on the current date, the income is credited as a `MISCELLANEOUS` transaction and a report entry is added.
+
+### Adding and removing assets
+
+Use the **Assets** sub-panel in the Finances tab to add, edit, or remove assets. There is no system-side limit on the number of assets you can hold, but asset values count toward loan collateral calculations, so high-value assets can improve your available loan terms.
+
+## Managing debt and financial health
+
+The `Finances` object tracks:
+
+- `loanDefaults` — cumulative count of defaulted loans, affecting unit rating.
+- `failedCollateral` — count of collateral seizures, used in rating calculations.
+- `wentIntoDebt` — the date the unit first carried a loan balance, used to calculate years in debt.
+
+The `FinancialReport` computes **net worth** as total assets minus total liabilities (outstanding loan balances). Monitoring this figure alongside your monthly income/expense projections gives the clearest picture of long-term sustainability.
+
+<Tip>
+  Keep at least two to three months of operating expenses as a cash reserve. A single missed contract payment or large repair bill can cascade into a salary default, which damages personnel loyalty and can trigger desertions.
+</Tip>
+
+## Bankruptcy
+
+MekHQ does not implement an automatic game-over on reaching zero C-Bills. However, a zero or negative balance means:
+
+- Salary debits fail, damaging personnel loyalty if **Use Loyalty Modifiers** is enabled.
+- Maintenance debits fail, which may cause units to degrade.
+- Loan payments fail, accumulating overdue status and eventually triggering defaults.
+- Purchase attempts are blocked until the balance is sufficient.
+
+If your unit reaches this point, taking a new loan (if your rating still qualifies) or selling equipment are the primary recovery options.
+
+<CardGroup cols={2}>
+  <Card title="Finances overview" icon="chart-line" href="/guides/finances/overview">
+    Transaction types and daily processing explained.
+  </Card>
+  <Card title="Parts acquisition" icon="box-open" href="/guides/finances/procurement">
+    Spend your C-Bills efficiently on parts and equipment.
+  </Card>
+</CardGroup>

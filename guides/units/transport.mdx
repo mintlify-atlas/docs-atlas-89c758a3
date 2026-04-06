@@ -1,0 +1,155 @@
+---
+title: "Transport and logistics"
+description: "Assign units to DropShip bays, dock DropShips to JumpShips, manage cargo capacity, and move your force between star systems using jump paths."
+---
+
+Moving a mercenary unit across the Inner Sphere requires coordinating DropShips, JumpShips, and the vast distances between inhabited systems. MekHQ models two layers of transport: **ship transport** (DropShips carrying units in cargo bays, docked to JumpShips for interstellar jumps) and **tactical transport** (units carried by other units on the battlefield, such as Battle Armor riding on a Mek). This page covers ship-level transport logistics.
+
+## Overview
+
+Every unit in your hangar that needs to travel between systems must be assigned to a DropShip bay that matches its type. DropShips must in turn be docked to a JumpShip collar to make interstellar jumps. MekHQ tracks transport assignments, bay capacity, and transit status through the transport system built into the `Unit` class and `AbstractTransportedUnitsSummary`.
+
+When you advance time and a jump is scheduled, all units assigned to transport ships travel with those ships. Units that are not assigned to any transport remain at the current location.
+
+## Setting up transport
+
+<Steps>
+  <Step title="Ensure you have a capable DropShip">
+    Check the Hangar tab for DropShips in your force. Each DropShip has a fixed bay configuration defined by its design — you cannot add bays that were not part of the original design without a full refit.
+  </Step>
+  <Step title="Open the transport assignment panel">
+    Select a unit you want to transport in the Hangar tab. In the unit detail panel, find the **Transport** section. Alternatively, right-click the unit and choose **Assign Transport**.
+  </Step>
+  <Step title="Select a DropShip and bay">
+    Choose the destination DropShip from the dropdown. Only DropShips with compatible bays that have remaining capacity are shown. Select the specific bay type if the DropShip has multiple compatible bay types.
+  </Step>
+  <Step title="Confirm the assignment">
+    Click **Assign**. The unit's status updates to show which DropShip it is assigned to. The DropShip's bay capacity counters update accordingly.
+  </Step>
+  <Step title="Dock the DropShip to a JumpShip">
+    Select the DropShip in the Hangar tab and use the same transport assignment process to assign it to a JumpShip's docking collar. A DropShip must be docked before it can travel between systems.
+  </Step>
+  <Step title="Verify capacity before departing">
+    Review the transport summary to confirm all combat units are assigned and no bay is over capacity. Units left unassigned remain at the current planet when the fleet departs.
+  </Step>
+</Steps>
+
+<Info>
+MekHQ tracks two separate transport types internally: **ship transport** (DropShip bays and JumpShip collars) and **tactical transport** (battlefield carriers). Ship transport is what matters for interstellar movement; tactical transport affects which units can carry other units during a scenario.
+</Info>
+
+## Bay types
+
+DropShips and other transport vessels carry units in bays. Each bay type accepts only specific unit categories. The following bay types are supported:
+
+<CardGroup cols={3}>
+  <Card title="Mek bay" icon="robot" href="guides/units/transport">
+    Carries one BattleMech or OmniMech per bay slot. The most common and valuable bay type for mercenary contracts.
+  </Card>
+  <Card title="Light vehicle bay" icon="car" href="guides/units/transport">
+    Carries vehicles up to 50 tons. Wheeled, tracked, hover, and VTOL types are all accepted.
+  </Card>
+  <Card title="Heavy vehicle bay" icon="truck" href="guides/units/transport">
+    Carries vehicles between 50 and 100 tons. Super-heavy vehicles (over 100 tons) require a super-heavy vehicle bay.
+  </Card>
+  <Card title="Aerospace fighter bay" icon="jet-fighter" href="guides/units/transport">
+    Carries aerospace fighters and conventional fighters. Fixed-wing support vehicles also qualify.
+  </Card>
+  <Card title="Small craft bay" icon="plane" href="guides/units/transport">
+    Carries shuttles, cutters, and other small spacecraft. Distinct from the aerospace fighter bay.
+  </Card>
+  <Card title="Infantry bay" icon="person-rifle" href="guides/units/transport">
+    Carries conventional infantry platoons, including foot, jump, motorized, and mechanized types.
+  </Card>
+  <Card title="Battle armor bay" icon="shield" href="guides/units/transport">
+    Carries Inner Sphere, Clan, or ComStar Battle Armor squads. Separate bay types exist for each faction's armor.
+  </Card>
+  <Card title="ProtoMek bay" icon="person" href="guides/units/transport">
+    Carries Clan ProtoMek Points. Each bay slot holds one Point (five ProtoMeks).
+  </Card>
+  <Card title="Cargo bay" icon="box" href="guides/units/transport">
+    Carries general cargo. Variants include insulated bays (for temperature-sensitive cargo) and refrigerated bays. Cargo bays are tracked in tons of capacity.
+  </Card>
+</CardGroup>
+
+<Note>
+The `HangarStatistics` class calculates total bay capacity across all units in your hangar by aggregating each transport's capacity by type. You can view these totals in the hangar summary panel to quickly see whether you have enough bays to move your entire force.
+</Note>
+
+## Docking collars and JumpShip transport
+
+JumpShips travel between systems by engaging their Kearny-Fuchida drives. DropShips attach to the JumpShip via **docking collars** — the number of collars determines how many DropShips can travel simultaneously.
+
+- Each docking collar accepts one DropShip.
+- DropShips that are not docked to a JumpShip collar cannot make interstellar jumps on their own (standard DropShips have no K-F drive).
+- The total number of docking collars across all JumpShips in your force sets your maximum fleet size.
+
+To dock a DropShip to a JumpShip, assign the DropShip to the JumpShip using the same transport assignment workflow you use for units. The JumpShip must have at least one free collar.
+
+## Tactical transport
+
+In addition to ship transport, some units can carry other units during tactical scenarios:
+
+| Carrier type | Transported units | Mechanism |
+|---|---|---|
+| Battle Armor handles (Mek) | Battle Armor squads | Outer hull attachment points on a Mek |
+| Battle Armor handles (vehicle) | Battle Armor squads | Attachment points on a vehicle hull |
+| Clamp mount (Mek/vehicle) | ProtoMeks | Magnetic clamp systems |
+| ProtoMek clamp mount | ProtoMeks | Inter-Point transport |
+| Infantry compartment | Small infantry units | Internal passenger space |
+| Lift hoist | Various | Cargo handling equipment |
+| Roof rack | Small units | External storage on vehicles |
+| Tank trailer hitch | Trailers | Towing connection |
+
+Tactical transport assignments are managed separately from ship transport and affect which units can support each other during a scenario. Assigning a Battle Armor unit to ride a Mek into battle allows them to travel together during deployment.
+
+## Checking capacity
+
+The `HangarStatistics` class tracks capacity across your entire force. Bay counts you can review:
+
+- **Total Mek bays** — Sum of all Mek bay slots across all DropShips.
+- **Total ASF bays** — Sum of all aerospace fighter bay slots.
+- **Total small craft bays** — Sum of all small craft bay slots.
+- **Total infantry bays** — Sum of all infantry bay slots.
+- **Total Battle Armor bays** — Sum of all Battle Armor bay slots.
+- **Total light vehicle bays** — Sum of all light vehicle bay slots.
+- **Total heavy vehicle bays** — Sum of all heavy vehicle bay slots.
+- **Total super-heavy vehicle bays** — Sum of all super-heavy vehicle bay slots.
+- **Total ProtoMek bays** — Sum of all ProtoMek bay slots.
+- **Total docking collars** — Sum of all JumpShip docking collars.
+
+If your total units of a given type exceed the available bays of that type, some units will be left behind when the fleet moves.
+
+<Warning>
+Units in transit (assigned to transport and currently jumping between systems) are unavailable for scenarios until they arrive at the destination planet. Plan your fleet departures around contract timelines to avoid arriving at a mission short-handed.
+</Warning>
+
+## Moving between systems
+
+Interstellar movement in MekHQ is linked to the interstellar map and jump paths:
+
+1. **Set a destination** — On the Interstellar Map tab, plot a course to your destination system.
+2. **Jump segments** — Each jump covers one system per jump, limited by the JumpShip's jump range. Transit between the jump point and the planet surface takes additional in-game days.
+3. **Recharge time** — After each jump, the JumpShip must recharge its K-F drive before it can jump again. Recharge time depends on whether a star's energy is used (standard recharge) or a lithium-fusion battery is available.
+4. **Time advances automatically** — MekHQ advances the campaign date through each transit and recharge phase, applying maintenance cycles and other daily events along the way.
+
+<Tip>
+When planning a contract that requires travel across multiple systems, calculate the total travel time (jumps × recharge + in-system transit) before committing. Arriving late to a contract can trigger penalties under Against the Bot or StratCon rules.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="The hangar" icon="warehouse" href="guides/units/hangar">
+    Unit management, crew assignment, and unit status.
+  </Card>
+  <Card title="Interstellar map" icon="map" href="guides/universe/interstellar-map">
+    Navigating the Inner Sphere map and planning jump routes.
+  </Card>
+  <Card title="Contracts" icon="file-contract" href="guides/missions/contracts">
+    Taking contracts that require interstellar travel.
+  </Card>
+  <Card title="StratCon" icon="chess" href="guides/missions/stratcon">
+    Strategic-level campaign rules that interact with transport logistics.
+  </Card>
+</CardGroup>

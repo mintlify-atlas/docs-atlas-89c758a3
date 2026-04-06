@@ -1,0 +1,170 @@
+---
+title: "Injuries and medical care"
+description: "How injuries occur, how they are treated, and how the standard and Advanced Medical systems work in MekHQ."
+---
+
+Personnel can be injured in battle, accidents, and other campaign events. MekHQ models injury and recovery in detail, from a simple bruise that heals overnight to a lost limb that permanently affects a warrior's capabilities. This page explains how both the standard and Advanced Medical systems work.
+
+## Medical systems
+
+MekHQ supports two distinct injury systems. Both are available through **Campaign Options → Personnel → Medical**.
+
+<Note>
+Advanced Medical is an optional system that provides significantly more detail and realism than the standard system. It is recommended for players who want more granular injury tracking.
+</Note>
+
+| System | Description |
+|---|---|
+| **Standard** | Injuries are abstracted to a hit count. Personnel with hits are hospitalized for a fixed recovery period based on the number of hits and doctor skill. |
+| **Advanced Medical** | Each hit is resolved to a specific body location and injury type. Severity, critical hits, and long-term effects are all modeled. |
+
+To enable Advanced Medical, go to **Campaign Options → Personnel → Medical** and toggle the Advanced Medical option.
+
+## How injuries occur
+
+Personnel can be injured through several in-game mechanisms:
+
+- **Combat hits** — when a pilot or crew member's unit takes cockpit/crew hits during a MegaMek scenario, those hits are carried over to the personnel record
+- **Ejection and bail-out** — ejecting from a damaged unit can cause additional injury
+- **Captured personnel** — prisoners of war may suffer injuries during captivity
+- **Random events** — the random event system can trigger accidents, equipment failures, and other injury-causing incidents
+- **Infirmary accidents** — in rare cases, medical procedures themselves may cause complications
+
+## Standard medical system
+
+In the standard system, injury is tracked as a number of hits. Personnel are placed in the infirmary and recover over time.
+
+### Recovery time
+
+Recovery time is influenced by:
+
+- **Number of hits** — more hits means longer recovery
+- **Doctor skill** — a higher-skilled doctor reduces healing time
+- **Doctor-to-patient ratio** — each doctor can effectively treat a limited number of patients simultaneously; excess patients may receive suboptimal care
+
+### Hospitalized status
+
+While injured, a person's status is set to reflect their condition. They cannot be assigned to combat duties until fully recovered.
+
+## Advanced Medical system
+
+Advanced Medical (AM) provides hit-by-hit resolution with location-specific injuries.
+
+### Body locations
+
+Each hit is assigned to one of these body locations:
+
+| Location | Examples of injuries |
+|---|---|
+| **Head** | Concussion, brain trauma, facial injuries |
+| **Chest** | Rib fractures, punctured lung, internal bleeding |
+| **Abdomen** | Organ bruising, internal injuries |
+| **Left / Right Arm** | Fractures, deep lacerations, nerve damage, amputation |
+| **Left / Right Leg** | Fractures, lacerations, amputation |
+
+### Critical hits
+
+Each hit has a chance to be a **critical hit** that doubles its effective damage. The probability of critical hits increases with the total number of hits the person has already received, reflecting cumulative trauma.
+
+### Injury severity levels
+
+<AccordionGroup>
+  <Accordion title="Minor injuries">
+    Cuts, bruises, and light contusions. These require little to no medical attention and heal within a day or two. They do not affect combat performance.
+  </Accordion>
+  <Accordion title="Moderate injuries">
+    Fractures, deep lacerations, and localized trauma. These may impose skill penalties and require several days of recovery. A doctor reduces healing time significantly.
+  </Accordion>
+  <Accordion title="Serious injuries">
+    Major fractures, internal injuries, and severe burns. Recovery takes weeks. Without a skilled doctor, healing may be incomplete or complicated.
+  </Accordion>
+  <Accordion title="Critical injuries">
+    Life-threatening trauma requiring immediate medical intervention. Recovery is measured in months. There is a risk of permanent effects even with excellent care.
+  </Accordion>
+  <Accordion title="Permanent injuries and lost limbs">
+    Some injuries leave lasting effects. A lost limb is permanent and imposes ongoing skill penalties. Prosthetic limbs may be available depending on campaign era and technology level.
+  </Accordion>
+</AccordionGroup>
+
+### Long-term effects on mortality
+
+Past injuries that have healed can still leave a lasting mark on a person's health. MekHQ tracks injury history and applies long-term mortality modifiers:
+
+| Trauma category | Mortality increase |
+|---|---|
+| Minor (single broken bone, concussion) | +2% |
+| Moderate (multiple fractures, burns) | +5% |
+| Significant (organ damage, extended coma) | +10% |
+| Critical (multiple near-death events, reconstructive surgery) | +15% |
+
+These modifiers stack, but with diminishing returns: the second recorded trauma contributes 75% of its base value, the third 50%, and any further traumas 25% each. The total modifier is capped at +25% to base mortality rate.
+
+Time also attenuates these effects:
+
+| Time since trauma | Modifier applied |
+|---|---|
+| Less than 1 year | 100% |
+| 1–5 years | 75% |
+| 5–10 years | 50% |
+| More than 10 years | 25% |
+
+## Injury treatment workflow
+
+<Steps>
+  <Step title="Injury is received">
+    After a scenario resolves in MegaMek, pilot and crew hits are imported back into MekHQ. Injured personnel appear highlighted in the Personnel tab, and a daily report entry is generated.
+  </Step>
+  <Step title="Open the Infirmary">
+    Navigate to the **Infirmary** tab in the main MekHQ window. All currently injured personnel are listed here with their injuries, location (if Advanced Medical is enabled), and current recovery status.
+  </Step>
+  <Step title="Assign a doctor">
+    In the Infirmary, assign a doctor to each patient or group of patients. The doctor's Surgery skill level determines healing speed and the quality of care. Unassigned patients heal more slowly.
+  </Step>
+  <Step title="Advance time">
+    As days pass, injuries heal. The remaining recovery time is shown in the Infirmary. Some injuries require multiple days; serious and critical injuries may take weeks or months.
+  </Step>
+  <Step title="Review outcome">
+    When a person finishes recovering, they return to Active status. If Advanced Medical is enabled, the outcome may include permanent effects or long-term health modifiers recorded in their medical log.
+  </Step>
+</Steps>
+
+## Infirmary tab overview
+
+The Infirmary tab displays:
+
+- All currently injured personnel with hit counts or injury details
+- The assigned doctor for each patient
+- Estimated days remaining in recovery
+- A button to heal personnel instantly (GM option, configurable)
+- Filters to view by injury severity or status
+
+## Doctor capacity
+
+Each doctor can effectively treat a limited number of patients at a time. The base capacity is determined by the doctor's skill level:
+
+- **Green / Regular** — lower patient capacity; slower healing
+- **Veteran** — standard capacity; reliable healing
+- **Elite** — higher capacity; reduced healing time for all patients
+
+Medics (MedTech skill) assist doctors and can increase total effective capacity when assigned.
+
+<Warning>
+If your infirmary is understaffed and the doctor-to-patient ratio is too high, personnel will recover more slowly and there is a higher risk of complications in Advanced Medical mode.
+</Warning>
+
+## Related topics
+
+<CardGroup cols={2}>
+  <Card title="Personnel overview" icon="users" href="/guides/personnel/overview">
+    Understand personnel statuses including hospitalized states.
+  </Card>
+  <Card title="Skills and experience" icon="graduation-cap" href="/guides/personnel/skills-and-experience">
+    Injuries can affect skill checks through attribute penalties.
+  </Card>
+  <Card title="Hiring and recruitment" icon="user-plus" href="/guides/personnel/hiring-and-recruitment">
+    Hire doctors to improve your medical capacity.
+  </Card>
+  <Card title="Awards and morale" icon="award" href="/guides/personnel/awards-and-morale">
+    High injury rates can affect unit morale.
+  </Card>
+</CardGroup>

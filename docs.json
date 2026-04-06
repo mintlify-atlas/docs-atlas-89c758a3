@@ -1,122 +1,120 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mint Starter Kit",
+  "name": "MekHQ",
+  "theme": "maple",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#9ca4a3",
+    "light": "#38403e",
+    "dark": "#cdcfcf"
   },
-  "favicon": "/favicon.svg",
+  "favicon": "https://media.brand.dev/2930d54f-a630-47e4-9bc7-4ff951e0b770.png",
+  "logo": {
+    "light": "https://media.brand.dev/257b3928-bf0e-4eac-b45d-2f6e01d4e007.png",
+    "dark": "https://media.brand.dev/257b3928-bf0e-4eac-b45d-2f6e01d4e007.png"
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/MegaMek/mekhq"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/MegaMek/mekhq"
+    }
+  },
   "navigation": {
     "tabs": [
       {
-        "tab": "Guides",
+        "tab": "Getting Started",
         "groups": [
           {
-            "group": "Getting started",
+            "group": "Introduction",
             "pages": [
-              "index",
-              "quickstart",
-              "development"
+              "introduction",
+              "installation",
+              "quickstart"
             ]
           },
           {
-            "group": "Customization",
+            "group": "Campaign Setup",
             "pages": [
-              "essentials/settings",
-              "essentials/navigation"
-            ]
-          },
-          {
-            "group": "Writing content",
-            "pages": [
-              "essentials/markdown",
-              "essentials/code",
-              "essentials/images",
-              "essentials/reusable-snippets"
-            ]
-          },
-          {
-            "group": "AI tools",
-            "pages": [
-              "ai-tools/cursor",
-              "ai-tools/claude-code",
-              "ai-tools/windsurf"
+              "campaign-setup/new-campaign",
+              "campaign-setup/campaign-options",
+              "campaign-setup/presets"
             ]
           }
         ]
       },
       {
-        "tab": "API reference",
+        "tab": "Guides",
         "groups": [
           {
-            "group": "API documentation",
+            "group": "Personnel",
             "pages": [
-              "api-reference/introduction"
+              "guides/personnel/overview",
+              "guides/personnel/hiring-and-recruitment",
+              "guides/personnel/skills-and-experience",
+              "guides/personnel/injuries-and-medical",
+              "guides/personnel/awards-and-morale"
             ]
           },
           {
-            "group": "Endpoint examples",
+            "group": "Units & Equipment",
             "pages": [
-              "api-reference/endpoint/get",
-              "api-reference/endpoint/create",
-              "api-reference/endpoint/delete",
-              "api-reference/endpoint/webhook"
+              "guides/units/hangar",
+              "guides/units/maintenance-and-repairs",
+              "guides/units/parts-and-warehouse",
+              "guides/units/transport"
+            ]
+          },
+          {
+            "group": "Missions & Combat",
+            "pages": [
+              "guides/missions/contracts",
+              "guides/missions/against-the-bot",
+              "guides/missions/stratcon",
+              "guides/missions/scenarios"
+            ]
+          },
+          {
+            "group": "Finances & Logistics",
+            "pages": [
+              "guides/finances/overview",
+              "guides/finances/loans-and-assets",
+              "guides/finances/procurement"
+            ]
+          },
+          {
+            "group": "Universe & Factions",
+            "pages": [
+              "guides/universe/interstellar-map",
+              "guides/universe/factions-and-standings",
+              "guides/universe/random-events"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Configuration",
+            "pages": [
+              "reference/campaign-options-reference",
+              "reference/scenario-modifiers",
+              "reference/story-arcs"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "reference/building-from-source",
+              "reference/contributing"
             ]
           }
         ]
       }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
-  "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
-    "primary": {
-      "type": "button",
-      "label": "Dashboard",
-      "href": "https://dashboard.mintlify.com"
-    }
-  },
-  "contextual": {
-    "options": [
-     "copy",
-     "view",
-     "chatgpt",
-     "claude",
-     "perplexity",
-     "mcp",
-     "cursor",
-     "vscode"
-   ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
+    ]
   }
 }

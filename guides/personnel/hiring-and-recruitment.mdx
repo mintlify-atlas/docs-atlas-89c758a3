@@ -1,0 +1,169 @@
+---
+title: "Hiring and recruitment"
+description: "How to find, hire, and manage personnel in MekHQ, including the Personnel Market, direct hiring, education, and separation."
+---
+
+Building your mercenary unit requires a steady pipeline of qualified personnel. MekHQ provides several paths to staffing your roster, from browsing a simulated hiring market to enrolling existing personnel in academies for advanced training.
+
+## The Personnel Market
+
+The Personnel Market represents the pool of available candidates in your current location. It refreshes on a weekly basis, presenting a randomized list of personnel looking for employment.
+
+### How the market works
+
+- The market list is generated based on your current planet, the campaign date, and your selected market method.
+- Each candidate has a role, skill level, and an associated hiring cost.
+- You can filter candidates by role and sort by skill level.
+- Clicking a candidate lets you review their full profile before committing to hire.
+- The market can be manually refreshed at any time for a fee (configurable in Campaign Options).
+
+### Hiring cost
+
+Hiring from the market incurs an upfront signing bonus. The cost varies by:
+
+- **Experience level** — veteran and elite personnel command higher signing bonuses
+- **Role** — MechWarriors and Aerospace Pilots are typically more expensive than support staff
+- **Market method** — some modes apply additional modifiers based on campaign rules
+
+### Market methods
+
+<AccordionGroup>
+  <Accordion title="Campaign Operations (Campaign Ops)">
+    Implements the hiring rules from the *Campaign Operations* sourcebook. Personnel availability is tied to the planetary population and faction affiliation of your current system. This is the most realistic mode and the default for players following official campaign rules.
+  </Accordion>
+  <Accordion title="FM: Mercenaries Revised (FMMr)">
+    Uses the hiring rules from *Field Manual: Mercenaries, Revised*. Focuses on mercenary-specific availability tables and hiring modifiers based on your unit's Dragoon Rating.
+  </Accordion>
+  <Accordion title="Random">
+    Generates candidates using a fully randomized process without reference to sourcebook tables. Useful for players who want a less structured hiring experience.
+  </Accordion>
+  <Accordion title="Against the Bot (AtB)">
+    Uses the AtB ruleset hiring tables. Personnel availability and signing costs are tied to AtB contract difficulty and theater of operations.
+  </Accordion>
+  <Accordion title="Dylan's Method">
+    A community-developed method that uses alternative weighting for role distribution and skill generation, producing a different candidate mix from the other modes.
+  </Accordion>
+  <Accordion title="None">
+    Disables the Personnel Market entirely. You rely solely on direct hiring or starting personnel.
+  </Accordion>
+</AccordionGroup>
+
+The market method is set in **Campaign Options → Personnel → Personnel Market**.
+
+## Hiring workflow
+
+<Steps>
+  <Step title="Open the Personnel Market">
+    Navigate to the **Personnel** tab and click **Hiring Market**, or access it from the **Marketplace** menu. The current list of available candidates is displayed.
+  </Step>
+  <Step title="Review candidates">
+    Browse candidates by role or sort by skill level. Click on any candidate to open their full profile and review their skills, attributes, and background.
+  </Step>
+  <Step title="Make an offer">
+    Select a candidate and click **Hire**. You will be shown the total signing cost before confirming. Funds are deducted immediately upon confirmation.
+  </Step>
+  <Step title="Assign to a unit or role">
+    After hiring, the new personnel member appears in your active roster with **Active** status. Assign them to a unit from the **Hangar** tab or leave them in the personnel pool.
+  </Step>
+  <Step title="Refresh the market (optional)">
+    If you don't find suitable candidates, use **Refresh Market** to generate a new list. Note that this may incur a cost depending on your campaign options.
+  </Step>
+</Steps>
+
+## Direct hiring
+
+You can create personnel directly without using the market. This is useful for campaign setup or adding specific characters.
+
+- Go to **Personnel** tab → **Add Person** (or the equivalent menu item).
+- Select a role and configure the generated character's starting skill level.
+- The person is added immediately with no signing bonus.
+
+<Note>
+Direct hiring bypasses the market simulation. Use it sparingly in non-GM play if you want to maintain campaign realism.
+</Note>
+
+## Starting personnel
+
+When creating a new campaign, the campaign setup wizard lets you configure your initial roster. You can:
+
+- Set the number of starting personnel per role
+- Define starting experience levels
+- Allow the game to auto-generate a balanced starting force based on your chosen preset
+
+Starting personnel are generated at no monetary cost during campaign creation.
+
+## Paid recruitment
+
+In AtB mode, you can use **Paid Recruitment** to target a specific role on the market. This focuses the weekly generation toward producing candidates in the chosen role, at an increased cost. The target role is set in the Personnel Market dialog.
+
+## Firing and separating personnel
+
+Personnel can leave the unit through several mechanisms.
+
+| Method | How to trigger | Effect |
+|---|---|---|
+| **Sack** | Right-click a person → Sack | Immediately removes them; status set to Sacked |
+| **Retire** | Via the Retirement & Defection dialog | Triggers a payout and sets status to Retired |
+| **Resign** | Voluntary departure event | Status set to Resigned |
+| **Turnover rolls** | Automatic with turnover system enabled | May result in Retired, Resigned, or Defected |
+
+<Warning>
+Sacking personnel during an active contract may incur contract penalties or morale effects, depending on your campaign options.
+</Warning>
+
+When personnel depart through retirement or resignation, they may be entitled to a **separation payout**. The payout amount is calculated based on years of service, rank, and whether they are breaking a contract obligation.
+
+## Education module
+
+The education module allows you to enroll personnel in academies to improve their skills and qualifications. This is an optional system that must be enabled in Campaign Options.
+
+### Sending personnel to an academy
+
+<Steps>
+  <Step title="Open a person's file">
+    Click on a personnel member to open their profile.
+  </Step>
+  <Step title="Navigate to the Education tab">
+    Select the **Education** tab in their personnel file.
+  </Step>
+  <Step title="Select an academy">
+    Browse available academies. Each academy lists the available programs, duration, cost, and skill outcomes.
+  </Step>
+  <Step title="Enroll">
+    Confirm enrollment. The person's status changes to **Student** and they are no longer available for combat duty.
+  </Step>
+  <Step title="Wait for graduation">
+    The campaign advances day by day. On completion, the person graduates, gains the specified skills or improvements, and returns to Active status.
+  </Step>
+</Steps>
+
+### Academy types
+
+Academies vary by type, prestige, and available programs:
+
+- **Military academies** — focus on combat skills and officer training
+- **Technical schools** — improve maintenance and engineering skills
+- **Medical schools** — train doctors and medics
+- **Command colleges** — develop leadership, tactics, and administration
+- **Clan sibkos** — Clan-specific training that produces warriors from sibko programs
+
+<Info>
+Academy availability depends on the planet where the academy is located. Personnel must be able to travel there, and some academies restrict enrollment based on faction affiliation or education level.
+</Info>
+
+## Related topics
+
+<CardGroup cols={2}>
+  <Card title="Personnel overview" icon="users" href="/guides/personnel/overview">
+    Understand roles, ranks, and statuses.
+  </Card>
+  <Card title="Skills and experience" icon="graduation-cap" href="/guides/personnel/skills-and-experience">
+    See how skills develop after hiring.
+  </Card>
+  <Card title="Awards and morale" icon="award" href="/guides/personnel/awards-and-morale">
+    Learn how morale and turnover affect retention.
+  </Card>
+  <Card title="Finances overview" icon="circle-dollar-to-slot" href="/guides/finances/overview">
+    Understand how hiring costs fit into your budget.
+  </Card>
+</CardGroup>

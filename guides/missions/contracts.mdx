@@ -1,0 +1,185 @@
+---
+title: "Contracts"
+description: "Browse, negotiate, and manage mercenary contracts in MekHQ — from signing to completion."
+---
+
+Contracts are the economic engine of your mercenary campaign. Each contract defines who hires you, where you fight, how long you serve, and how much you earn. Once a contract is signed, its financial terms are locked in — changes in your unit's status or the broader campaign do not alter the ink-dry figures.
+
+## The contract market
+
+The contract market lists available opportunities from employers across the Inner Sphere. Open it from the **Marketplace** menu and select **Contract Market**.
+
+Each listing shows:
+
+- **Employer** — the faction or organization offering the contract
+- **Location** — the target system where you will operate
+- **Contract type** — the nature of the mission (see below)
+- **Length** — duration in months
+- **Pay multiplier** — a factor applied to your base monthly rate
+
+Use the filter controls to narrow contracts by employer, location, or contract type. When using Against the Bot, contracts are generated automatically based on your unit's Dragoon rating and the current political landscape.
+
+## Signing a contract
+
+<Steps>
+  <Step title="Review the contract listing">
+    Select a contract in the market and read the full details panel. Pay attention to the contract type, length, command rights, and all clause percentages before committing.
+  </Step>
+  <Step title="Check travel requirements">
+    On the **Briefing** tab, click the contract planet to jump to the star map. Calculate the jump path and confirm you can afford transit time and costs. Transit pay is built into the contract if a transport compensation clause is present.
+  </Step>
+  <Step title="Accept the contract">
+    Click **Accept Contract** in the contract market. The signing bonus and advance payment are deposited immediately. An MRBC fee of 5% of the total contract value is deducted if the **Use MRBC Fee** option is enabled.
+  </Step>
+  <Step title="Travel to the contract system">
+    From the **Briefing** tab, begin transit. Use **Advance Days** to move through space travel. Hire spare personnel and stock replacement parts before you arrive.
+  </Step>
+  <Step title="Fulfill the contract">
+    Fight assigned scenarios, maintain your contract score, and meet any specific objectives required by the contract type and command rights level.
+  </Step>
+  <Step title="Complete or break the contract">
+    When the contract end date arrives and all obligations are met, the contract closes and you receive your completion bonus. Withdrawing early triggers breach-of-contract penalties.
+  </Step>
+</Steps>
+
+## Payment structure
+
+| Payment component | When paid | Notes |
+|---|---|---|
+| Signing bonus | On contract acceptance | Percentage of total contract value, default 0% |
+| Advance payment | On contract acceptance | Default 25% of total; deducted from future monthly payments |
+| Monthly base pay | Each in-game month | Calculated from unit BV and the payment multiplier |
+| Overhead compensation | Each month | None / Half / Full — covers your ongoing operating costs |
+| Straight support | Each month | Percentage of monthly costs reimbursed by employer |
+| Transport compensation | On departure | Covers jump costs to and from the contract system |
+| Completion bonus | On successful completion | Percentage above base contract value |
+
+<Note>
+All contract amounts are calculated at signing and do not change during the contract. Any shift in your unit's Battle Value after signing has no effect on payment.
+</Note>
+
+## Contract types
+
+<AccordionGroup>
+  <Accordion title="Garrison Duty">
+    Defend an employer's territory from incursion. Long-duration contracts (default 18 months) with steady payment and a low operations tempo multiplier (1.0×). Expect civil disturbances, sporadic uprisings, and occasional enemy probes rather than sustained pitched battles. Garrison, Cadre, Security, Riot Duty, and Retainer contracts are classified as garrison-type operations.
+  </Accordion>
+  <Accordion title="Cadre Duty">
+    Train the employer's own troops. Lower pay multiplier (0.8×) and a 12-month base duration. Combat intensity is low but sustained; you are expected to run exercises rather than fight real engagements.
+  </Accordion>
+  <Accordion title="Security Duty">
+    Protect a specific facility, convoy route, or VIP. Shorter than standard garrison (6 months base) with a slightly higher pay multiplier (1.2×). Scenarios focus on ambushes and interception rather than open-field engagements.
+  </Accordion>
+  <Accordion title="Riot Duty">
+    Suppress civil unrest. Four-month base duration at standard pay (1.0×). Scenarios involve civilian mobs, rebellions, and sporadic uprisings. Rules of engagement may limit your weapons options.
+  </Accordion>
+  <Accordion title="Planetary Assault">
+    Lead or support a full offensive operation to seize a planet. High pay multiplier (1.5×) with a 9-month base duration. Expect sustained heavy combat against prepared defenders.
+  </Accordion>
+  <Accordion title="Relief Duty">
+    Reinforce an ally under attack. Nine-month base at 1.4× pay. You arrive into an active combat zone; scenarios begin immediately with enemy forces already on the ground.
+  </Accordion>
+  <Accordion title="Guerrilla Warfare">
+    Operate behind enemy lines. Long duration (24 months base) at the highest standard pay multiplier (2.1×). Parts availability is severely limited. Expect ambushes, sabotage missions, and no friendly supply lines.
+  </Accordion>
+  <Accordion title="Pirate Hunting">
+    Track and eliminate pirate forces. Six-month base at standard pay (1.0×). Targets are irregular, often poorly equipped, but numerous and unpredictable.
+  </Accordion>
+  <Accordion title="Raid types">
+    Short-duration contracts (3 months base) at elevated pay:
+
+    - **Diversionary Raid** (1.8×) — draw enemy attention away from a primary objective
+    - **Objective Raid** (1.6×) — seize or destroy a specific target
+    - **Recon Raid** (1.6×) — gather intelligence on enemy positions
+    - **Extraction Raid** (1.6×) — rescue personnel or retrieve assets
+    - **Observation Raid** (1.6×) — monitor and report on enemy movements
+
+    Raids are classified as raid-type operations. Parts availability is limited; you are operating at range from friendly logistics.
+  </Accordion>
+  <Accordion title="Covert operations">
+    High-risk, high-reward contracts with the longest multipliers:
+
+    - **Assassination** (1.9×, 3 months) — eliminate a specific target
+    - **Espionage** (2.4×, 12 months) — gather intelligence through infiltration
+    - **Mole Hunting** (1.2×, 6 months) — find and expose an internal security threat
+    - **Sabotage** (2.4×, 24 months) — destroy enemy infrastructure from within
+    - **Terrorism** (1.9×, 3 months) — conduct high-impact disruptive operations
+
+    These are classified as guerrilla-type operations. All have the worst parts availability modifiers.
+  </Accordion>
+  <Accordion title="Retainer">
+    A standing arrangement with an employer. Twelve-month base at 1.3× pay. Combat tempo is low but you are expected to be available when called. Classified as garrison-type.
+  </Accordion>
+</AccordionGroup>
+
+## Contract clauses
+
+### Command rights
+
+Command rights define your autonomy and have a major impact on gameplay, especially in StratCon.
+
+| Level | Autonomy | Key restrictions |
+|---|---|---|
+| **Integrated** | Lowest | Employer selects and deploys your lance; you cannot scout the map |
+| **House** | Low | You choose which lance to deploy; a House officer accompanies you |
+| **Liaison** | Moderate | You choose deployment; a liaison officer joins some scenarios; responsible for strategic objectives |
+| **Independent** | Highest | Full deployment control; responsible only for completing strategic objectives |
+
+### Financial clauses
+
+**Salvage rights** control who keeps destroyed enemy equipment after a battle.
+
+- **Salvage percentage** — what fraction of enemy salvage you keep (0–100%)
+- **Salvage exchange** — instead of keeping physical salvage, you receive its C-bill value at a negotiated rate
+
+**Overhead compensation** covers your operating costs beyond the base contract pay.
+
+- **None** — employer pays only your combat rate
+- **Half** — employer covers half your overhead costs
+- **Full** — employer covers all overhead costs
+
+**Straight support** is the percentage of your monthly support costs reimbursed by the employer.
+
+**Battle loss compensation** is the percentage of destroyed unit value the employer reimburses after each battle.
+
+**Transport compensation** covers the cost of jumping to and from the contract system.
+
+## Contract score
+
+Your contract score reflects how well you are fulfilling your obligations. It is calculated from the outcome of each scenario:
+
+| Outcome | Score |
+|---|---|
+| Decisive Victory | +3 |
+| Victory | +2 |
+| Marginal Victory | +1 |
+| Pyrrhic Victory | +1 |
+| Draw | 0 |
+| Marginal Defeat | −1 |
+| Defeat | −2 |
+| Decisive Defeat | −3 |
+| Fleet in Being | −2 |
+| Refused Engagement | −3 |
+
+A positive contract score at completion unlocks the full completion bonus. A negative score may reduce your payment or trigger a contract breach assessment.
+
+<Warning>
+Breaking a contract early forfeits your completion bonus and can damage your standing with the employer faction. Some contract types — Garrison, Cadre, and Relief Duty — must be completed for their full duration regardless of your Victory Point balance.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Against the Bot" icon="robot" href="/guides/missions/against-the-bot">
+    How AtB generates contracts and scenarios automatically
+  </Card>
+  <Card title="StratCon" icon="map" href="/guides/missions/stratcon">
+    The strategic layer that runs on top of AtB contracts
+  </Card>
+  <Card title="Scenarios and battles" icon="sword" href="/guides/missions/scenarios">
+    How individual battles work within a contract
+  </Card>
+  <Card title="Finances overview" icon="coins" href="/guides/finances/overview">
+    Managing cash flow across the contract lifecycle
+  </Card>
+</CardGroup>

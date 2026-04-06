@@ -1,0 +1,151 @@
+---
+title: "Parts and warehouse"
+description: "Manage your spare parts inventory, understand part categories and quality, acquire replacement components, and use the shopping list for automated procurement."
+---
+
+The **Warehouse** tab gives you visibility into every spare part your campaign holds in reserve. Replacement components, salvaged weapons, surplus armor, and spare electronics all accumulate here as your campaign progresses. Effective parts management keeps your repair queue moving and prevents costly procurement delays during active contracts.
+
+## The Warehouse tab
+
+The Warehouse tab displays all spare parts currently held by your campaign that are not installed on a unit. The list can be filtered and sorted by:
+
+- **Part type** — Weapons, armor, engines, structural components, electronics, and more.
+- **Quality** — Parts carry the same A–F quality scale as unit components.
+- **In use / spare** — Whether a part is reserved for a pending repair task or freely available.
+- **Tech level** — Introductory, Standard, Advanced, or Experimental.
+
+Click any part in the list to view its details, including acquisition cost, tech base (Inner Sphere or Clan), and which units currently need it.
+
+## Part categories
+
+<AccordionGroup>
+  <Accordion title="Weapons and ammunition">
+    Energy weapons, ballistic weapons, missile launchers, and their associated ammunition. Weapons are tracked individually and have quality ratings. Ammunition is tracked in shots or bins depending on weapon type — `AmmoStorage` bins group shots of the same ammo type together.
+  </Accordion>
+  <Accordion title="Armor">
+    Armor is tracked in points per unit, aggregated by type (Standard, Ferro-Fibrous, Reactive, etc.). Each unit's armor supply is managed separately; spare armor is kept in the warehouse and consumed during repair tasks that restore damaged locations.
+  </Accordion>
+  <Accordion title="Engine components">
+    Fusion engines, ICE engines, fuel cells, and related components. Large craft use specialized engine parts; JumpShips use Kearny-Fuchida drive components including drive coils, charging systems, field initiators, helium tanks, and KF booms.
+  </Accordion>
+  <Accordion title="Structural components">
+    Mek locations (torso, arm, leg sections), actuators, gyros, cockpits, life support systems, sensors, and heat sinks. Vehicle equivalents include hull sections and stabilizers. ProtoMek and Battle Armor have their own structural part categories.
+  </Accordion>
+  <Accordion title="Electronics and other equipment">
+    Targeting computers, ECM suites, active probes, C3 systems, jump jets, MASC, and other miscellaneous equipment. These are tracked as `EquipmentPart` instances and share the same quality and tech-level attributes as weapons.
+  </Accordion>
+  <Accordion title="OmniPod equipment">
+    For OmniMechs, pod-mounted equipment is tracked as `OmniPod` parts. These can be swapped between compatible OmniMech chassis without a full refit, making OmniMech reconfiguration faster and cheaper than a conventional refit.
+  </Accordion>
+</AccordionGroup>
+
+## Parts in use (PIU)
+
+The **In Use** count next to each part in the warehouse tells you how many copies of that part are currently reserved for pending repair tasks across all units in the hangar. Parts marked as in use are not available for other tasks until the task they are reserved for is completed or cancelled.
+
+The relationship between spare and in-use parts is tracked in the `Warehouse` class, which stores all campaign parts and merges incoming spares with existing stock when applicable. When a tech completes a repair task that consumes a part, it is removed from the warehouse automatically.
+
+<Info>
+You can view which specific units need a part by selecting it in the warehouse list. The detail panel shows all units with an outstanding task requiring that part.
+</Info>
+
+## Part quality
+
+Like unit components, warehouse parts carry a quality rating (A through F). Quality affects:
+
+- **Repair outcomes** — Installing a higher-quality part makes subsequent maintenance checks easier and reduces the chance of degradation.
+- **Sale value** — Higher-quality parts sell for more on the open market.
+- **Merging** — When parts are added to the warehouse (via salvage or purchase), MekHQ can merge identical parts of the same quality into a single stacked entry to reduce clutter.
+
+<Note>
+When campaign options use reversed quality names, the label "F" represents the best quality (sometimes called "Lostech") and "A" represents scrap-level parts. The numeric scale remains consistent internally.
+</Note>
+
+## Acquiring parts
+
+Parts enter the warehouse through four main channels:
+
+<Steps>
+  <Step title="Purchase from the market">
+    Open the **Acquire** dialog from any repair task that is waiting on parts, or use the shopping list (see below). Enter a quantity and submit the purchase order. Parts that are available on the current planet arrive after a transit delay based on the planetary availability roll and any configured delivery time.
+  </Step>
+  <Step title="Salvage from units">
+    After a scenario, parts from salvaged enemy units are stripped and transferred to your warehouse. You can also manually salvage units in your hangar (right-click → **Salvage Unit**) to convert them into spare parts.
+  </Step>
+  <Step title="Use the shopping list">
+    The shopping list aggregates all parts that your units need but that are not currently in stock. You can send the entire list to procurement at once rather than ordering parts one by one. See **The shopping list** section below.
+  </Step>
+  <Step title="Transfer between campaigns">
+    If you maintain multiple campaign saves, parts can be transferred between them through the import/export tools. This allows you to consolidate stockpiles or share resources between separate player forces in a multiplayer scenario.
+  </Step>
+</Steps>
+
+## The procurement workflow
+
+<Steps>
+  <Step title="Identify what you need">
+    In the Repair tab, tasks waiting on parts are flagged. Switch to the Warehouse tab and check the shopping list to see all outstanding part requirements aggregated in one place.
+  </Step>
+  <Step title="Check availability">
+    Each part has a tech level and an availability rating for the current era and faction. Parts rated as Extinct or Unavailable for your faction cannot be purchased on the open market — you must salvage or find alternate sources.
+  </Step>
+  <Step title="Submit the order">
+    Select parts from the shopping list and click **Order**. MekHQ calculates the cost and deducts it from campaign funds. A delivery timer begins based on campaign settings for acquisition delays.
+  </Step>
+  <Step title="Wait for delivery">
+    Parts in transit appear in the warehouse with an **In Transit** indicator. When the delivery timer expires (at the start of a new day), the parts arrive and become available for repair tasks.
+  </Step>
+  <Step title="Parts are assigned to tasks">
+    Once a part arrives, MekHQ automatically assigns it to any pending repair task that was waiting for it. The task status changes from **Waiting on Parts** to ready for tech assignment.
+  </Step>
+</Steps>
+
+## Availability and tech level restrictions
+
+Each part has a tech level rating that determines when and where it can be acquired:
+
+| Tech level | Description |
+|---|---|
+| **Introductory** | Available in all eras; no restrictions. |
+| **Standard** | Available from the late Succession Wars onward for most factions. |
+| **Advanced** | Lostech or rare equipment; restricted availability by era and faction. |
+| **Experimental** | Prototype equipment; very limited or impossible to purchase. |
+| **Unofficial** | Non-canonical equipment; availability depends on campaign settings. |
+
+In addition to tech level, each part has an **availability code** per era (A through X on the BattleTech scale, where A is universal and X is unavailable). Faction affiliation affects acquisition rolls — a Periphery merc unit will find it harder to source Inner Sphere tech than a Great House force on a major industrial world.
+
+<Tip>
+If **Use Planet-Based Acquisition** is enabled in Campaign Options, the planet you are currently stationed on determines what parts are available and at what price. Moving to a major industrial world (such as Sian, Outreach, or Arc-Royal) before shopping can significantly improve part availability and reduce acquisition delays.
+</Tip>
+
+## The shopping list
+
+The shopping list is an automated procurement helper. It scans all units in the hangar for missing or needed parts and compiles them into a single list. From the shopping list you can:
+
+- **Order all** — Submit purchase orders for every item on the list in one action.
+- **Order selected** — Choose specific parts to order while deferring others.
+- **Set quantity** — Adjust the quantity of each item before ordering to stock spares beyond immediate needs.
+- **Filter by type** — Narrow the list to weapons, armor, structural components, or other categories.
+
+The Quartermaster class within MekHQ handles the acquisition workflow — validating availability, checking campaign funds, processing the financial transaction, and scheduling the delivery event.
+
+<Warning>
+The shopping list only shows parts required by units currently in the hangar. It does not automatically account for strategic reserves or projected losses. Build a buffer of common parts (armor, actuators, heat sinks) proactively rather than waiting until a repair task creates a requirement.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Maintenance and repairs" icon="wrench" href="guides/units/maintenance-and-repairs">
+    How parts are consumed during repairs and maintenance checks.
+  </Card>
+  <Card title="The hangar" icon="warehouse" href="guides/units/hangar">
+    Unit management, salvage, and removing units from service.
+  </Card>
+  <Card title="Finances overview" icon="coins" href="guides/finances/overview">
+    Budgeting for parts purchases and understanding procurement costs.
+  </Card>
+  <Card title="Procurement" icon="cart-shopping" href="guides/finances/procurement">
+    Detailed guide to the financial and logistical side of acquisition.
+  </Card>
+</CardGroup>

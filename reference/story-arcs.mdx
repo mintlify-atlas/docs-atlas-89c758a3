@@ -1,0 +1,296 @@
+---
+title: "Story arcs"
+description: "Reference for MekHQ's story arc system: structure, story point types, trigger types, and how to load or create custom arcs."
+---
+
+Story arcs are scripted narrative content that overlay your campaign with a structured story. They are designed for players who want a guided experience with defined characters, plot progression, and outcomes, rather than purely procedural play.
+
+A story arc is made up of **story points** — individual narrative events or campaign actions — chained together into a potentially branching sequence. When a story point is completed, it can trigger the next story point, run **story triggers** that modify the campaign, or branch to different outcomes based on player choice or dice rolls.
+
+<Note>
+  The story arc system is designed to be extensible. New story point and trigger types can be added without modifying the core architecture.
+</Note>
+
+## Structure overview
+
+```text
+StoryArc
+├── title, description, details
+├── storyLoadingType (START_NEW | LOAD_EXISTING | BOTH)
+├── startingPointId (UUID of the first StoryPoint)
+├── storyPoints (map of UUID → StoryPoint)
+│   ├── StoryPoint
+│   │   ├── name, id
+│   │   ├── nextStoryPointId
+│   │   ├── StoryOutcomes (branching based on result)
+│   │   └── StoryTriggers (side effects on completion)
+│   └── ...
+├── personalities (map of UUID → Personality)
+└── customStringVariables (key-value store for arc state)
+```
+
+### Key concepts
+
+**StoryArc** holds all the data for a complete narrative. It listens for game events (scenario completed, date reached, person status changed, transit complete) and fires the appropriate story points when conditions are met.
+
+**StoryPoint** is the basic unit of narrative. Each point has a starting action (show dialog, deploy scenario, wait for a date) and, when complete, hands off to the next point.
+
+**StoryOutcome** is an optional branching mechanism on a story point. Different outcomes map to different `nextStoryPointId` values and trigger sets.
+
+**StoryTrigger** executes a campaign change when a story point completes: adding personnel, changing a date, completing a mission, and more.
+
+**Personality** represents a named character associated with the arc. Personalities can appear in dialogs and have their data bound to actual campaign personnel.
+
+**customStringVariables** are a key-value store for tracking arc state across story points. The arc's narrative text can reference these variables using `{variableName}` tokens.
+
+### Text tokens
+
+Narrative strings support replacement tokens surrounded by curly braces:
+
+| Token | Replaced with |
+|---|---|
+| `{commanderName}` | Full name of the most senior active commander |
+| `{commanderRank}` | Rank of the commander |
+| `{commander}` | Full title of the commander |
+| `{commanderCallsign}` | Callsign of the commander |
+| `{variableName}` | Value of a custom string variable named `variableName` |
+
+### Loading types
+
+The `storyLoadingType` field controls when an arc can be loaded:
+
+| Value | Description |
+|---|---|
+| `START_NEW` | The arc can only start with a new campaign using the arc's bundled campaign data. |
+| `LOAD_EXISTING` | The arc can be added to an existing campaign. |
+| `BOTH` | The arc supports both modes. |
+
+## Loading a story arc
+
+<Steps>
+  <Step title="Open the Story Arc menu">
+    In MekHQ, go to **Manage Campaign → Load Story Arc**. This opens a file browser pointing to the story arc data directory.
+  </Step>
+  <Step title="Select the arc file">
+    Navigate to the story arc directory and select the arc's XML file. The arc's title and description are shown before you confirm.
+  </Step>
+  <Step title="Confirm and start">
+    Confirm the selection. If the arc has `storyLoadingType` set to `START_NEW`, a new campaign is created using the arc's bundled campaign file. If it supports `LOAD_EXISTING`, it is added to your current campaign and the starting story point activates immediately.
+  </Step>
+  <Step title="Follow the narrative">
+    Story points advance automatically when their trigger conditions are met. Dialogs will appear when narrative events fire. Check your current objectives in the **Campaign Objectives** panel.
+  </Step>
+</Steps>
+
+## Story point types
+
+Story points are located in `mekhq/campaign/storyArc/storypoint/`.
+
+<AccordionGroup>
+  <Accordion title="NarrativeStoryPoint">
+    Displays a narrative dialog box with descriptive text and an optional splash image. The simplest story point type — no player input required, just a story beat that advances when the player dismisses the dialog.
+
+    **Use for:** cutscene-style story events, scene-setting text, exposition.
+  </Accordion>
+  <Accordion title="ChoiceStoryPoint">
+    Presents the player with a question and two or more response choices. Each choice maps to a different `StoryOutcome`, enabling branching narrative. The result (the choice made) determines which triggers fire and which story point activates next.
+
+    **Key fields:** `title`, `question`, `choices` (map of choice label → result key).
+
+    **Use for:** player decisions, dialogue trees, moral choices.
+  </Accordion>
+  <Accordion title="ScenarioStoryPoint">
+    Adds a scenario to a mission in the campaign. The arc listens for the scenario to be resolved, then marks this story point as complete. The outcome (victory/defeat) can be used to branch to different story points.
+
+    **Use for:** scripted combat encounters that are part of the narrative.
+  </Accordion>
+  <Accordion title="MissionStoryPoint">
+    Attaches the story arc to a campaign mission. Used to tie a series of scenario story points to a single contract or mission context.
+
+    **Use for:** wrapping a multi-scenario arc within a mission framework.
+  </Accordion>
+  <Accordion title="TravelStoryPoint">
+    Waits for the campaign to arrive at a specific star system. The arc listens for a `TransitCompleteEvent` and checks if the destination matches. Completes automatically when the player arrives.
+
+    **Key fields:** `destinationId` (the target system ID).
+
+    **Use for:** "travel to X" story beats, system-gated progression.
+  </Accordion>
+  <Accordion title="WaitStoryPoint">
+    Waits until a specific in-game date is reached. The arc listens for `NewDayEvent` and completes this point when the date matches.
+
+    **Key fields:** `date` (the target date in ISO-8601 format).
+
+    **Use for:** time-gated events, "wait until" story beats.
+  </Accordion>
+  <Accordion title="CheckDateReachedStoryPoint">
+    Similar to `WaitStoryPoint` but used as a trigger to *start* a story point at a given date rather than to complete one. The arc checks for the date on each new day and activates this point when the date is reached.
+
+    **Use for:** scheduled events that should fire at a specific calendar date.
+  </Accordion>
+  <Accordion title="PersonStatusStoryPoint">
+    Activates or completes when a specific person in the campaign changes to a given status (dead, active, retired, etc.). The arc listens for `PersonStatusChangedEvent`.
+
+    **Key fields:** `personId`, `statusConditions` (list of `PersonnelStatus` values that trigger this point).
+
+    **Use for:** reaction to character deaths, retirements, or captures.
+  </Accordion>
+  <Accordion title="CheckPersonStatusStoryPoint">
+    Checks the current status of a specific person and branches based on the result.
+
+    **Use for:** conditional branches based on whether a character is alive, active, or otherwise.
+  </Accordion>
+  <Accordion title="CheckMoreScenariosStoryPoint">
+    Checks whether there are more scenarios remaining in the current mission and branches accordingly.
+
+    **Use for:** conditional logic around mission completion state.
+  </Accordion>
+  <Accordion title="CheckStringVariableStoryPoint">
+    Reads a custom string variable from the arc's variable store and branches based on its value.
+
+    **Use for:** branching on player choices made in earlier story points.
+  </Accordion>
+  <Accordion title="RollDiceStoryPoint">
+    Rolls dice and branches based on the result. Supports configurable die sizes and target numbers.
+
+    **Use for:** randomized story outcomes, probability-based branching.
+  </Accordion>
+  <Accordion title="CreateCharacterStoryPoint">
+    Creates a new character and adds them to the campaign. The character can be fully defined in the story arc data, including skills, background, and personality.
+
+    **Use for:** introducing new named characters at specific story beats.
+  </Accordion>
+</AccordionGroup>
+
+## Story trigger types
+
+Story triggers are located in `mekhq/campaign/storyArc/storytrigger/`. They execute when a story point is completed.
+
+<AccordionGroup>
+  <Accordion title="AddPersonStoryTrigger">
+    Adds a person to the campaign roster when triggered. The person's data is defined in the trigger or in a referenced personality.
+
+    **Use for:** introducing characters who join the unit.
+  </Accordion>
+  <Accordion title="AddUnitStoryTrigger">
+    Adds a unit to the campaign hangar when triggered.
+
+    **Use for:** rewarding the player with scripted equipment drops or reinforcements.
+  </Accordion>
+  <Accordion title="RemoveUnitStoryTrigger">
+    Removes a unit from the campaign hangar.
+
+    **Use for:** scripted unit losses, transfers, or confiscation events.
+  </Accordion>
+  <Accordion title="ChangePersonStoryTrigger">
+    Modifies a specific person's data — rank, status, skills, or other attributes.
+
+    **Use for:** promotions, skill rewards, or status changes tied to story events.
+  </Accordion>
+  <Accordion title="ChangeStringVariableStoryTrigger">
+    Sets a custom string variable in the arc's variable store.
+
+    **Use for:** tracking player choices and arc state across story points.
+  </Accordion>
+  <Accordion title="AdvanceTimeStoryTrigger">
+    Advances the campaign date by a specified number of days.
+
+    **Use for:** time skips between story acts.
+  </Accordion>
+  <Accordion title="SetDateStoryTrigger">
+    Sets the campaign date to a specific value.
+
+    **Use for:** resetting or synchronizing the campaign calendar to a story-defined date.
+  </Accordion>
+  <Accordion title="CompleteMissionStoryTrigger">
+    Marks the current mission as complete with a specified outcome.
+
+    **Use for:** scripted mission resolutions that don't depend on the player completing all scenarios.
+  </Accordion>
+  <Accordion title="SwitchTabStoryTrigger">
+    Switches the MekHQ interface to a specified tab (e.g., the hangar, the personnel roster).
+
+    **Use for:** directing player attention to relevant parts of the UI after a story event.
+  </Accordion>
+  <Accordion title="EndArcStoryTrigger">
+    Ends the story arc, deregistering event listeners and marking the arc as complete.
+
+    **Use for:** the final story point of any arc.
+  </Accordion>
+  <Accordion title="GameOverStoryTrigger">
+    Triggers a game-over condition, ending the campaign.
+
+    **Use for:** fatal story outcomes where the campaign cannot continue.
+  </Accordion>
+</AccordionGroup>
+
+## File format
+
+Story arcs are stored as XML files. The root element is `<storyArc>`. Below is a minimal arc with a single narrative story point:
+
+```xml
+<storyArc version="0.49.0">
+    <title>The Long Road</title>
+    <description>A short arc about survival in the Periphery.</description>
+    <details>Start a new campaign with this arc loaded.</details>
+    <storyLoadingType>BOTH</storyLoadingType>
+    <startingPointId>00000000-0000-0000-0000-000000000001</startingPointId>
+    <directoryPath>data/storyarcs/the-long-road</directoryPath>
+    <storyPoints>
+        <storyPoint type="NarrativeStoryPoint">
+            <id>00000000-0000-0000-0000-000000000001</id>
+            <name>Opening Scene</name>
+            <title>First Steps</title>
+            <narrative>
+                Welcome to the Periphery, {commanderRank} {commanderName}.
+                Your unit has just landed on Astrokaszy with barely enough
+                C-Bills to last a month. The road ahead will be hard.
+            </narrative>
+            <nextStoryPointId>00000000-0000-0000-0000-000000000002</nextStoryPointId>
+        </storyPoint>
+    </storyPoints>
+</storyArc>
+```
+
+### Directory structure
+
+A complete story arc typically ships as a directory with the following layout:
+
+```text
+data/storyarcs/my-arc/
+├── my-arc.xml              # Main arc definition
+├── campaign.cpnx           # (Optional) Starting campaign save
+└── data/
+    └── images/
+        ├── portraits/      # Character portraits
+        └── storysplash/    # Splash images for dialog story points
+```
+
+## Custom variables example
+
+Custom string variables let you track choices and state across the arc:
+
+```xml
+<!-- In a ChoiceStoryPoint, the player chooses "betray" or "loyal" -->
+<storyTrigger type="ChangeStringVariableStoryTrigger">
+    <key>playerChoice</key>
+    <value>betray</value>
+</storyTrigger>
+
+<!-- Later, in a CheckStringVariableStoryPoint -->
+<storyPoint type="CheckStringVariableStoryPoint">
+    <variableKey>playerChoice</variableKey>
+    <outcomes>
+        <outcome result="betray">
+            <nextStoryPointId>...</nextStoryPointId>
+        </outcome>
+        <outcome result="loyal">
+            <nextStoryPointId>...</nextStoryPointId>
+        </outcome>
+    </outcomes>
+</storyPoint>
+```
+
+<Tip>
+  When building custom arcs, use `CheckStringVariableStoryPoint` and `ChangeStringVariableStoryTrigger` together to implement persistent player choices that affect the arc's direction.
+</Tip>

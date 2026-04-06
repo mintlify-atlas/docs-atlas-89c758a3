@@ -1,0 +1,167 @@
+---
+title: "Parts acquisition and procurement"
+description: "How MekHQ handles sourcing parts — availability ratings, acquisition dice rolls, the shopping list, transit times, and tips for getting rare components."
+---
+
+Keeping your 'Mechs and vehicles combat-ready requires a steady supply of replacement parts. MekHQ models the BattleTech supply chain: not every part is available everywhere, rare components require negotiation skill to source, and even successful orders take time to arrive.
+
+## How parts acquisition works
+
+When a unit needs a replacement component — whether from battle damage, scheduled maintenance, or a planned refit — that part is added to the **shopping list**. Each day, MekHQ attempts to source outstanding items by making procurement rolls against availability targets. Success means the part is ordered and enters transit; failure means another attempt the next eligible day.
+
+The `Procurement` class handles the core logic: it takes the negotiator's skill rating, the current game year, and the originating faction, then uses those to calculate a target number for each 2d6 roll.
+
+## The availability system
+
+<AccordionGroup>
+  <Accordion title="Availability ratings (A through X)">
+    Each part has a BattleTech availability code for the current tech era. Lower letters mean easier to find; higher letters mean increasingly rare.
+
+    | Code | Standard part target | Consumable target | Meaning |
+    |---|---|---|---|
+    | A | 3+ | 2+ | Universally common |
+    | B | 4+ | 3+ | Common |
+    | C | 6+ | 4+ | Uncommon |
+    | D | 8+ | 6+ | Scarce |
+    | E | 10+ | 8+ | Rare |
+    | F | 11+ | 10+ | Extremely rare |
+    | X | 13+ (impossible) | 13+ (impossible) | Extinct or unavailable |
+
+    Consumables (ammunition bins) use more lenient base targets because they are regularly expended in normal operations.
+  </Accordion>
+  <Accordion title="Tech level adjustments">
+    Parts at Introductory or Standard tech level receive a −2 bonus to their base target number, making them noticeably easier to acquire than Advanced or Experimental equivalents. Advanced tech parts receive a −1 bonus for consumables only.
+  </Accordion>
+  <Accordion title="Era and faction restrictions">
+    Availability is calculated for the specific year and faction. Key rules:
+
+    - **Clan tech** sourced by an Inner Sphere faction during 3050–3070 adds +3 to the target number, reflecting the extreme rarity of Clan equipment in that period.
+    - **Clan factions** sourcing Clan tech past its common date get a −1 availability improvement.
+    - **Inner Sphere tech** unavailable to Clans before the Clan era returns availability X.
+    - **Extinct parts** (those past their extinction date) may return X depending on how many years have passed and whether hard extinction is enforced in campaign options.
+
+    If hard extinction is disabled, a d6 check is used for recently extinct parts: roll 4+ to treat availability as normal rather than X.
+  </Accordion>
+  <Accordion title="Faction tech codes">
+    The `Procurement` class maps your campaign's current faction to a MegaMek tech faction code (IS, Clan, Periphery, etc.). Faction-specific availability tables in the MegaMek data files then determine the base availability for each part in that era.
+  </Accordion>
+</AccordionGroup>
+
+## Acquisition rolls
+
+Once the base target number is established, modifiers are applied:
+
+| Modifier source | Effect |
+|---|---|
+| Negotiator skill: None | +4 to target |
+| Negotiator skill: Ultra-Green | +3 to target |
+| Negotiator skill: Regular/Green | +0 |
+| Negotiator skill: Veteran | −2 to target |
+| Negotiator skill: Elite or better | −3 to target |
+| Resupply order (not initial purchase) | −2 to target |
+| Clan tech, IS faction, 3050–3070 | +3 to target |
+
+The final target number is clamped to a minimum of 2. The system rolls 2d6 and compares to the target — **meet or beat** the target to succeed.
+
+<Tip>
+  Assigning a Veteran or Elite administrator with the Negotiation skill as your acquisition officer can shift borderline rolls from failing to succeeding. On a 2d6 curve, a −2 modifier roughly doubles the odds for a target of 10+.
+</Tip>
+
+## The shopping list
+
+The shopping list (`ShoppingList`) tracks all outstanding acquisition requests. It is the central queue that connects part needs to daily procurement attempts.
+
+<Steps>
+  <Step title="Part is flagged as needed">
+    When a unit has a missing part — either from damage assessed after a scenario, or added manually via the Parts Store — the part is added to the shopping list as an `IAcquisitionWork` item.
+  </Step>
+  <Step title="Immediate check (if eligible)">
+    If no acquisition check has been made today, the system immediately attempts a procurement roll. Success: the part moves to **on order** status. Failure: a wait counter is set and the part stays on the list for retry.
+  </Step>
+  <Step title="Daily retry">
+    Each `Campaign.newDay()` call processes the shopping list. Items whose wait counter has reached zero are checked again. The list uses a **while loop**: it keeps rolling until a failure or the quantity reaches zero, meaning a single successful day can source multiple quantities of the same part.
+  </Step>
+  <Step title="Order placed">
+    Successfully sourced parts enter **in transit** status. A `ProcurementEvent` is fired and logged in the acquisition report. The C-Bill cost is debited from the campaign balance as an `EQUIPMENT_PURCHASE` transaction at this point.
+  </Step>
+  <Step title="Delivery">
+    After the configured transit time elapses, the part arrives in the warehouse and becomes available for repairs and refits.
+  </Step>
+</Steps>
+
+## Transit time for delivered parts
+
+Parts ordered from off-world sources take time to arrive. Transit time is affected by:
+
+- **Campaign options** — A minimum delivery time can be configured.
+- **Current location** — Parts sourced locally (on the same planet) may arrive immediately; interstellar orders take days to weeks of in-game time.
+- **Part type** — Rare or large components sourced from distant systems will take longer.
+
+While in transit, parts appear in the `PartsAcquisitionService` counts as **in transit** and cannot be assigned to repairs until they land.
+
+## Bulk purchasing vs individual orders
+
+<Tabs>
+  <Tab title="Shopping list (automated)">
+    The shopping list handles acquisition automatically each day. You set the desired quantity for a part once, and the system keeps attempting rolls until the full quantity is sourced or you remove the item. This is the standard workflow for routine supply.
+  </Tab>
+  <Tab title="Parts Store (manual)">
+    The Parts Store (`PartsStore`) lets you browse the full catalogue of parts available in the current era and order them directly. This is useful for:
+    - Pre-purchasing parts before they are needed
+    - Ordering parts that are not yet flagged as missing
+    - Bulk-buying common consumables to avoid acquisition delays mid-campaign
+  </Tab>
+</Tabs>
+
+<Note>
+  The Parts Store catalogue is generated from MegaMek's equipment database for the current tech level and era. Parts unavailable in the current era will not appear in the store even if you attempt a direct search.
+</Note>
+
+## Scrounge skill and acquisition optimisation
+
+The **negotiator** responsible for acquisition checks is configurable in Campaign Options (Acquisitions tab). You can assign:
+
+- A specific named person from your roster
+- The campaign's best available administrator
+- No one (uses the default penalty)
+
+The negotiator's effective skill rating feeds directly into `getNegotiatorModifier()`, producing the modifiers listed in the acquisition rolls table above.
+
+<Tip>
+  Keep your negotiator out of combat roles. A Veteran administrator stationed at your base of operations who focuses on acquisition can substantially reduce the time spent waiting for rare parts compared to using a Green-rated crew member.
+</Tip>
+
+## Parts market: buying and selling
+
+Beyond the acquisition system, the **Parts** sub-panel in the warehouse lets you:
+
+- **Sell** surplus parts from inventory directly for C-Bills, recorded as `EQUIPMENT_SALE` transactions.
+- **Buy** specific parts at full market price without an acquisition roll (instant delivery assumed for common items, or delayed for rare ones depending on campaign settings).
+
+Selling salvaged parts is a reliable income stream early in a campaign when contracts are modest. Hold rare components — particularly Clan tech salvage — as they command premium prices.
+
+## Procurement workflow summary
+
+<Steps>
+  <Step title="Assess needs">
+    After each scenario, review the **Repairs** tab for units with missing parts. Parts flagged as missing are automatically queued.
+  </Step>
+  <Step title="Review shopping list">
+    Check the shopping list for items that have been waiting many days. Excessively rare parts (availability E or F) may need a different sourcing strategy — such as salvage or direct purchase — rather than indefinite daily rolls.
+  </Step>
+  <Step title="Advance days">
+    Each new day triggers acquisition checks automatically. Monitor the daily acquisition report for successes and failures.
+  </Step>
+  <Step title="Confirm delivery">
+    Once parts arrive, they appear in the warehouse and technicians can assign them to repair jobs. Check the **Parts** tab in the warehouse to see in-transit counts.
+  </Step>
+</Steps>
+
+<CardGroup cols={2}>
+  <Card title="Parts and warehouse" icon="warehouse" href="/guides/units/parts-and-warehouse">
+    Managing your inventory and spare parts.
+  </Card>
+  <Card title="Finances overview" icon="chart-line" href="/guides/finances/overview">
+    How procurement costs flow through the transaction ledger.
+  </Card>
+</CardGroup>

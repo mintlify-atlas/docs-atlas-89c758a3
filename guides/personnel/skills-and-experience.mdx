@@ -1,0 +1,204 @@
+---
+title: "Skills and experience"
+description: "How the skill system works in MekHQ: skill types, experience points, advancement, Special Pilot Abilities, the Edge system, and aging effects."
+---
+
+Every person in MekHQ has a set of skills that define their effectiveness in combat and support roles. Skills improve through combat experience, time, and training. This page explains how the skill system works and how to advance your personnel.
+
+## Skill system overview
+
+Skills in MekHQ are divided into two broad categories:
+
+- **Primary skills** — the skills directly tied to a person's assigned role (e.g., Piloting/Mek and Gunnery/Mek for a MechWarrior). These determine combat effectiveness.
+- **Secondary skills** — additional skills a person may have from background, training, or experience. These support specific situations and events.
+
+Each skill has a **level** ranging from Ultra-Green (0) through Regular, Veteran, and Elite. Skill levels map to target number modifiers used in MegaMek combat resolution.
+
+### Experience levels
+
+| Level | Description |
+|---|---|
+| Ultra-Green | Completely untrained; significant combat penalties |
+| Green | Basic training completed; still unreliable |
+| Regular | Standard professional competence |
+| Veteran | Experienced and reliable; significant capability |
+| Elite | Peak performance; minimal further improvement possible |
+
+## Skill categories
+
+<AccordionGroup>
+  <Accordion title="Combat: Piloting skills">
+    Piloting skills govern how well a person controls their assigned vehicle or unit in movement and evasion. A lower target number is better.
+
+    | Skill | Used by |
+    |---|---|
+    | Piloting/Mek | MechWarriors, LAM Pilots |
+    | Piloting/Aerospace | Aerospace Pilots |
+    | Piloting/Aircraft | Conventional Aircraft Pilots |
+    | Piloting/Ground Vehicle | Vehicle Crew (ground) |
+    | Piloting/VTOL | Vehicle Crew (VTOL) |
+    | Piloting/Naval | Vehicle Crew (naval) |
+    | Piloting/Spacecraft | Vessel Pilots |
+  </Accordion>
+  <Accordion title="Combat: Gunnery skills">
+    Gunnery skills determine hit probability with weapons. Each unit type has a corresponding gunnery skill.
+
+    | Skill | Used by |
+    |---|---|
+    | Gunnery/Mek | MechWarriors |
+    | Gunnery/Aerospace | Aerospace Pilots |
+    | Gunnery/Aircraft | Conventional Aircraft Pilots |
+    | Gunnery/Vehicle | Vehicle Crews |
+    | Gunnery/Spacecraft | Vessel Gunners |
+    | Gunnery/BattleArmor | Battle Armor troopers |
+    | Gunnery/ProtoMek | ProtoMek Pilots |
+    | Artillery | Any personnel operating artillery |
+    | Small Arms | Infantry, any personnel in personal combat |
+    | Anti-Mek (Climbing) | Infantry anti-mech squads |
+  </Accordion>
+  <Accordion title="Support: Technical skills">
+    Technical skills determine how effectively technicians maintain, repair, and refit equipment.
+
+    | Skill | Used by |
+    |---|---|
+    | Tech/Mek | Mek Technicians |
+    | Tech/Mechanic | Vehicle Mechanics |
+    | Tech/Aero | Aero Technicians |
+    | Tech/BattleArmor | Battle Armor Technicians |
+    | Tech/Vessel | Vessel Technicians |
+    | Astech | Astech assistants (assists other tech roles) |
+  </Accordion>
+  <Accordion title="Support: Medical skills">
+    Medical skills determine injury treatment quality and healing speed.
+
+    | Skill | Used by |
+    |---|---|
+    | Surgery/Any | Doctors performing procedures |
+    | MedTech/Any | Medics assisting doctors |
+  </Accordion>
+  <Accordion title="Support: Command and administrative skills">
+    These skills support unit management, contract negotiation, and logistical operations.
+
+    | Skill | Description |
+    |---|---|
+    | Administration | Manages personnel records and administrative tasks; reduces overhead costs |
+    | Leadership | Affects unit cohesion and command bonuses in formations |
+    | Tactics/Any | Provides scenario-level tactical bonuses |
+    | Strategy | High-level campaign planning and StratCon advantages |
+    | Negotiation | Used during contract negotiation to improve terms |
+    | Training | Allows the person to train others, accelerating skill gain |
+    | Navigation/Any | Required for spacecraft and DropShip navigation |
+  </Accordion>
+  <Accordion title="Roleplay-only skills">
+    A range of roleplay skills exist in the system (marked with the RP Only tag). These currently have no mechanical effect in gameplay but can be used for narrative purposes and character flavor. Examples include Acrobatics, Art (various), Computers, Cryptography, and many Interest/ specializations.
+  </Accordion>
+</AccordionGroup>
+
+## Attributes
+
+Each person has seven core attributes that underpin their skills. Attributes are derived from the *A Time of War* (ATOW) rulebook and serve as the foundation for skill checks and some campaign events.
+
+| Attribute | Abbreviation | Influences |
+|---|---|---|
+| Strength | STR | Physical tasks, melee combat |
+| Body | BOD | Resilience, injury tolerance |
+| Reflexes | REF | Reaction speed, piloting |
+| Dexterity | DEX | Fine motor tasks, gunnery |
+| Intelligence | INT | Learning rate, technical skills |
+| Willpower | WIL | Mental endurance, morale resistance |
+| Charisma | CHA | Social skills, leadership |
+
+Attributes are set at character generation based on role archetypes and may be affected by aging over time.
+
+## Experience points (XP)
+
+Personnel earn experience points that can be spent to improve skills and abilities.
+
+### Earning XP
+
+| Source | How XP is earned |
+|---|---|
+| **Combat** | Participating in and surviving battles |
+| **Scenario outcomes** | Completing scenarios awards XP scaled to difficulty |
+| **Daily advancement** | A small amount of XP accrues over time (configurable) |
+| **Training** | A personnel member with the Training skill can generate XP for assigned trainees |
+| **Awards** | Some awards grant XP directly upon receipt |
+| **Mission completion** | Contract completion may award bonus XP |
+
+The rate at which XP is earned from these sources can be adjusted in **Campaign Options → Personnel → Experience**.
+
+### Spending XP
+
+Open a person's personnel file and navigate to the **Skills** tab to spend their accumulated XP.
+
+- Click a skill to see the XP cost to advance it one level.
+- Click **Improve** to confirm the expenditure and raise the skill.
+- XP costs scale with the target level — advancing to Elite costs significantly more than advancing to Regular.
+
+<Info>
+XP can also be spent on Special Abilities and Edge points. Review the full list of available abilities in the personnel file before committing points.
+</Info>
+
+## Special Pilot Abilities (SPAs)
+
+Special Pilot Abilities represent exceptional talents and trained techniques that provide in-game bonuses beyond raw skill levels. SPAs are drawn from the *A Time of War* and *Tactical Operations* rulebooks.
+
+Personnel can gain SPAs by:
+
+- Spending XP in the personnel file
+- Receiving certain awards that grant abilities directly
+- Being generated with SPAs at hiring (configurable in Campaign Options)
+
+<Note>
+SPAs are only active in scenarios if MegaMek is configured to recognize the ability. Check your MegaMek game options to ensure SPAs are enabled.
+</Note>
+
+Common SPA categories include:
+
+- **Combat advantages** — bonuses to piloting, gunnery, or initiative
+- **Weapon specializations** — improved performance with specific weapon classes
+- **Defensive abilities** — improved survivability or evasion
+- **Support abilities** — advantages in technical, medical, or command roles
+
+## Edge system
+
+Edge is a meta-resource that represents luck and exceptional personal capability. Personnel can accumulate Edge points and spend them during play to reroll dice or negate certain negative outcomes.
+
+- Edge points are earned through certain awards and can be purchased with XP.
+- The maximum Edge a person can hold is configurable in Campaign Options.
+- Edge is consumed when used and must be replenished through further awards or XP spending.
+
+## Aging effects on skills
+
+As personnel age, their physical and mental attributes shift according to life stage milestones. MekHQ applies age-based modifiers to skill checks based on the *ATOW* aging rules.
+
+The aging system uses milestone thresholds:
+
+- **Youth / young adult** — attributes at or near their peak; some bonuses apply
+- **Middle age** — gradual decline in physical attributes; mental attributes may remain strong
+- **Senior years** — more significant physical decline; reputation-based modifiers help compensate for experienced older characters
+
+Clan characters follow an accelerated aging curve that reflects the harsher physical demands of their lifestyle.
+
+<Tip>
+The aging modifier affects skill rolls rather than the skill level itself, so a veteran pilot does not lose their Veteran rating due to age — their rolls simply become slightly harder as attributes decline.
+</Tip>
+
+Personnel with the **Fast Learner** trait gain XP more quickly, while those with **Slow Learner** earn XP at a reduced rate. These traits are assigned during character generation.
+
+## Related topics
+
+<CardGroup cols={2}>
+  <Card title="Personnel overview" icon="users" href="/guides/personnel/overview">
+    Roles, ranks, and status for all personnel.
+  </Card>
+  <Card title="Hiring and recruitment" icon="user-plus" href="/guides/personnel/hiring-and-recruitment">
+    Acquire new personnel and train existing ones via academies.
+  </Card>
+  <Card title="Injuries and medical care" icon="heart-pulse" href="/guides/personnel/injuries-and-medical">
+    Injuries can temporarily reduce effective skill levels.
+  </Card>
+  <Card title="Awards and morale" icon="award" href="/guides/personnel/awards-and-morale">
+    Some awards grant XP or Edge directly.
+  </Card>
+</CardGroup>

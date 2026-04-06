@@ -1,0 +1,130 @@
+{
+  "projectType": "saas",
+  "projectName": "MekHQ",
+  "projectDescription": "MekHQ is a campaign management application for BattleTech that lets players run a mercenary unit — handling personnel, finances, equipment, contracts, and tactical battles integrated with MegaMek.",
+  "theme": "maple",
+  "primaryColor": "#9ca4a3",
+  "lightColor": "#38403e",
+  "darkColor": "#cdcfcf",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Getting Started",
+        "groups": [
+          {
+            "group": "Introduction",
+            "pages": [
+              "introduction",
+              "installation",
+              "quickstart"
+            ]
+          },
+          {
+            "group": "Campaign Setup",
+            "pages": [
+              "campaign-setup/new-campaign",
+              "campaign-setup/campaign-options",
+              "campaign-setup/presets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Personnel",
+            "pages": [
+              "guides/personnel/overview",
+              "guides/personnel/hiring-and-recruitment",
+              "guides/personnel/skills-and-experience",
+              "guides/personnel/injuries-and-medical",
+              "guides/personnel/awards-and-morale"
+            ]
+          },
+          {
+            "group": "Units & Equipment",
+            "pages": [
+              "guides/units/hangar",
+              "guides/units/maintenance-and-repairs",
+              "guides/units/parts-and-warehouse",
+              "guides/units/transport"
+            ]
+          },
+          {
+            "group": "Missions & Combat",
+            "pages": [
+              "guides/missions/contracts",
+              "guides/missions/against-the-bot",
+              "guides/missions/stratcon",
+              "guides/missions/scenarios"
+            ]
+          },
+          {
+            "group": "Finances & Logistics",
+            "pages": [
+              "guides/finances/overview",
+              "guides/finances/loans-and-assets",
+              "guides/finances/procurement"
+            ]
+          },
+          {
+            "group": "Universe & Factions",
+            "pages": [
+              "guides/universe/interstellar-map",
+              "guides/universe/factions-and-standings",
+              "guides/universe/random-events"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Reference",
+        "groups": [
+          {
+            "group": "Configuration",
+            "pages": [
+              "reference/campaign-options-reference",
+              "reference/scenario-modifiers",
+              "reference/story-arcs"
+            ]
+          },
+          {
+            "group": "Contributing",
+            "pages": [
+              "reference/building-from-source",
+              "reference/contributing"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Full mercenary campaign management with day-by-day progression",
+    "Personnel system with skills, injuries, awards, education, and morale",
+    "Hangar and warehouse management for BattleMechs, vehicles, and equipment",
+    "Against the Bot (AtB) rules integration for automated contract and scenario generation",
+    "StratCon strategic layer for planetary-scale campaign operations",
+    "Finances system with C-Bills, loans, assets, and financial reporting",
+    "Interstellar map with faction borders and jump path planning",
+    "Integration with MegaMek for live tactical battles and MegaMekLab for unit customization",
+    "Scenario template editor and custom scenario modifiers",
+    "Story arc system for narrative campaign content",
+    "Random events including auctions, ronin offers, and special encounters"
+  ],
+  "publicApiSurface": [
+    "Campaign.java — core campaign state and day advancement",
+    "CampaignOptions.java — all configurable campaign settings",
+    "Person.java — personnel entity with skills, injuries, history",
+    "Unit.java — combat unit with parts, crew, and status",
+    "Contract.java / AtBContract.java — mission contracts",
+    "StratConCampaignState.java — StratCon strategic layer state",
+    "Finances.java — financial tracking and transactions",
+    "Part.java — equipment parts and repair system",
+    "ScenarioTemplate.java — custom scenario definitions",
+    "StoryArc.java — narrative story arc scripting",
+    "Faction.java — faction data and border calculations",
+    "Planet.java / PlanetarySystem.java — universe navigation data"
+  ]
+}

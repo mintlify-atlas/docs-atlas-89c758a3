@@ -1,0 +1,134 @@
+---
+title: "Interstellar map and navigation"
+description: "Navigate the BattleTech Inner Sphere using the interstellar map, plan jump routes between systems, and understand planetary data."
+---
+
+The **Map** tab gives you a live view of the Inner Sphere and surrounding space. From here you can explore planetary systems, plan transit routes for your JumpShips and DropShips, monitor your current location, and read in-universe news dispatches.
+
+## The map tab
+
+Open the Map tab from the main MekHQ toolbar. The tab is split into two panes:
+
+- **Left — Interstellar map panel.** A zoomable, scrollable star map rendered in real-time. Your current system is highlighted. Click any system to select it and view its details in the right pane.
+- **Right — System details panel.** Shows the selected system's planets, their physical data, faction ownership, HPG rating, hiring halls, and academies for the current campaign date.
+
+Use the mouse wheel or the zoom controls to adjust the map scale. Click and drag to pan. Faction borders, HPG network coverage, and jump radius rings are drawn on the map as overlays.
+
+### Searching for a system
+
+Type into the search field above the map to filter visible systems by name. The map jumps to and highlights the matching system. This is useful when you know your destination but cannot locate it visually on the map.
+
+## Planetary system data
+
+Clicking a system opens its detail view. MekHQ tracks a rich set of data for each planetary body, drawn from the BattleTech sourcebooks.
+
+<CardGroup cols={2}>
+  <Card title="Physical characteristics" icon="planet-ringed" href="guides/universe/interstellar-map">
+    Gravity, diameter, density, day and year length, orbital radius (in AU), satellites and rings, and percentage of surface water.
+  </Card>
+  <Card title="Atmosphere and climate" icon="wind" href="guides/universe/interstellar-map">
+    Atmospheric pressure, atmospheric composition, surface temperature, and life-form classification.
+  </Card>
+  <Card title="Socio-industrial ratings" icon="chart-bar" href="guides/universe/interstellar-map">
+    Technological sophistication (Advanced through Regressed) and planetary rating (A through F) that reflect industrial capacity and economic development.
+  </Card>
+  <Card title="HPG and infrastructure" icon="satellite-dish" href="guides/universe/interstellar-map">
+    HPG station rating (A, B, C, D, or None), hiring hall availability, and affiliated academies for personnel education.
+  </Card>
+</CardGroup>
+
+### Socio-industrial ratings explained
+
+The `PlanetarySophistication` scale runs from **Advanced** (highest) through **A, B, C, D, F**, down to **Regressed** (lowest). The `PlanetaryRating` scale runs from **A** (best) to **F** (worst). Together these ratings determine what technology is locally available, how expensive garrison basing is, and what markets are accessible.
+
+### Faction ownership
+
+Each system's controlling faction changes over time as the BattleTech timeline advances. The system detail panel always shows ownership as of your campaign's current date. Faction borders on the map update dynamically when you advance time, reflecting invasions, civil wars, and political changes encoded in the game data.
+
+## HPG network
+
+The **HyperPulse Generator** (HPG) network is the Inner Sphere's primary long-range communication infrastructure, operated by ComStar (and later the Word of Blake).
+
+| Rating | Description |
+|--------|-------------|
+| A | Full Class-A station — near-instant interstellar communication |
+| B | Class-B station — functional but reduced capacity |
+| C | Pony-express relay only |
+| D | Pony-express relay only |
+| None | No HPG — communications by courier only |
+
+<Note>
+HPG availability affects contract negotiations, intelligence gathering, and certain story events. Systems without an HPG station are harder to communicate with and may require physical travel to convey orders or information.
+</Note>
+
+## Current location
+
+Your unit's current location is tracked by the `CurrentLocation` system. It can be one of three states:
+
+- **Grounded on a planet** — your DropShips are docked and your unit is operating on the surface.
+- **In transit** — your DropShips are travelling between the planet and the system's jump point (measured in days at 1 G acceleration).
+- **At the jump point** — your JumpShip is charged or recharging at the system's zenith or nadir jump point, ready for the next jump.
+
+The current location is displayed at the top of the Map tab and updated each time you advance the campaign date.
+
+## Jump paths and navigation
+
+MekHQ models interstellar travel using BattleTech's JumpShip rules. Each jump covers up to 30 light-years between systems. The `JumpPath` object stores the ordered list of systems your unit must pass through to reach its destination.
+
+<Steps>
+  <Step title="Select a destination">
+    Click any system on the map. A route-planning button appears in the system detail panel. MekHQ calculates the shortest multi-hop path between your current system and the target.
+  </Step>
+  <Step title="Review the route">
+    The planned path is drawn on the map as a connecting line through intermediate systems. The panel shows the total number of jumps, total recharge time (in days), and DropShip transit time at the start and end of the journey.
+  </Step>
+  <Step title="Choose recharge method">
+    Decide whether to use available **recharge stations** at intermediate systems for faster recharging, or rely solely on the JumpShip's own solar sail recharge. Command circuit access (unlocked at high faction standing) provides a 10-hour recharge time at eligible stations.
+  </Step>
+  <Step title="Begin transit">
+    Confirm the route to begin transit. MekHQ advances the campaign date automatically as your DropShips travel from the planet to the jump point, the JumpShip jumps, recharges, and jumps again until you reach your destination.
+  </Step>
+</Steps>
+
+### Jump mechanics
+
+| Phase | Duration |
+|-------|----------|
+| DropShip transit to jump point | Varies by system (typically several days at 1 G) |
+| Jump | Instantaneous (in-universe) |
+| JumpShip recharge (solar sail) | Varies by system star type — typically 6–7 days |
+| JumpShip recharge (command circuit) | 10 hours |
+| DropShip transit to destination planet | Varies by target planet's orbital position |
+
+Total journey time is the sum of: initial DropShip transit + (jumps × recharge time) + final DropShip transit. Use the route planner to see the exact estimate before committing.
+
+<Warning>
+Long routes through uninhabited or contested space can take weeks or months of in-game time. Plan your transit so you arrive before contract start dates or supply windows close.
+</Warning>
+
+## News ticker
+
+MekHQ loads a year's worth of in-universe news items at the start of each campaign year, drawn from historical BattleTech events. Headlines appear in the daily report panel at the bottom of the screen and reflect the political and military situation appropriate to your campaign date.
+
+News items are purely atmospheric — they do not directly trigger gameplay events — but they are a useful guide to what factions are active, what wars are under way, and what major events are approaching in the timeline.
+
+<Tip>
+Pay attention to news items referencing your employer faction or nearby systems. Approaching major events (like invasions or political upheaval) can affect contract availability and faction standings.
+</Tip>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Factions and standings" icon="handshake" href="guides/universe/factions-and-standings">
+    How your reputation with each faction affects contracts, pricing, and access.
+  </Card>
+  <Card title="Contracts" icon="file-contract" href="guides/missions/contracts">
+    Finding and accepting mercenary contracts that take you across the map.
+  </Card>
+  <Card title="Transport" icon="truck" href="guides/units/transport">
+    Managing DropShips and JumpShips that carry your unit between systems.
+  </Card>
+  <Card title="Random events" icon="dice" href="guides/universe/random-events">
+    Events that can trigger during transit and while stationed at a system.
+  </Card>
+</CardGroup>

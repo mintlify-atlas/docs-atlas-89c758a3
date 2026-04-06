@@ -1,0 +1,154 @@
+---
+title: "The hangar"
+description: "Manage your campaign's military units, assign crew, track status, and remove units from service using the Hangar tab."
+---
+
+The **Hangar** tab is your primary interface for managing every unit in your campaign. Every BattleMech, vehicle, aerospace fighter, DropShip, and infantry platoon you acquire appears here. You can inspect unit details, assign or reassign crew, mothball inactive units, and remove units from your force roster.
+
+## Unit types
+
+MekHQ tracks a wide range of unit types in the hangar. Each type has its own crew requirements, maintenance demands, and transport considerations.
+
+<CardGroup cols={3}>
+  <Card title="BattleMechs" icon="robot" href="guides/units/hangar">
+    Standard and OmniMechs. Require a MechWarrior pilot and a dedicated tech for maintenance.
+  </Card>
+  <Card title="Vehicles" icon="truck" href="guides/units/hangar">
+    Ground combat vehicles from light scout tanks to super-heavy assault platforms. Require a vehicle crew.
+  </Card>
+  <Card title="Aerospace fighters" icon="jet-fighter" href="guides/units/hangar">
+    Aerospace fighters and conventional fighters. Require a pilot rated in aerospace operations.
+  </Card>
+  <Card title="DropShips" icon="shuttle-space" href="guides/units/hangar">
+    Combat and transport DropShips. Self-crewed by their engineering and command staff.
+  </Card>
+  <Card title="JumpShips" icon="rocket" href="guides/units/hangar">
+    Interstellar jump-capable vessels that dock DropShips via collars. Self-crewed.
+  </Card>
+  <Card title="Small craft" icon="plane" href="guides/units/hangar">
+    Shuttles, cutters, and other small spacecraft. Require a pilot and are carried in small craft bays.
+  </Card>
+  <Card title="Battle Armor" icon="shield" href="guides/units/hangar">
+    Powered armor squads. Require Battle Armor-trained infantry to crew.
+  </Card>
+  <Card title="Infantry" icon="person-rifle" href="guides/units/hangar">
+    Conventional infantry platoons including foot, jump, motorized, and mechanized types.
+  </Card>
+  <Card title="ProtoMechs" icon="person" href="guides/units/hangar">
+    Clan-only light combat machines. Operate in Points of five and require specialized pilots.
+  </Card>
+</CardGroup>
+
+## Unit status
+
+Each unit in the hangar displays a status that reflects its current readiness:
+
+| Status | Meaning |
+|---|---|
+| **Functional** | Fully operational with no outstanding damage or missing parts. |
+| **Damaged** | Has sustained damage but has not been assigned for repair. |
+| **In repair** | Currently assigned to a technician for repair work. |
+| **Mothballed** | Placed in long-term storage. Does not accrue maintenance costs or require a tech. |
+| **In transit** | En route from a purchase or transfer and not yet available. |
+| **Refitting** | Undergoing an equipment change via MegaMekLab. |
+
+The hangar list can be filtered by unit type and sorted by name, status, or tech assignment to help you locate specific units quickly.
+
+## Viewing unit details
+
+Click any unit in the hangar list to open its detail panel. This panel shows:
+
+- **Damage display** — A visual representation of the unit's structure and armor, with damaged locations highlighted.
+- **Parts list** — Every component tracked by MekHQ, its current quality rating, and whether it needs repair.
+- **Crew panel** — Currently assigned pilot, gunner(s), and tech, along with their skill levels.
+- **History log** — A chronological record of repairs, maintenance events, and scenario appearances.
+- **Transport assignment** — Which DropShip or other carrier this unit is assigned to, if any.
+
+<Note>
+Right-clicking a unit in the hangar list opens a context menu with quick actions such as assigning to a force, removing from service, or initiating a refit.
+</Note>
+
+## Assigning pilots and crew
+
+Units will not deploy unless they have the required crew. The hangar shows crew assignment state for each unit: **Unsupported** (no tech, no crew), **Unmaintained** (no tech, has crew), **Uncrewed** (has tech, no crew), **Partially Crewed**, or **Fully Crewed**.
+
+<Steps>
+  <Step title="Select the unit">
+    Click the unit in the hangar list to open its detail panel. The **Crew** section shows empty slots for any unassigned positions.
+  </Step>
+  <Step title="Open the pilot assignment dialog">
+    Click the empty pilot or crew slot in the detail panel, or right-click the unit and choose **Assign Pilot** (or **Assign Crew** for multi-crew units).
+  </Step>
+  <Step title="Choose a person from the roster">
+    A dialog lists all eligible personnel who are not already assigned to another unit and whose role and skills match the position. Select the person you want to assign.
+  </Step>
+  <Step title="Assign a technician">
+    To assign a maintenance tech, click the **Tech** slot and choose an available technician. Techs can be assigned to multiple units up to their available work-minute limit.
+  </Step>
+  <Step title="Confirm the assignment">
+    Click **OK**. The unit's crew assignment state updates immediately in the hangar list.
+  </Step>
+</Steps>
+
+<Info>
+Large craft such as DropShips and JumpShips are self-crewed — their crew is drawn from personnel assigned the appropriate large craft roles (pilot, navigator, engineer) rather than from separate slot assignments.
+</Info>
+
+## Unit quality ratings
+
+Every unit has an overall quality rating that reflects the condition of its parts. MekHQ uses a six-tier scale:
+
+| Rating | Label (standard) | Description |
+|---|---|---|
+| A | Excellent | Near-factory quality. Maintenance rolls receive bonuses. |
+| B | Very Good | Minor wear; well above average. |
+| C | Good | Average field condition. |
+| D | Fair | Noticeable wear; maintenance rolls may fail more often. |
+| E | Poor | Significant degradation; parts may be damaged or destroyed during maintenance. |
+| F | Scrap | Severely deteriorated; most parts are at risk each maintenance cycle. |
+
+Quality can improve over time through successful maintenance checks, or degrade when maintenance is neglected or poorly performed. Campaign options allow you to reverse the label names (A becomes worst, F becomes best) to match certain unofficial rulesets.
+
+## Mothballing units
+
+Mothballing places a unit in long-term storage. Mothballed units:
+
+- Do not require a technician assignment.
+- Do not accrue maintenance time or costs.
+- Cannot be deployed to scenarios.
+- Retain their crew assignment information so it can be restored on reactivation.
+
+To mothball a unit, right-click it in the hangar and choose **Mothball Unit**. A technician must be available to perform the mothballing process, which takes time. When you are ready to reactivate the unit, right-click it and choose **Activate Unit** — the previous crew and tech assignments are restored automatically from the stored `MothballInfo` record.
+
+<Tip>
+Mothballing is useful when you have captured or purchased more units than you can crew or afford to maintain. Units can be reactivated when replacements arrive or when the campaign financial situation improves.
+</Tip>
+
+## Removing units from service
+
+To remove a unit permanently from your hangar, right-click it and select one of the following options:
+
+- **Sell unit** — The unit is sold at its current market value (modified by quality and damage). The proceeds are added to your campaign funds.
+- **Salvage unit** — Strips the unit into individual parts, which are placed in the warehouse for future use. Useful for heavily damaged units that would cost more to repair than they are worth.
+- **Remove unit** — Removes the unit from the hangar with no financial transaction. Used to discard units that have no recoverable value.
+
+<Warning>
+Selling or removing a unit is permanent. Make sure you have unassigned its crew and technician first, or those personnel will be left without a unit assignment.
+</Warning>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Maintenance and repairs" icon="wrench" href="guides/units/maintenance-and-repairs">
+    How the maintenance cycle works, repairing damage, and refitting units.
+  </Card>
+  <Card title="Parts and warehouse" icon="boxes-stacked" href="guides/units/parts-and-warehouse">
+    Managing spare parts inventory and acquiring replacement components.
+  </Card>
+  <Card title="Transport and logistics" icon="truck-moving" href="guides/units/transport">
+    Assigning units to DropShip bays and managing jump transport.
+  </Card>
+  <Card title="Personnel overview" icon="users" href="guides/personnel/overview">
+    Managing the MechWarriors, techs, and crew who operate your units.
+  </Card>
+</CardGroup>

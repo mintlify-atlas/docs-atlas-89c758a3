@@ -1,0 +1,148 @@
+---
+title: "Personnel overview"
+description: "An introduction to the personnel system in MekHQ: roles, ranks, statuses, and logs that govern every member of your mercenary unit."
+---
+
+Personnel are the heart of your mercenary unit. Every warrior, technician, doctor, and administrator exists as an individual with their own skills, rank, history, and status. This page explains the fundamental concepts that apply to all personnel.
+
+## Personnel roles
+
+Each person in your unit is assigned a primary role that determines which skills they use in combat and support operations, how they contribute to the unit, and what their default hiring cost looks like.
+
+### Combat roles
+
+<CardGroup cols={3}>
+  <Card title="MechWarrior" icon="robot" href="/guides/personnel/skills-and-experience">
+    Pilots BattleMechs and LAMs. Uses Piloting/Mek and Gunnery/Mek as primary skills.
+  </Card>
+  <Card title="Aerospace Pilot" icon="jet-fighter" href="/guides/personnel/skills-and-experience">
+    Flies aerospace fighters and conventional aircraft. Uses Piloting/Aerospace and Gunnery/Aerospace.
+  </Card>
+  <Card title="Vehicle Crew" icon="truck-monster" href="/guides/personnel/skills-and-experience">
+    Crews ground, naval, and VTOL vehicles. Includes dedicated ground, naval, and VTOL crew subtypes.
+  </Card>
+  <Card title="Battle Armor" icon="shield" href="/guides/personnel/skills-and-experience">
+    Operates Battle Armor suits. Uses Gunnery/BattleArmor as the primary combat skill.
+  </Card>
+  <Card title="Infantry / Soldier" icon="person-military-pointing" href="/guides/personnel/skills-and-experience">
+    Conventional infantry troopers. Uses Small Arms and Anti-Mek skills.
+  </Card>
+  <Card title="ProtoMek Pilot" icon="person-rays" href="/guides/personnel/skills-and-experience">
+    Pilots ProtoMek units. Uses Piloting and Gunnery/ProtoMek skills.
+  </Card>
+</CardGroup>
+
+### Naval and DropShip roles
+
+Personnel assigned to DropShips, JumpShips, and WarShips fill specialized crew positions:
+
+| Role | Function |
+|---|---|
+| Vessel Pilot | Navigates and pilots large spacecraft |
+| Vessel Gunner | Operates capital and bay weapons |
+| Vessel Crew | Handles engineering, damage control, and general operations |
+| Vessel Navigator | Calculates jump routes and hyperspace transits |
+
+### Support roles
+
+<CardGroup cols={3}>
+  <Card title="Technicians" icon="screwdriver-wrench" href="/guides/units/maintenance-and-repairs">
+    Maintain and repair equipment. Subtypes include Mek Tech, Vehicle Mechanic, Aero Tech, Battle Armor Tech, and Astech.
+  </Card>
+  <Card title="Medical" icon="kit-medical" href="/guides/personnel/injuries-and-medical">
+    Doctors and Medics treat injured personnel. Doctor skill level determines healing speed and quality.
+  </Card>
+  <Card title="Administrators" icon="briefcase" href="/guides/finances/overview">
+    Handle command, logistics, transport, and HR functions. Reduce overhead and improve unit efficiency.
+  </Card>
+</CardGroup>
+
+Administrators are divided into four specializations:
+
+| Specialization | Primary function |
+|---|---|
+| Command | Supports force organization and command decisions |
+| Logistics | Manages supply lines and parts procurement |
+| Transport | Coordinates unit movement and shipping |
+| HR | Handles personnel records, morale, and turnover |
+
+## Civilian roles
+
+In addition to military roles, personnel can hold civilian backgrounds such as Dependent, Doctor, Bartender, War Correspondent, and many others. Civilians generally do not participate in combat but may contribute to unit life and certain campaign events.
+
+## Ranks
+
+Every person holds a rank within a rank system. MekHQ supports multiple rank systems drawn from BattleTech lore, including Inner Sphere mercenary, Clan, and faction-specific hierarchies.
+
+Rank affects:
+
+- **Salary** — higher ranks command larger pay
+- **Command eligibility** — the unit commander must hold an appropriate rank
+- **Social interactions** — certain events and negotiations reference rank
+- **Morale** — personnel may have morale responses related to perceived fairness of promotions
+
+Ranks are configured per campaign in the **Campaign Options → Personnel** section, and custom rank tables can be created or imported.
+
+## Personnel status
+
+Every person has a current status that determines whether they are available for duty. The table below lists the main statuses used in MekHQ.
+
+| Status | Category | Description |
+|---|---|---|
+| Active | Operational | Available for assignment and deployment |
+| On Leave | Absent | Temporarily away from the unit |
+| On Maternity Leave | Absent | Away due to pregnancy or newborn care |
+| AWOL | Absent | Absent without leave; may trigger disciplinary events |
+| Student | Absent | Enrolled in an academy or training program |
+| POW | Absent | Prisoner of war, captured by the enemy |
+| MIA | Absent | Missing in action, fate unknown |
+| Enemy Bondsman | Absent | Taken as a bondsman by a Clan opponent |
+| Imprisoned | Absent | Detained within the unit or by authorities |
+| Retired | Departed | Left the unit through the retirement process |
+| Resigned | Departed | Voluntarily left the unit |
+| Sacked | Departed | Dismissed from the unit |
+| Left | Departed | Departed under general circumstances |
+| Deserted | Departed | Fled the unit without authorization |
+| Defected | Departed | Switched allegiance to another faction |
+| KIA | Dead | Killed in action |
+| Wounds | Dead | Died from wounds suffered in battle |
+| Disease / Contagious Disease | Dead | Died from illness |
+| Accidental | Dead | Died in an accident |
+| Natural Causes / Old Age | Dead | Died of natural causes |
+| Suicide / Seppuku | Dead | Died by suicide |
+| Background Character | Special | A non-player background figure tracked in the system |
+| Camp Follower | Special | Follows the unit without formal membership |
+
+<Note>
+Personnel with a departed or dead status are retained in campaign records for historical reference but no longer count against your active roster or payroll.
+</Note>
+
+## Personnel logs
+
+Every person maintains four distinct logs that record their history with the unit.
+
+| Log type | What it records |
+|---|---|
+| **Assignment log** | Unit and role assignments over time, transfers, and postings |
+| **Medical log** | Injuries sustained, treatments received, and recovery milestones |
+| **Service log** | Contract participation, deployments, and notable actions |
+| **Personal log** | Life events including marriage, children, education, and personal milestones |
+
+Access a person's logs by opening their personnel file and navigating to the **Logs** tab.
+
+## Related topics
+
+<CardGroup cols={2}>
+  <Card title="Hiring and recruitment" icon="user-plus" href="/guides/personnel/hiring-and-recruitment">
+    Add new personnel through the market or direct hiring.
+  </Card>
+  <Card title="Skills and experience" icon="graduation-cap" href="/guides/personnel/skills-and-experience">
+    Understand how skills work and how personnel improve over time.
+  </Card>
+  <Card title="Injuries and medical care" icon="heart-pulse" href="/guides/personnel/injuries-and-medical">
+    Manage injuries and the medical system.
+  </Card>
+  <Card title="Awards and morale" icon="award" href="/guides/personnel/awards-and-morale">
+    Track awards, unit morale, and personnel retention.
+  </Card>
+</CardGroup>

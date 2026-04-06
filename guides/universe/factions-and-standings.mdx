@@ -1,0 +1,162 @@
+---
+title: "Factions and standings"
+description: "Understand the major BattleTech factions in MekHQ, how the Faction Standings system tracks your reputation, and how regard affects contracts and campaign options."
+---
+
+MekHQ models the full political landscape of the BattleTech universe. Every faction you encounter — from the Great Houses to the Clans to the independent Periphery realms — tracks a separate **Regard** value that reflects how much that faction trusts, respects, or fears your mercenary command.
+
+## Major faction groups
+
+<AccordionGroup>
+  <Accordion title="Great Houses (Inner Sphere)">
+    The five Successor States that have contested control of the Inner Sphere since the fall of the Star League:
+
+    - **House Davion** — Federated Suns (`FS`)
+    - **House Liao** — Capellan Confederation (`CC`)
+    - **House Marik** — Free Worlds League (`FWL`)
+    - **House Steiner** — Lyran Commonwealth (`LC`) / Lyran Alliance (`LA`)
+    - **House Kurita** — Draconis Combine (`DC`)
+
+    The Great Houses are the most common employers for mercenaries. Their historical relationships with mercenary units vary widely: the Draconis Combine is traditionally skeptical of hired soldiers, while the Federated Suns and Free Worlds League have generally maintained more open hiring practices.
+  </Accordion>
+  <Accordion title="Clans">
+    The Clan Invasion (beginning 3050) introduces a set of warrior cultures descending from Kerensky's Star League Defense Force. Clan factions use the **Batchall** system rather than conventional contract negotiations — they may challenge your unit to ritual combat to determine whether you are worthy opponents.
+
+    Notable Clans include Clan Wolf, Clan Jade Falcon, Clan Ghost Bear, Clan Smoke Jaguar, and others. Clan factions start with a Regard of 0.0 by default. Standing with Clan factions unlocks or restricts Batchall interactions.
+  </Accordion>
+  <Accordion title="ComStar and Word of Blake">
+    **ComStar** (`CS`) controls the HPG network and operates the Com Guards. It is a quasi-religious organization that officially maintains neutrality while exercising enormous political influence. The **Word of Blake** (`WoB`) is a splinter faction that eventually triggers the Jihad.
+
+    ComStar's willingness to hire mercenaries and its regard for your unit affects access to HPG communications and certain contract types.
+  </Accordion>
+  <Accordion title="Periphery states">
+    Independent realms beyond the Successor States include the Taurian Concordat (`TC`), Magistracy of Canopus (`MOC`), Outworlds Alliance (`OA`), and Marian Hegemony, among others. Periphery employers tend to pay less but can offer unique contracts and equipment.
+  </Accordion>
+  <Accordion title="Mercenaries and pirates">
+    **Mercenary** (`MERC`) is treated as a faction in its own right for standing purposes — it represents your reputation within the broader mercenary community. **Pirates** (`PIR`) are a distinct faction. Piracy-related missions track a separate infamy index that affects how legitimate factions perceive your unit.
+  </Accordion>
+</AccordionGroup>
+
+## The faction standings system
+
+Faction standings are managed by the `FactionStandings` class (introduced in MekHQ 0.50.07). Each faction maintains a numeric **Regard** value that ranges from **−60** (minimum) to **+60** (maximum for your own faction) or **+40** (maximum for other factions).
+
+Regard starts at **0.0** (neutral) for most factions and is adjusted based on political relationships, contract outcomes, and the passage of time.
+
+### Standing levels
+
+Regard is grouped into nine standing levels (0–8). Your level with a faction determines the modifiers that apply across all interactions with them.
+
+| Level | Regard range | Negotiation modifier | Contract pay | Barrack costs | Status |
+|-------|-------------|----------------------|--------------|---------------|--------|
+| 0 | −60 to −50 | −4 | ×0.60 | ×3.0 | **Outlawed** |
+| 1 | −50 to −40 | −3 | ×0.70 | ×2.0 | Outlawed |
+| 2 | −40 to −25 | −2 | ×0.80 | ×1.75 | Hostile |
+| 3 | −25 to −10 | −1 | ×0.90 | ×1.5 | Unfavorable |
+| 4 | −10 to +10 | 0 | ×1.00 | ×1.0 | Neutral |
+| 5 | +10 to +25 | +1 | ×1.05 | ×1.0 | Favorable |
+| 6 | +25 to +40 | +2 | ×1.10 | ×0.85 | Trusted |
+| 7 | +40 to +50 | +3 | ×1.15 | ×0.80 | Honored |
+| 8 | +50 to +60 | +4 | ×1.20 | ×0.75 | **Command circuit access** |
+
+<Note>
+Standing Level 8 grants **Command Circuit access** with that faction, reducing JumpShip recharge time at their controlled stations to 10 hours instead of the standard 6–7 days.
+</Note>
+
+<Warning>
+Standing Levels 0 and 1 mark your unit as **Outlawed** by that faction. While outlawed, you cannot accept contracts from them and may face active hostility when operating in their territory.
+</Warning>
+
+### Effects on gameplay
+
+High standing with a faction unlocks benefits across multiple systems:
+
+- **Contract negotiations** — positive negotiation modifiers mean better initial offers and improved renegotiation outcomes.
+- **Contract pay** — the contract pay multiplier applies directly to all payment amounts from that faction.
+- **Resupply** — higher standing increases the weight and priority of resupply deliveries.
+- **Recruitment** — more recruitment tickets and better recruitment roll modifiers when hiring through faction channels.
+- **Unit market** — positive rarity modifiers mean better equipment becomes available on faction-affiliated markets.
+- **Barrack costs** — friendly factions charge less for your unit to be garrisoned in their territory.
+- **Support points** — standing affects the support points awarded at contract start and periodically throughout a contract (relevant to StratCon).
+
+## Regard changes
+
+Regard is not static. It rises and falls based on your actions and the passage of time.
+
+### What increases regard
+
+- **Contract success** — completing a contract successfully for a faction awards a fixed regard increase with that employer.
+- **Partial success** — partial contract completions award a smaller regard increase.
+- **Allied faction spillover** — success for a faction may also positively affect regard with factions allied to your employer.
+
+### What decreases regard
+
+- **Contract failure** — failing a mission reduces regard with the employer.
+- **Contract breach** — breaking a contract imposes a significant regard penalty.
+- **Time degradation** — regard naturally degrades toward zero over time at a rate of **0.375 per degradation cycle** if you are not actively working for a faction. This reflects the realities of mercenary life: you must continue working for factions to maintain your reputation with them.
+- **Enemy faction penalties** — working for a faction reduces regard with their known enemies.
+
+<Tip>
+Regard degrades slowly over time. To maintain high standing with a faction, accept contracts from them regularly rather than letting long gaps develop between engagements.
+</Tip>
+
+## Improving standings
+
+<Steps>
+  <Step title="Choose your primary employer">
+    Decide which factions are most important to your campaign goals. Concentrate your contracts on those factions to build regard efficiently. Your own campaign faction starts with a climate adjustment that supports higher regard.
+  </Step>
+  <Step title="Complete contracts successfully">
+    Every successful contract completion awards regard with the employer. Partial successes award a smaller amount. Avoid breaching contracts — the regard penalty is severe and can take many missions to recover from.
+  </Step>
+  <Step title="Monitor standing levels">
+    Track your regard values in the Faction Standings view. Watch for factions approaching Outlawed status (Regard below −40) and take corrective action before you lose access to their contracts entirely.
+  </Step>
+  <Step title="Manage allied and enemy factions">
+    Working for one faction affects your standing with their allies and enemies. Before accepting a contract, consider the diplomatic ripple effects — helping House Davion may hurt your standing with House Liao.
+  </Step>
+  <Step title="Unlock Command Circuit access">
+    Reach Standing Level 8 with a major faction to unlock Command Circuit access, dramatically reducing travel time through their territory. This is one of the most powerful logistical advantages in the game.
+  </Step>
+</Steps>
+
+## Faction-specific mechanics
+
+### Clan Batchall
+
+Clan factions that have positive standing with your unit (`isBatchallAllowed` is true at Standing Level 2 and above) may issue a **Batchall** — a ritual challenge to determine the forces committed on each side of an engagement. Accepting a Batchall and fighting honorably can improve your standing with that Clan.
+
+### Mercenary relations
+
+Different factions have historically variable attitudes toward mercenaries, modeled by `MercenaryRelations`. Some factions (like the Draconis Combine) have periods where they distrust or actively dislike mercenaries, while others have more positive historical relationships. These historical modifiers adjust the baseline regard adjustments you receive from contract outcomes.
+
+### Accolades and censures
+
+The standing system can generate formal **Accolades** (positive recognition events) or **Censures** (negative formal reprimands) at significant standing thresholds. These are narrative events that appear in your campaign reports and may carry additional modifiers beyond the standard regard changes.
+
+## Viewing faction relationships
+
+Your current regard values and standing levels with all tracked factions are displayed in the Faction Standings panel. Access it from the **Reports** menu or from the relevant contract negotiation screens.
+
+The panel shows each faction's:
+- Current Regard value (numeric)
+- Standing level (0–8)
+- Active status flags (Outlawed, Command Circuit access, etc.)
+- Trend indicator (rising or falling)
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Contracts" icon="file-contract" href="guides/missions/contracts">
+    How contract outcomes feed back into faction standing changes.
+  </Card>
+  <Card title="Against the Bot" icon="robot" href="guides/missions/against-the-bot">
+    The automated contract system and how faction standing affects available contracts.
+  </Card>
+  <Card title="Interstellar map" icon="map" href="guides/universe/interstellar-map">
+    Navigating between faction-controlled systems and HPG coverage.
+  </Card>
+  <Card title="Random events" icon="dice" href="guides/universe/random-events">
+    Standing-related events such as censures, ultimatums, and going rogue.
+  </Card>
+</CardGroup>

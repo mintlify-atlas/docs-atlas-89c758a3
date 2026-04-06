@@ -1,0 +1,210 @@
+---
+title: "Building from source"
+description: "How to clone, build, and run MekHQ from source using Gradle, including IDE setup and test execution."
+---
+
+MekHQ is a Java application built with Gradle. It depends on two sibling projects — **MegaMek** and **MegaMekLab** — which must be present alongside it for a full build.
+
+## Prerequisites
+
+- **JDK 17 or later.** MekHQ's build toolchain targets Java 17. Download from [Adoptium](https://adoptium.net/) or your OS package manager.
+- **Git.** Required to clone the repositories.
+- Gradle is invoked via the included wrapper (`gradlew`). You do not need to install Gradle separately.
+
+<Note>
+  Gradle's parallel build is enabled by default (`org.gradle.parallel=true` in `gradle.properties`). Build caching is also enabled. Both settings reduce incremental build times significantly.
+</Note>
+
+## Repository layout
+
+MekHQ uses a multi-project structure. All three repositories must be checked out as siblings in the same parent directory:
+
+```text
+workspace/
+├── megamek/         # Core BattleTech game engine
+├── megameklab/      # Unit builder and editor
+└── mekhq/           # Campaign management (this project)
+```
+
+<Warning>
+  If `megamek` and `megameklab` are not present at the expected relative paths, the MekHQ build will fail when resolving dependencies.
+</Warning>
+
+## Cloning the repositories
+
+<Steps>
+  <Step title="Create a workspace directory">
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    mkdir ~/megamek-workspace
+    cd ~/megamek-workspace
+    ```
+
+    ```powershell Windows
+    mkdir C:\megamek-workspace
+    cd C:\megamek-workspace
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Clone all three repositories">
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    git clone https://github.com/MegaMek/megamek.git
+    git clone https://github.com/MegaMek/megameklab.git
+    git clone https://github.com/MegaMek/mekhq.git
+    ```
+
+    ```powershell Windows
+    git clone https://github.com/MegaMek/megamek.git
+    git clone https://github.com/MegaMek/megameklab.git
+    git clone https://github.com/MegaMek/mekhq.git
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Verify the layout">
+    Confirm you have the three directories side by side before proceeding:
+
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    ls ~/megamek-workspace/
+    # megamek  megameklab  mekhq
+    ```
+
+    ```powershell Windows
+    dir C:\megamek-workspace\
+    # megamek  megameklab  mekhq
+    ```
+
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Building
+
+All Gradle commands are run from inside the `mekhq/` directory.
+
+<Steps>
+  <Step title="Build the project">
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    cd mekhq
+    ./gradlew build
+    ```
+
+    ```powershell Windows
+    cd mekhq
+    gradlew.bat build
+    ```
+
+    </CodeGroup>
+
+    This compiles the source code, runs tests, and produces distribution artifacts in `MekHQ/build/distributions/`.
+  </Step>
+  <Step title="Run from source">
+    To launch MekHQ directly without creating a distribution package:
+
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    ./gradlew run
+    ```
+
+    ```powershell Windows
+    gradlew.bat run
+    ```
+
+    </CodeGroup>
+  </Step>
+  <Step title="Run tests only">
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    ./gradlew test
+    ```
+
+    ```powershell Windows
+    gradlew.bat test
+    ```
+
+    </CodeGroup>
+
+    Test results are written to `MekHQ/build/reports/tests/test/index.html`.
+  </Step>
+  <Step title="Build without running tests">
+    <CodeGroup>
+
+    ```bash Linux / macOS
+    ./gradlew build -x test
+    ```
+
+    ```powershell Windows
+    gradlew.bat build -x test
+    ```
+
+    </CodeGroup>
+  </Step>
+</Steps>
+
+## Common Gradle tasks
+
+| Task | Description |
+|---|---|
+| `build` | Compiles, tests, and packages the project. |
+| `run` | Launches MekHQ directly from compiled sources. |
+| `test` | Runs the test suite. |
+| `clean` | Deletes build outputs. |
+| `javadoc` | Generates the API documentation. |
+| `jar` | Creates the application JAR without packaging a full distribution. |
+
+## IDE setup
+
+### IntelliJ IDEA (recommended)
+
+<Steps>
+  <Step title="Open as a Gradle project">
+    In IntelliJ, select **File → Open** and choose the `mekhq/` directory. IntelliJ detects the `build.gradle` and imports the project automatically.
+  </Step>
+  <Step title="Enable EditorConfig">
+    Go to **Settings → Editor → Code Style** and ensure **Enable EditorConfig support** is checked. The `.editorconfig` file in the repository root configures indentation, line endings, and encoding automatically.
+  </Step>
+  <Step title="Install the Google Java Format plugin (optional)">
+    MekHQ follows the Google Java Style Guide for code not covered by EditorConfig. The [Google Java Format](https://plugins.jetbrains.com/plugin/8527-google-java-format) plugin can enforce this automatically on save.
+  </Step>
+  <Step title="Configure the JDK">
+    Go to **File → Project Structure → SDKs** and confirm Java 17 is selected as the project SDK.
+  </Step>
+</Steps>
+
+### Eclipse
+
+Import the project using **File → Import → Gradle → Existing Gradle Project** and point to the `mekhq/` directory. Enable EditorConfig support via the Eclipse EditorConfig plugin.
+
+### VS Code
+
+Install the **Extension Pack for Java** and **Gradle for Java** extensions. Open the `mekhq/` directory and the Gradle tasks panel will appear in the sidebar.
+
+## Style guide
+
+MekHQ uses a two-tier style approach:
+
+1. **EditorConfig** (`.editorconfig` at the repository root): enforces basics — UTF-8 encoding, LF line endings, 4-space indentation, 120-character line length.
+2. **Google Java Style Guide**: covers everything else, including naming conventions, ordering, and formatting details. See [google.github.io/styleguide/javaguide.html](https://google.github.io/styleguide/javaguide.html).
+
+When in doubt, follow the surrounding code's conventions. Pull requests with significant style deviations may be asked to reformat before merging.
+
+## Troubleshooting
+
+**Build fails with "Cannot resolve dependency"**
+Confirm that `megamek/` and `megameklab/` exist at the same directory level as `mekhq/`. The Gradle build resolves these as local file dependencies via relative paths.
+
+**`UnsupportedClassVersionError` at runtime**
+Your runtime JRE is older than the compiled bytecode. Ensure both the JDK used to compile (Java 17+) and the JRE used to run are version 17 or later.
+
+**Out of memory during build**
+Increase the Gradle JVM heap by adding `org.gradle.jvmargs=-Xmx2g` to `mekhq/gradle.properties` (a `properties_local.gradle` file can also override this locally without touching the tracked file).

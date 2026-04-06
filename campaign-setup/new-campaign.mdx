@@ -1,0 +1,136 @@
+---
+title: "Creating a new campaign"
+description: "A step-by-step guide to starting a new MekHQ campaign, covering name, start date, faction, and preset selection."
+---
+
+Starting a new campaign in MekHQ walks you through a short setup sequence before dropping you into the main interface. Each choice you make here shapes the rules and context for your entire run, so it is worth understanding what each option does before committing.
+
+## Before you begin
+
+<Info>
+MekHQ generates a random mercenary company name for you automatically. You can keep it or overwrite it with anything you like.
+</Info>
+
+<Steps>
+  <Step title="Launch MekHQ and open the new campaign dialog">
+    On the main menu, click **New Campaign**. MekHQ immediately begins loading the planetary systems database and parts store — this can take a few seconds on first launch.
+
+    Once loading finishes, the new campaign dialog opens with the General tab active. This is also the same dialog that appears when you apply or customize a campaign preset.
+  </Step>
+
+  <Step title="Enter a campaign name">
+    The **Campaign Name** field at the top of the General tab is pre-filled with a randomly generated mercenary company name (produced by `BackgroundsController.randomMercenaryCompanyNameGenerator`). Type over it to use your own name.
+
+    The name appears in the title bar, in saved-file names, and in any in-game references to your unit. Pick something you are happy seeing repeatedly.
+  </Step>
+
+  <Step title="Set the start date">
+    Click the **Date** button to open the date chooser. The date you pick determines:
+
+    - Which equipment is available (technology is gated by year and tech level).
+    - Which factions exist and what territory they control.
+    - The era context for AtB and StratCon contract generation.
+    - The baseline skill level of randomly generated opponents.
+
+    The default start date is **1 January 3067** — the opening year of the FedCom Civil War.
+
+    Common starting points in BattleTech history:
+
+    | Era | Suggested date | Character |
+    |-----|---------------|-----------|
+    | Late Succession Wars | 3025 | Low-tech, scarce supplies, Introductory Box Set equipment |
+    | Clan Invasion | 3050–3052 | Inner Sphere scrambles to respond; Clan tech appears |
+    | Post-Tukayyid / Truce | 3052–3067 | Relative stability; mixed IS/Clan tech |
+    | FedCom Civil War | 3067–3068 | High intensity; full IS tech; StratCon shines here |
+    | Jihad | 3068–3081 | WoB aggression; chaotic contract environment |
+    | Dark Age / IlClan | 3085+ | Fragmented IS; HPG blackout; new factions |
+
+    <Tip>
+    If this is your first campaign, **3025 or 3050** are excellent starting points. Equipment is straightforward, finances are easier to manage, and the technology gap between your unit and opponents is smaller.
+    </Tip>
+  </Step>
+
+  <Step title="Choose a starting faction">
+    The **Faction** dropdown lists every faction active on the date you selected. Your faction choice affects:
+
+    - The rank system applied to your personnel by default.
+    - Which factions you can cross-reference for parts and equipment acquisition.
+    - Clan affiliation rules (Clan factions enforce Clan tech access restrictions).
+    - Starting location options on the interstellar map.
+
+    For a mercenary campaign, select **Mercenary (MERC)**. This is the standard choice and is what all AtB and StratCon contract generators assume.
+
+    <Tip>
+    House Davion (Federated Suns) and House Marik (Free Worlds League) tend to have accessible Inner Sphere tech and a large contract pool in the 3025–3067 era. They are good picks for new players running non-mercenary campaigns.
+    </Tip>
+
+    <Note>
+    Some factions only appear on certain dates. If you cannot find a faction, check that your start date matches the era in which that faction existed.
+    </Note>
+  </Step>
+
+  <Step title="Select a campaign preset (optional)">
+    Below the faction selector, a **Preset** picker lets you apply a saved bundle of campaign options before the campaign loads. Presets configure everything from skill advancement rates to AtB rules to financial settings in one step.
+
+    You have three choices:
+
+    - **Select a preset** — applies the preset as-is and closes the picker.
+    - **Customize a preset** — opens the full Campaign Options dialog pre-populated with the preset's values so you can tweak individual settings before applying.
+    - **No preset** — starts with MekHQ's built-in defaults.
+
+    See [Campaign presets](/campaign-setup/presets) for descriptions of the presets that ship with MekHQ.
+
+    <Tip>
+    New players should choose the **Beginner** or default preset and leave campaign options at their defaults for the first campaign. You can always adjust settings mid-campaign from the **Manage Campaign** menu.
+    </Tip>
+  </Step>
+
+  <Step title="Configure campaign options">
+    If you chose **Customize a preset** or want to review settings before starting, the Campaign Options dialog opens. This is the same dialog available at any time from **Manage Campaign → Campaign Options**.
+
+    You do not need to change anything here to start playing. See [Campaign options](/campaign-setup/campaign-options) for a full walkthrough of every tab.
+
+    Click **OK** when finished to confirm your settings.
+  </Step>
+
+  <Step title="Confirm and start">
+    Click **Finish** (or **OK**, depending on dialog mode) to finalize the campaign. MekHQ will:
+
+    1. Create the `Campaign` object with your chosen name, date, faction, and options.
+    2. Place your unit at the default starting location — **Galatea**, the mercenary hiring hall world, unless a preset specified a different planet.
+    3. Initialize finances with zero C-bills (unless a preset or company generation added starting funds).
+    4. Open the main campaign interface with the Hangar, Personnel, and other tabs ready.
+
+    <Note>
+    No personnel or units are added automatically unless you used a preset that includes company generation options. Most players recruit their first MechWarriors and acquire 'Mechs through the Personnel Market and Unit Market in the first few in-game days.
+    </Note>
+  </Step>
+</Steps>
+
+## What happens after creation
+
+Once the campaign loads, a few systems initialize in the background:
+
+- **Parts store** — the full catalog of available parts is indexed for your tech level and date.
+- **Personnel market** — the hiring pool populates based on your faction and market settings.
+- **Contract market** — if AtB or StratCon is enabled, initial contract offers generate at the start of the first month.
+- **Reputation** — starts at zero; improves as you complete contracts.
+
+Your first actions will typically be recruiting a commander (if one was not generated), hiring MechWarriors, and acquiring starting 'Mechs or vehicles through the Unit Market or by purchasing them outright.
+
+## Tips for new players
+
+<CardGroup cols={2}>
+  <Card title="Start in 3025" icon="calendar" href="/campaign-setup/new-campaign">
+    The Succession Wars era has a narrow tech base, which means fewer overwhelming choices. Introductory-level equipment is cheap to maintain and easy to source.
+  </Card>
+  <Card title="Pick Mercenary faction" icon="shield-halved" href="/campaign-setup/new-campaign">
+    The Mercenary faction unlocks the full AtB and StratCon contract system and avoids faction-specific acquisition penalties.
+  </Card>
+  <Card title="Use a preset" icon="sliders" href="/campaign-setup/presets">
+    A preset handles all the campaign options for you. Start with the default or a community-recommended preset rather than configuring options from scratch.
+  </Card>
+  <Card title="Read the finances guide" icon="coins" href="/guides/finances/overview">
+    Finances are the most common place new players get stuck. Understanding overhead, contract payment, and parts costs early saves frustration.
+  </Card>
+</CardGroup>

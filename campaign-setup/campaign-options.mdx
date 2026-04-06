@@ -1,0 +1,254 @@
+---
+title: "Campaign options"
+description: "A tour of the Campaign Options dialog in MekHQ, covering every major tab and the settings that matter most."
+---
+
+Campaign options control almost every rule in MekHQ: how personnel age and retire, how equipment degrades, how contracts are generated, and how difficult the game is. You can open the dialog at any time from **Manage Campaign → Campaign Options**, or during new campaign setup.
+
+The dialog is organized into five top-level tabs, each containing sub-tabs for more specific categories.
+
+<Note>
+Changes take effect immediately when you click **OK**. Some settings — such as enabling StratCon or changing the tech level — can have large downstream effects on an ongoing campaign. Read the relevant section before changing these mid-campaign.
+</Note>
+
+## Tab overview
+
+<AccordionGroup>
+  <Accordion title="General">
+    The General tab covers campaign-wide identity settings and the reputation system.
+
+    **Campaign identity**
+    - **Campaign name** — the name displayed in the title bar and saved files.
+    - **Date** — the current in-game date. Changing this after campaign creation is not recommended.
+    - **Faction** — your unit's faction affiliation. Affects rank systems and acquisition rules.
+    - **Camouflage and icon** — visual identifiers for your force in battle.
+
+    **Reputation**
+    - **Manual unit rating modifier** — adds a flat bonus or penalty to your calculated Dragoon Rating. Useful for adjusting difficulty without touching other settings.
+    - **Clamp reputation pay multiplier** — prevents the reputation multiplier on contract pay from exceeding 1.0 (so a poor reputation cannot inflate payments).
+    - **Reduce reputation performance modifier** — reduces the weight that recent combat performance has on your rating.
+    - **Reputation performance modifier cut-off** — sets the number of years of combat history that feed into the performance modifier (default: 10 years).
+
+    <Tip>
+    New players should leave all reputation settings at their defaults. The Dragoon Rating system is self-balancing — your contracts will naturally match your unit's combat power as you build reputation.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Human Resources">
+    Human Resources covers all personnel-related settings, organized into five sub-tabs: Personnel, Biography, Relationships, Turnover & Retention, and Salaries.
+
+    **Personnel sub-tab**
+
+    Core rules for how personnel behave:
+    - **Tactics, initiative bonus, toughness, edge** — toggle whether these Special Pilot Abilities (SPAs) are active for your personnel.
+    - **Personnel logs** — enable or disable logging of skill gains, ability acquisitions, personnel transfers, and kill records. Useful for record-keeping but adds save file size.
+    - **Awards** — configure automatic award granting based on kills, contract completions, and time in service. The **Award Bonus** setting controls whether awards grant XP, C-bill bonuses, or both.
+    - **Medical** — control injury healing times, advanced medical rules, and medical staff effectiveness.
+    - **Prisoners and dependents** — set rules for capturing and ransoming prisoners, and whether dependents accompany your unit.
+
+    **Biography sub-tab**
+
+    Controls background generation and life events:
+    - **Backgrounds** — enable random backstory generation for new personnel.
+    - **Death** — configure random death from age, injuries, or accidents.
+    - **Education** — enable the education system, where personnel can attend academies to improve skills over time.
+    - **Name and portrait generation** — control whether MekHQ auto-generates names and portraits.
+    - **Rank system** — choose which rank table your unit uses (ComStar, Clan, mercenary, or custom house ranks).
+
+    **Relationships sub-tab**
+
+    Optional social simulation rules:
+    - **Marriage** — enable random marriages between personnel.
+    - **Divorce** — enable random divorces.
+    - **Procreation** — enable pregnancy and birth events.
+
+    These systems add narrative depth but have no direct gameplay effect on combat.
+
+    **Turnover & Retention sub-tab**
+
+    Controls how often personnel leave your unit:
+    - **Turnover enabled** — when active, personnel periodically check whether they want to stay. Checks factor in morale, pay, and personal circumstances.
+    - **Fatigue** — track accumulated fatigue from continuous deployment; fatigued personnel perform worse and are more likely to leave.
+
+    <Warning>
+    Enabling turnover without stable finances or good morale management can cause rapid personnel loss. New players should leave turnover disabled until they understand the financial system.
+    </Warning>
+
+    **Salaries sub-tab**
+
+    Set monthly salary rates per role category (combat, support, civilian). Salaries interact directly with the **Pay for Salaries** option in the Finances tab.
+  </Accordion>
+
+  <Accordion title="Advancement">
+    The Advancement tab covers experience points, skill improvement, and Special Pilot Abilities (SPAs). It has three sub-tabs: Awards & Randomization, Skills, and Abilities.
+
+    **Awards & Randomization sub-tab**
+
+    - **XP awards** — configure how much XP personnel earn for kills, scenarios won, and contract completions.
+    - **Skill randomization** — set the dice tables and target numbers used when generating random skill values for new personnel. Affects how capable fresh recruits are.
+    - **Recruitment bonuses** — optionally award bonus XP when hiring personnel above a certain skill threshold.
+
+    **Skills sub-tab**
+
+    Fine-tune the target numbers, costs, and XP thresholds for each skill category:
+    - Gunnery skills (Mek, vehicle, aerospace, etc.)
+    - Piloting skills
+    - Support skills (tech, medic, admin, etc.)
+    - Utility and roleplay skills
+
+    These settings let you make skill advancement faster or slower than the defaults.
+
+    **Abilities sub-tab**
+
+    Toggle which SPAs are available to personnel during the campaign. Categories include:
+    - Combat abilities (weapon specialization, multi-tasker, etc.)
+    - Maneuvering abilities (dodge, jumping, etc.)
+    - Utility abilities (administrator, doctor, etc.)
+    - Character flaws
+    - Character creation-only abilities
+
+    <Tip>
+    Leave the Abilities settings at their defaults unless you are deliberately running a game with restricted or expanded SPA options. Removing combat abilities mid-campaign will not strip existing abilities from personnel.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Logistics & Maintenance">
+    This tab governs equipment acquisition, repair, and maintenance. It has two sub-tabs: Supplies & Acquisition, and Repair & Maintenance.
+
+    **Supplies & Acquisition sub-tab**
+
+    Controls how your tech staff sources parts:
+
+    - **Waiting period** — the number of days between acquisition attempts per part.
+    - **Acquisition type** — who makes acquisition rolls: your administrator, your tech, or both.
+    - **Use functional appraisal** — allows personnel with appraisal skills to improve acquisition rolls.
+    - **Clan acquisition penalty / IS acquisition penalty** — roll penalties when buying parts from the opposing tech base.
+    - **Max acquisitions per day** — caps how many part orders can be placed per day to prevent instant restocking.
+
+    **Planetary acquisition** settings extend sourcing to nearby star systems:
+    - **Use planetary acquisition** — enables sourcing parts from other planets (slower, sometimes cheaper).
+    - **Max jumps** — how far away the search extends.
+    - **Faction limit** — whether acquisition is restricted to allied or neutral faction space.
+
+    **Tech limits sub-tab**
+
+    - **Tech level** — sets the maximum technology level available: Introductory, Standard, Advanced, Experimental, or Unofficial. This is one of the most impactful settings for campaign difficulty and flavor.
+    - **Use era mods** — applies era-specific target number modifiers to repair and acquisition rolls, making pre-invasion tech harder to repair in post-invasion eras and vice versa.
+
+    **Repair & Maintenance sub-tab**
+
+    - **Check maintenance** — enables periodic maintenance rolls. Neglected units degrade in quality over time.
+    - **Maintenance cycle (days)** — how often maintenance checks occur.
+    - **Maintenance bonus** — flat modifier to all maintenance rolls (positive values make it easier to pass).
+    - **Use quality maintenance** — ties maintenance results to part quality ratings (A through F).
+    - **Log maintenance** — records all maintenance events in the unit log.
+    - **Use quirks** — enables BattleMech quirk rules during combat and maintenance.
+
+    **Mass Repair / Mass Salvage (MRMS)** provides batch repair tools:
+    - Configure whether MRMS uses extra time, rush jobs, or carryover repairs.
+    - Set whether MRMS scraps impossible-to-repair components automatically.
+
+    <Tip>
+    For new players: enable maintenance checking but set the cycle to 30 days and leave the bonus at 0. This keeps equipment degradation meaningful without requiring constant micromanagement.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="Strategic Operations">
+    Strategic Operations covers the financial system, contract and unit markets, faction standing, reputation, and rulesets (AtB / StratCon). It has four sub-tabs: Finances, Markets, Systems, and Rulesets.
+
+    **Finances sub-tab**
+
+    General financial rules:
+
+    - **Pay for parts / repairs / units / salaries / overhead / maintenance / transport / recruitment / food / housing** — toggle which expense categories are active. Disabling categories simplifies bookkeeping; enabling all of them is the most realistic setting.
+    - **Use loan limits** — prevents your unit from taking on more debt than your assets can support.
+    - **Use percentage maintenance** — calculates maintenance costs as a percentage of unit value rather than a flat rate.
+    - **Use peacetime cost** — continues paying overhead even when not on a contract.
+    - **Financial year duration** — set whether financial year reports are annual, quarterly, or monthly.
+    - **Sell units / sell parts** — allow or forbid selling equipment to raise funds.
+    - **Use taxes** — apply a configurable tax rate to income.
+    - **Use share system** — distribute a portion of contract income to personnel as profit-sharing instead of flat salaries.
+
+    **Price multipliers** adjust buy and sell prices for equipment by type (IS, Clan, common parts, etc.).
+
+    <Tip>
+    New players: disable **Pay for food** and **Pay for housing** to reduce overhead complexity. Enable **Pay for salaries**, **Pay for parts**, and **Pay for overhead** as a realistic but manageable starting set.
+    </Tip>
+
+    **Markets sub-tab**
+
+    - **Personnel market style** — choose the market type for hiring: the new personnel market, the legacy market, or disabled.
+    - **Unit market method** — controls how units appear for purchase (open market, faction-limited, etc.).
+    - **Contract market method** — sets whether contracts are generated via the AtB monthly market or another method.
+
+    **Systems sub-tab**
+
+    - **Reputation** — configure the Dragoon Rating system that tracks your unit's standing.
+    - **Faction standing** — enable a separate faction standing system that tracks your relationships with specific factions, unlocking bonuses and penalties for allied or hostile factions.
+    - **A Time of War (AToW)** — enable AToW-compatible character creation rules.
+
+    **Rulesets sub-tab**
+
+    Contains StratCon (Strategic Context) settings:
+
+    - **StratCon play type** — choose how StratCon scenarios are generated and tracked.
+    - **Skill level** — the overall difficulty level of opposing forces: Ultra-Green, Green, Regular, Veteran, or Elite. This affects contract difficulty across all AtB/StratCon content.
+    - **Use drop ships** — enable DropShip rules for campaign logistics.
+    - **Regional Mek variations** — use era- and faction-accurate 'Mech variants instead of generic opponents.
+    - **Weather, light, and planetary conditions** — enable environmental modifiers in generated scenarios.
+    - **Auto-configure munitions** — automatically load optimal ammunition types before each scenario.
+    - **SPA upgrade intensity** — controls how aggressively the opponent force gains SPAs over time.
+
+    <Warning>
+    StratCon significantly changes how contracts and scenarios work. Do not enable StratCon mid-campaign without reading the [StratCon guide](/guides/missions/stratcon) first — it requires specific contract market settings to function correctly.
+    </Warning>
+  </Accordion>
+</AccordionGroup>
+
+## Settings reference for new vs. experienced players
+
+<Tabs>
+  <Tab title="Recommended for new players">
+    These settings reduce complexity while keeping the core MekHQ experience intact:
+
+    | Category | Recommended setting |
+    |----------|-------------------|
+    | Tech level | Standard (3050 era) or Introductory (pre-Clan) |
+    | Skill level | Regular |
+    | Maintenance cycle | 30 days |
+    | Pay for salaries | Enabled |
+    | Pay for overhead | Enabled |
+    | Pay for food / housing | Disabled |
+    | Turnover | Disabled |
+    | Relationships | Disabled |
+    | Education | Disabled |
+    | StratCon | Disabled until comfortable with AtB basics |
+    | Reputation | Default settings |
+
+    A preset configured for new players will apply most of these automatically. See [Campaign presets](/campaign-setup/presets).
+  </Tab>
+  <Tab title="Recommended for experienced players">
+    Players comfortable with the financial and personnel systems can enable more simulation depth:
+
+    | Category | Recommended setting |
+    |----------|-------------------|
+    | Tech level | Advanced or Experimental |
+    | Skill level | Veteran or Elite |
+    | Maintenance cycle | 7–14 days |
+    | All payment categories | Enabled |
+    | Turnover | Enabled |
+    | Fatigue | Enabled |
+    | Education | Enabled |
+    | Faction standing | Enabled |
+    | StratCon | Enabled with BV bidding |
+    | Share system | Enabled for mercenary feel |
+  </Tab>
+</Tabs>
+
+## Applying options to an existing campaign
+
+You can open Campaign Options at any time while a campaign is running. Changes apply immediately when you click **OK** — no restart is required. Some settings generate a confirmation prompt if MekHQ detects that enabling them mid-campaign could cause inconsistencies (for example, enabling StratCon after contracts are already active).
+
+<Note>
+Saved campaign files store the full campaign options snapshot. Loading an older save will restore the options that were active when that save was made.
+</Note>

@@ -1,0 +1,470 @@
+---
+title: "Campaign options reference"
+description: "Complete reference for all campaign settings available in the Campaign Options dialog, organized by tab."
+---
+
+Campaign options control every aspect of how your campaign runs, from tech level restrictions and personnel rules to financial tracking and Against the Bot behavior. Open the dialog from **Manage Campaign → Campaign Options** or through the **Presets** system.
+
+<Note>
+  Changes to campaign options take effect immediately. Some options (particularly AtB/StratCon settings) interact heavily with one another — dependencies are noted throughout this reference.
+</Note>
+
+## General
+
+Options controlling reputation, unit rating, and top-level campaign identity.
+
+<AccordionGroup>
+  <Accordion title="Unit rating and reputation">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `manualUnitRatingModifier` | integer | `0` | A fixed modifier applied to your unit's calculated rating. Positive values increase your reputation, negative values decrease it. |
+    | `clampReputationPayMultiplier` | boolean | `false` | Prevents the reputation-based pay multiplier from going below a minimum floor, avoiding situations where poor reputation makes contracts unprofitable. |
+    | `reduceReputationPerformanceModifier` | boolean | `false` | Reduces the weight of recent combat performance on your overall reputation score. |
+    | `reputationPerformanceModifierCutOff` | boolean | `false` | Ignores combat performance older than 10 years when calculating your reputation. |
+  </Accordion>
+</AccordionGroup>
+
+## Repair and maintenance
+
+<AccordionGroup>
+  <Accordion title="Repair settings">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `useEraMods` | boolean | `false` | Applies era-based modifiers to repair rolls, reflecting the difficulty of maintaining equipment from different technological periods. |
+    | `assignedTechFirst` | boolean | `false` | Prioritizes the tech assigned to a unit when performing repairs, rather than the first available tech. |
+    | `resetToFirstTech` | boolean | `false` | After a repair task, resets the assigned tech back to the first available tech in the queue. |
+    | `techsUseAdministration` | boolean | `false` | Techs use their Administration skill to determine how many tasks they can manage per day. |
+    | `useUsefulAsTechs` | boolean | `false` | Allows personnel with the "Useful as a Tech" trait to assist with repairs. |
+    | `useQuirks` | boolean | `false` | Enables unit quirks that affect repair difficulty and other behaviors. |
+    | `useAeroSystemHits` | boolean | `false` | Tracks system hits for aerospace units separately, adding depth to aero repair. |
+    | `destroyByMargin` | boolean | `false` | Parts are destroyed rather than damaged when a repair roll misses by a wide margin. |
+    | `destroyMargin` | integer | `4` | The margin by which a repair roll must miss to trigger part destruction (requires `destroyByMargin`). |
+    | `destroyPartTarget` | integer | `10` | The target number for the secondary roll that determines whether a part is destroyed. |
+  </Accordion>
+  <Accordion title="Maintenance settings">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `checkMaintenance` | boolean | `true` | Enables the maintenance system. Units that miss maintenance cycles accumulate penalties. |
+    | `maintenanceCycleDays` | integer | `7` | How many days between maintenance cycles. |
+    | `maintenanceBonus` | integer | `-1` | A flat modifier applied to all maintenance rolls. Negative values make maintenance harder. |
+    | `useQualityMaintenance` | boolean | `true` | Unit quality degrades over time without maintenance and improves with successful checks. |
+    | `reverseQualityNames` | boolean | `false` | Reverses quality labels so that A is the worst and F is the best (lore-accurate for some eras). |
+    | `useRandomUnitQualities` | boolean | `true` | Newly acquired units receive randomized starting quality ratings. |
+    | `usePlanetaryModifiers` | boolean | `true` | Planetary socio-industrial ratings affect maintenance roll difficulty. |
+    | `useUnofficialMaintenance` | boolean | `false` | Enables unofficial rules that modify how maintenance interacts with repairs. |
+    | `logMaintenance` | boolean | `false` | Logs maintenance results to the daily report. |
+    | `defaultMaintenanceTime` | integer | `4` | Default time in hours allocated to maintenance tasks. |
+  </Accordion>
+  <Accordion title="Mass repair / mass salvage (MRMS)">
+    MRMS lets you run repairs and salvage operations for your entire fleet at once.
+
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `mrmsUseRepair` | boolean | `true` | Enables mass repair operations. |
+    | `mrmsUseSalvage` | boolean | `true` | Enables mass salvage operations. |
+    | `mrmsUseExtraTime` | boolean | `true` | Allows techs to spend extra time to improve their chances on difficult tasks. |
+    | `mrmsUseRushJob` | boolean | `true` | Allows techs to rush jobs, finishing faster at the cost of a higher failure risk. |
+    | `mrmsAllowCarryover` | boolean | `true` | Partial repairs carry over to the next MRMS run. |
+    | `mrmsOptimizeToCompleteToday` | boolean | `false` | MRMS prioritizes tasks that can be finished in the current day. |
+    | `mrmsScrapImpossible` | boolean | `false` | Automatically scraps parts that cannot be repaired. |
+    | `mrmsUseAssignedTechsFirst` | boolean | `false` | Assigned techs get priority in MRMS work queues. |
+    | `mrmsReplacePod` | boolean | `true` | OmniMech pods are replaced (not repaired) during MRMS. |
+  </Accordion>
+</AccordionGroup>
+
+## Supplies and acquisition
+
+<AccordionGroup>
+  <Accordion title="Acquisition">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `waitingPeriod` | integer | `7` | Days to wait between procurement attempts for the same part. |
+    | `acquisitionsType` | enum | `ANY_TECH` | Which skill is used for procurement rolls. `ADMINISTRATION`, `ANY_TECH`, `AUTOMATIC` (no roll), or `NEGOTIATION`. |
+    | `useFunctionalAppraisal` | boolean | `false` | Uses a functional appraisal to determine part availability rather than a standard roll. |
+    | `acquisitionPersonnelCategory` | enum | `SUPPORT` | Which personnel category is eligible to handle acquisition tasks. |
+    | `clanAcquisitionPenalty` | integer | `0` | Additional difficulty penalty applied when acquiring Clan technology. |
+    | `isAcquisitionPenalty` | integer | `0` | Additional difficulty penalty applied when acquiring Inner Sphere technology. |
+    | `maxAcquisitions` | integer | `0` | Maximum number of acquisition attempts per day (`0` = unlimited). |
+  </Accordion>
+  <Accordion title="Delivery">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `unitTransitTime` | enum | `MONTH` | How long deliveries take — either `WEEK` or `MONTH`. |
+    | `noDeliveriesInTransit` | boolean | `false` | Blocks new deliveries while your unit is in transit between systems. |
+  </Accordion>
+  <Accordion title="Planetary acquisition">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `usePlanetaryAcquisition` | boolean | `false` | Enables planetary sourcing — parts can be acquired from nearby star systems. |
+    | `maxJumpsPlanetaryAcquisition` | integer | `2` | Maximum jump distance to search for parts. |
+    | `planetAcquisitionFactionLimit` | enum | `NEUTRAL` | Limits which faction's planets you can source parts from. |
+    | `planetAcquisitionNoClanCrossover` | boolean | `true` | Prevents acquiring Clan parts from IS planets and vice versa. |
+    | `noClanPartsFromIS` | boolean | `true` | Clan parts cannot be sourced from Inner Sphere planets. |
+    | `penaltyClanPartsFromIS` | integer | `4` | Roll penalty for sourcing Clan parts from IS planets (when allowed). |
+    | `planetAcquisitionVerbose` | boolean | `false` | Logs planetary acquisition search results to the daily report. |
+  </Accordion>
+</AccordionGroup>
+
+## Tech limits
+
+Controls which technology is available for purchase and use.
+
+<AccordionGroup>
+  <Accordion title="Technology availability">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `techLevel` | integer | — | Maximum tech level: `0` Introductory, `1` Standard, `2` Advanced, `3` Experimental, `4` Unofficial. |
+    | `limitByYear` | boolean | — | Restricts available equipment to what existed in your campaign's current year. |
+    | `disallowExtinctStuff` | boolean | — | Hides equipment that has become extinct by your campaign date. |
+    | `allowClanPurchases` | boolean | — | Allows purchasing Clan-origin equipment. |
+    | `allowISPurchases` | boolean | — | Allows purchasing Inner Sphere equipment. |
+    | `allowCanonOnly` | boolean | — | Restricts equipment to canon BattleTech sources only. |
+    | `allowCanonRefitOnly` | boolean | — | Only canon refit kits are available. |
+    | `variableTechLevel` | boolean | — | Tech level restrictions vary based on each unit's faction origin. |
+    | `factionIntroDate` | boolean | — | Uses the faction-specific introduction date rather than the universal introduction date. |
+    | `useAmmoByType` | boolean | — | *(Unofficial)* Tracks ammo by type rather than by individual bin, simplifying logistics. |
+  </Accordion>
+</AccordionGroup>
+
+## Personnel
+
+<AccordionGroup>
+  <Accordion title="General personnel">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useTactics` | boolean | Enables the Tactics special ability for personnel. |
+    | `useInitiativeBonus` | boolean | Personnel with relevant skills grant initiative bonuses in battle. |
+    | `useToughness` | boolean | Enables the Toughness special ability. |
+    | `useRandomToughness` | boolean | Toughness values are randomly assigned rather than set manually. |
+    | `useArtillery` | boolean | Enables the Artillery special ability. |
+    | `useAbilities` | boolean | Enables the full special abilities (SPA) system. |
+    | `useEdge` | boolean | Enables the Edge system, allowing pilots to re-roll failed rolls. |
+    | `useSupportEdge` | boolean | Support staff (techs, medics) can also use Edge. |
+    | `useImplants` | boolean | Enables cybernetic implants for personnel. |
+    | `useAgeEffects` | boolean | A character's age affects their skill and physical capabilities. |
+    | `useTransfers` | boolean | Personnel can be transferred between forces. |
+    | `alternativeQualityAveraging` | boolean | Uses an alternative method for averaging quality ratings across a group. |
+    | `awardVeterancySPAs` | boolean | Veterans automatically receive special abilities based on their experience level. |
+  </Accordion>
+  <Accordion title="Expanded personnel information">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useTimeInService` | boolean | Tracks total time each person has served in the unit. |
+    | `timeInServiceDisplayFormat` | enum | How time-in-service is displayed (years, months, etc.). |
+    | `useTimeInRank` | boolean | Tracks how long each person has held their current rank. |
+    | `timeInRankDisplayFormat` | enum | Display format for time-in-rank. |
+    | `trackTotalEarnings` | boolean | Records cumulative C-Bills earned by each person. |
+    | `trackTotalXPEarnings` | boolean | Records total XP earned over a person's career. |
+    | `showOriginFaction` | boolean | Displays each person's faction of origin in their record. |
+  </Accordion>
+  <Accordion title="Medical">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `useAdvancedMedical` | boolean | `false` | *(Unofficial)* Detailed injury and recovery system replacing the standard hit-point model. |
+    | `healWaitingPeriod` | integer | — | Days between healing checks for injured personnel. |
+    | `naturalHealingWaitingPeriod` | integer | — | Days between natural healing rolls without a doctor present. |
+    | `minimumHitsForVehicles` | integer | — | Minimum number of hits required before vehicle crew casualties occur. |
+    | `useRandomHitsForVehicles` | boolean | — | Randomizes how many hits vehicle crew members take. |
+    | `tougherHealing` | boolean | — | Recovery takes longer, reflecting the realistic difficulty of healing in the field. |
+    | `maximumPatients` | integer | — | Maximum number of patients a single doctor can treat at once. |
+    | `doctorsUseAdministration` | boolean | — | Doctors use their Administration skill to determine patient capacity. |
+    | `useMASHTheatres` | boolean | — | Enables mobile field hospital units that expand medical capacity. |
+    | `mashTheatreCapacity` | integer | — | Number of patients a MASH theatre can handle. |
+  </Accordion>
+  <Accordion title="Prisoners">
+    | Option | Type | Description |
+    |---|---|---|
+    | `prisonerCaptureStyle` | enum | Controls how enemy personnel are captured after battle — automatically, manually, or not at all. |
+    | `useFunctionalEscapeArtist` | boolean | Prisoners with the Escape Artist ability have a chance of breaking free. |
+  </Accordion>
+  <Accordion title="Awards">
+    | Option | Type | Description |
+    |---|---|---|
+    | `enableAutoAwards` | boolean | Awards are granted automatically when criteria are met. |
+    | `issuePosthumousAwards` | boolean | Awards can be granted to personnel after they have died. |
+    | `issueBestAwardOnly` | boolean | When multiple award tiers are earned simultaneously, only the highest is granted. |
+    | `awardTierSize` | integer | Number of kills/events per award tier. |
+    | `enableContractAwards` | boolean | Awards for completing contracts. |
+    | `enableInjuryAwards` | boolean | Awards for injuries sustained in combat. |
+    | `enableIndividualKillAwards` | boolean | Awards for individual kill counts. |
+    | `enableSkillAwards` | boolean | Awards for reaching skill milestones. |
+    | `enableTimeAwards` | boolean | Awards for time served. |
+    | `enableTrainingAwards` | boolean | Awards for completing training. |
+  </Accordion>
+  <Accordion title="Salary">
+    | Option | Type | Description |
+    |---|---|---|
+    | `disableSecondaryRoleSalary` | boolean | Personnel in a secondary role do not receive a salary for that role. |
+    | `salaryAntiMekMultiplier` | double | Multiplier applied to anti-Mek infantry pay. |
+    | `salarySpecialistInfantryMultiplier` | double | Multiplier applied to specialist infantry pay. |
+  </Accordion>
+</AccordionGroup>
+
+## Life paths
+
+<AccordionGroup>
+  <Accordion title="Education">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useEducationModule` | boolean | Enables the education system, allowing personnel to attend academies. |
+    | `curriculumXpRate` | integer | XP earned per curriculum cycle at an academy. |
+    | `maximumJumpCount` | integer | Maximum jump distance personnel will travel to reach an academy. |
+    | `useReeducationCamps` | boolean | Allows captured or defected personnel to be re-indoctrinated. |
+    | `enableLocalAcademies` | boolean | Small local academies are available. |
+    | `enablePrestigiousAcademies` | boolean | Elite academies with higher requirements and better outcomes are available. |
+    | `enableBonuses` | boolean | Academies provide bonus abilities or skills upon graduation. |
+  </Accordion>
+  <Accordion title="Marriage, divorce, and procreation">
+    These options control the social simulation aspects of personnel. They have no gameplay impact unless you are running a long-term dynasty-style campaign.
+
+    | Option | Type | Description |
+    |---|---|---|
+    | `useManualMarriages` | boolean | Players can manually arrange marriages between personnel. |
+    | `useClanPersonnelMarriages` | boolean | Clan personnel can marry. |
+    | `randomMarriageMethod` | enum | Method used for random marriages. |
+    | `useManualDivorce` | boolean | Players can manually trigger divorces. |
+    | `randomDivorceMethod` | enum | Method used for random divorces. |
+    | `useManualProcreation` | boolean | Players can manually trigger pregnancies. |
+    | `randomProcreationMethod` | enum | Method used to determine random pregnancies. |
+    | `useMaternityLeave` | boolean | Pregnant personnel are placed on maternity leave. |
+  </Accordion>
+  <Accordion title="Death">
+    | Option | Type | Description |
+    |---|---|---|
+    | `enabledRandomDeathAgeGroups` | map | Configures which age groups are subject to random death events. |
+    | `useRandomDeathSuicideCause` | boolean | Random deaths may be attributed to suicide, adding to the narrative weight of the event. |
+    | `randomDeathMultiplier` | double | Scales the frequency of random non-combat death events. |
+  </Accordion>
+</AccordionGroup>
+
+## Turnover and retention
+
+<AccordionGroup>
+  <Accordion title="Retention settings">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `useRandomRetirement` | boolean | `false` | Personnel may randomly retire at the end of contracts. |
+    | `turnoverFrequency` | enum | — | How often turnover checks are performed (monthly, per contract, etc.). |
+    | `useContractCompletionRandomRetirement` | boolean | — | Turnover checks run at the end of every contract. |
+    | `serviceContractDuration` | integer | — | Months a service contract runs before a turnover check is eligible. |
+    | `serviceContractModifier` | integer | — | Bonus modifier applied to retention rolls when a service contract is in effect. |
+    | `payBonusDefault` | boolean | — | Retention bonuses are offered by default. |
+    | `payBonusDefaultThreshold` | integer | — | Skill level at which the default bonus activates. |
+  </Accordion>
+  <Accordion title="Turnover modifiers">
+    Each of these adds an additional modifier to retention rolls:
+
+    | Option | Description |
+    |---|---|
+    | `useFatigueModifiers` | High fatigue makes personnel more likely to leave. |
+    | `useSkillModifiers` | High-skill personnel are harder to retain. |
+    | `useAgeModifiers` | Older personnel are more likely to retire. |
+    | `useUnitRatingModifiers` | Poor unit reputation increases turnover risk. |
+    | `useFactionModifiers` | Personnel prefer to serve with their own faction. |
+    | `useHostileTerritoryModifiers` | Operating in hostile territory increases the desire to leave. |
+    | `useMissionStatusModifiers` | Repeated defeats increase turnover risk. |
+    | `useFamilyModifiers` | Personnel with family in the unit are less likely to leave. |
+    | `useLoyaltyModifiers` | Personnel with high loyalty are more likely to stay. |
+  </Accordion>
+  <Accordion title="Fatigue">
+    | Option | Type | Default | Description |
+    |---|---|---|---|
+    | `useFatigue` | boolean | — | Enables the fatigue system. Personnel accumulate fatigue over time in the field. |
+    | `fatigueRate` | integer | — | How quickly fatigue accumulates. |
+    | `useInjuryFatigue` | boolean | — | Injuries cause additional fatigue. |
+    | `fieldKitchenCapacity` | integer | — | Number of personnel a field kitchen can feed, reducing fatigue accumulation. |
+    | `fatigueUndeploymentThreshold` | integer | — | Fatigue level at which the game warns that personnel should not be deployed. |
+  </Accordion>
+  <Accordion title="Management">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useManagementSkill` | boolean | Enables the Management skill, which affects the number of personnel a commander can directly oversee. |
+    | `useCommanderLeadershipOnly` | boolean | Only the campaign commander's Management skill counts for unit capacity. |
+    | `managementSkillPenalty` | integer | Penalty applied to rolls when the unit is over the management capacity. |
+    | `UseHRStrain` | boolean | Enables HR strain — hiring and firing has costs and limits. |
+    | `hrCapacity` | integer | Maximum number of HR actions per period before strain penalties apply. |
+  </Accordion>
+</AccordionGroup>
+
+## Finances
+
+<AccordionGroup>
+  <Accordion title="Expenses">
+    | Option | Default | Description |
+    |---|---|---|
+    | `payForParts` | — | The campaign pays for purchased parts. |
+    | `payForRepairs` | — | Tech labor costs are charged for repairs. |
+    | `payForUnits` | — | Purchasing new units costs money. |
+    | `payForSalaries` | — | Personnel receive regular salary payments. |
+    | `payForOverhead` | — | Overhead costs (rent, utilities) are charged. |
+    | `payForMaintain` | — | Maintenance labor costs are charged. |
+    | `payForTransport` | — | Fuel and transport costs are applied during transit. |
+    | `payForRecruitment` | — | Hiring new personnel incurs a recruitment fee. |
+    | `payForFood` | — | Field rations cost money each day. |
+    | `payForHousing` | — | Barracks and housing costs are charged. |
+    | `sellUnits` | — | Units can be sold for C-Bills. |
+    | `sellParts` | — | Parts can be sold from the warehouse. |
+  </Accordion>
+  <Accordion title="Miscellaneous financial settings">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useLoanLimits` | boolean | Loan amounts are capped based on your unit rating and assets. |
+    | `usePercentageMaintenance` | boolean | *(Unofficial)* Maintenance costs are a percentage of unit value rather than a fixed amount. |
+    | `usePeacetimeCost` | boolean | Reduced operating costs apply when not under contract. |
+    | `financialYearDuration` | enum | Length of your financial reporting year. |
+    | `newFinancialYearFinancesToCSVExport` | boolean | Automatically exports financial reports to CSV at the start of each year. |
+    | `simulateGrayMonday` | boolean | Enables the economic collapse event known as Gray Monday (3132). |
+    | `useTaxes` | boolean | The campaign pays taxes on income. |
+    | `taxesPercentage` | integer | Tax rate as a percentage of income. |
+    | `useShareSystem` | boolean | Personnel hold shares in the mercenary company and receive dividends. |
+    | `sharesForAll` | boolean | All personnel (not just officers) hold shares. |
+  </Accordion>
+  <Accordion title="Price multipliers">
+    These multipliers scale the buy/sell prices of units and parts:
+
+    | Option | Description |
+    |---|---|
+    | `commonPartPriceMultiplier` | Multiplier for commonly available parts. |
+    | `innerSphereUnitPriceMultiplier` | Multiplier for IS unit purchase prices. |
+    | `innerSpherePartPriceMultiplier` | Multiplier for IS part prices. |
+    | `clanUnitPriceMultiplier` | Multiplier for Clan unit prices. |
+    | `clanPartPriceMultiplier` | Multiplier for Clan part prices. |
+    | `damagedPartsValueMultiplier` | How much damaged parts are worth relative to new. |
+    | `cancelledOrderRefundMultiplier` | Percentage refunded when cancelling a pending order. |
+  </Accordion>
+</AccordionGroup>
+
+## Experience
+
+<AccordionGroup>
+  <Accordion title="XP sources and costs">
+    | Option | Type | Description |
+    |---|---|---|
+    | `xpCostMultiplier` | double | Scales all XP costs up or down. Values above `1.0` make advancement more expensive. |
+    | `scenarioXP` | integer | XP awarded for participating in a scenario. |
+    | `killXPAward` | integer | XP awarded per kill. |
+    | `killsForXP` | integer | Number of kills required to earn the kill XP award. |
+    | `tasksXP` | integer | XP awarded per tech task completed. |
+    | `nTasksXP` | integer | Number of tasks required to earn the task XP award. |
+    | `successXP` | integer | XP awarded for a successful task roll. |
+    | `mistakeXP` | integer | XP awarded despite a failed task roll (learning by doing). |
+    | `vocationalXP` | integer | XP granted periodically to all personnel for on-the-job experience. |
+    | `vocationalXPCheckFrequency` | integer | Days between vocational XP checks. |
+    | `contractNegotiationXP` | integer | XP awarded to the negotiator when a contract is signed. |
+    | `adminXP` | integer | XP awarded to administrators each period. |
+    | `adminXPPeriod` | integer | Days between admin XP awards. |
+    | `missionXpFail` | integer | XP granted to all personnel when a mission ends in failure. |
+    | `missionXpSuccess` | integer | XP granted to all personnel when a mission succeeds. |
+    | `missionXpOutstandingSuccess` | integer | XP granted for an outstanding mission success. |
+    | `edgeCost` | integer | XP cost to purchase one point of Edge. |
+    | `attributeCost` | integer | XP cost to increase a primary attribute. |
+  </Accordion>
+</AccordionGroup>
+
+## Markets
+
+<AccordionGroup>
+  <Accordion title="Personnel market">
+    | Option | Type | Description |
+    |---|---|---|
+    | `personnelMarketStyle` | enum | Which personnel market system is active. `PERSONNEL_MARKET_DISABLED` turns it off entirely. |
+    | `usePersonnelHireHiringHallOnly` | boolean | Personnel can only be hired through a hiring hall on the current planet. |
+    | `personnelMarketReportRefresh` | boolean | A report is generated each time the personnel market refreshes. |
+  </Accordion>
+  <Accordion title="Unit market">
+    | Option | Type | Description |
+    |---|---|---|
+    | `unitMarketMethod` | enum | Which unit market ruleset to use. |
+    | `unitMarketRegionalMekVariations` | boolean | Regionally specific Mek variants appear in the market based on your location. |
+    | `unitMarketRarityModifier` | integer | Adjusts how rare units are in the market. |
+    | `instantUnitMarketDelivery` | boolean | Purchased units arrive immediately rather than after a transit delay. |
+    | `unitMarketReportRefresh` | boolean | Generates a report each time the unit market refreshes. |
+  </Accordion>
+  <Accordion title="Contract market">
+    | Option | Type | Description |
+    |---|---|---|
+    | `contractMarketMethod` | enum | Which contract generation system to use. |
+    | `contractSearchRadius` | integer | Jump radius searched when generating available contracts. |
+    | `variableContractLength` | boolean | Contract duration varies rather than being fixed. |
+    | `useDynamicDifficulty` | boolean | Contract difficulty scales with your unit's rating and recent performance. |
+    | `contractMaxSalvagePercentage` | integer | Maximum salvage percentage you can negotiate for. |
+    | `contractMarketReportRefresh` | boolean | Generates a report each time the contract market refreshes. |
+  </Accordion>
+</AccordionGroup>
+
+## Against the Bot / StratCon
+
+<Warning>
+  Most options in this section require AtB or StratCon to be enabled via the `stratConPlayType` setting. Changing these settings mid-campaign can produce unexpected behavior.
+</Warning>
+
+<AccordionGroup>
+  <Accordion title="Core AtB settings">
+    | Option | Type | Description |
+    |---|---|---|
+    | `stratConPlayType` | enum | Selects the play mode: standard AtB, StratCon, or disabled. |
+    | `skillLevel` | enum | The base opposing force skill level (Green, Regular, Veteran, Elite). |
+    | `useAdvancedScouting` | boolean | Enables StratCon's advanced scouting system for intelligence gathering. |
+    | `noSeedForces` | boolean | Disables pre-seeded enemy forces on the strategic map. |
+  </Accordion>
+  <Accordion title="Scenarios">
+    | Option | Type | Description |
+    |---|---|---|
+    | `useGenericBattleValue` | boolean | Uses simplified battle value calculations for AtB force generation. |
+    | `useVerboseBidding` | boolean | Shows detailed information during Clan-style bidding for forces. |
+    | `regionalMekVariations` | boolean | OpFor Meks vary by region, reflecting historical deployment patterns. |
+    | `attachedPlayerCamouflage` | boolean | Attached player units use the primary force's camouflage scheme. |
+    | `playerControlsAttachedUnits` | boolean | The player directly controls attached allied units rather than the AI. |
+    | `useDropShips` | boolean | DropShips appear in AtB scenarios. |
+    | `useWeatherConditions` | boolean | Random weather is applied to scenarios. |
+    | `useLightConditions` | boolean | Random lighting conditions are applied to scenarios. |
+    | `usePlanetaryConditions` | boolean | Planetary environment affects scenarios. |
+    | `scenarioModMax` | integer | Maximum number of scenario modifiers that can be applied to a single scenario. |
+    | `scenarioModChance` | integer | Percentage chance that a scenario modifier is applied. |
+    | `scenarioModBV` | integer | Battle value threshold above which scenario modifiers become more likely. |
+    | `fixedMapChance` | integer | Percentage chance a fixed (non-random) map is used. |
+    | `autoConfigMunitions` | boolean | Automatically configures munition loadouts for OpFor units. |
+  </Accordion>
+  <Accordion title="Morale and contract effects">
+    | Option | Type | Description |
+    |---|---|---|
+    | `moraleVictoryEffect` | integer | Morale change from a standard victory. |
+    | `moraleDecisiveVictoryEffect` | integer | Morale change from a decisive victory. |
+    | `moraleDefeatEffect` | integer | Morale change from a standard defeat. |
+    | `moraleDecisiveDefeatEffect` | integer | Morale change from a decisive defeat. |
+    | `mercSizeLimited` | boolean | Restricts the maximum mercenary unit size based on contract type. |
+    | `restrictPartsByMission` | boolean | Only parts relevant to the current mission type are available for purchase. |
+    | `generateChases` | boolean | Chase scenarios may be generated after certain battle outcomes. |
+  </Accordion>
+  <Accordion title="Auto-resolve">
+    | Option | Type | Description |
+    |---|---|---|
+    | `autoResolveMethod` | enum | Which algorithm is used to auto-resolve scenarios without playing them in MegaMek. |
+    | `autoResolveVictoryChanceEnabled` | boolean | Displays a calculated victory probability before auto-resolving. |
+    | `autoResolveNumberOfScenarios` | integer | Number of simulated scenarios used to estimate victory chance. |
+  </Accordion>
+</AccordionGroup>
+
+## Faction standing
+
+<Note>
+  Faction standing tracks your relationships with the various factions of the Inner Sphere and Clans. These options require `trackFactionStanding` to be enabled.
+</Note>
+
+<AccordionGroup>
+  <Accordion title="Faction standing settings">
+    | Option | Type | Description |
+    |---|---|---|
+    | `trackFactionStanding` | boolean | Master switch for the faction standing system. |
+    | `trackClimateRegardChanges` | boolean | Tracks how changing political climates affect faction relationships. |
+    | `useFactionStandingNegotiation` | boolean | Standing affects contract negotiation outcomes. |
+    | `useFactionStandingResupply` | boolean | Standing affects ease of resupply on faction planets. |
+    | `useFactionStandingCommandCircuit` | boolean | Standing affects access to HPG command circuits. |
+    | `useFactionStandingRecruitment` | boolean | Standing affects personnel recruitment from faction worlds. |
+    | `useFactionStandingBarracksCosts` | boolean | Standing affects the cost of renting barracks on faction worlds. |
+    | `useFactionStandingUnitMarket` | boolean | Standing affects the quality and availability of units in the market. |
+    | `useFactionStandingContractPay` | boolean | Standing affects contract pay rates offered by the faction. |
+    | `useFactionStandingSupportPoints` | boolean | Standing affects support point generation in StratCon. |
+    | `regardMultiplier` | double | Scales all regard changes up or down. |
+  </Accordion>
+</AccordionGroup>

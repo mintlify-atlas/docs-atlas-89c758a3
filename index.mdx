@@ -1,97 +1,75 @@
 ---
-title: "Introduction"
-description: "Welcome to the new home for your documentation"
+title: "MekHQ Documentation"
+description: "Run your mercenary unit in the BattleTech universe. MekHQ is a campaign management application that handles personnel, finances, equipment, contracts, and tactical battles."
 ---
 
-## Setting up
+MekHQ is a Java-based campaign management tool for BattleTech fans. It lets you build and command your own mercenary unit — recruiting mechwarriors, maintaining your 'Mech fleet, negotiating contracts, managing your finances, and fighting battles through the integrated MegaMek tactical engine.
 
-Get your documentation site up and running in minutes.
-
-<Card
-  title="Start here"
-  icon="rocket"
-  href="/quickstart"
-  horizontal
->
-  Follow our three step quickstart guide.
-</Card>
-
-## Make it yours
-
-Design a docs site that looks great and empowers your users.
-
-<Columns cols={2}>
-  <Card
-    title="Edit locally"
-    icon="pen-to-square"
-    href="/development"
-  >
-    Edit your docs locally and preview them in real time.
+<CardGroup cols={2}>
+  <Card title="Installation" icon="download" href="/installation">
+    Download and install MekHQ on Windows, macOS, or Linux
   </Card>
-  <Card
-    title="Customize your site"
-    icon="palette"
-    href="/essentials/settings"
-  >
-    Customize the design and colors of your site to match your brand.
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Start your first campaign and fight your first battle
   </Card>
-    <Card
-    title="Set up navigation"
-    icon="map"
-    href="/essentials/navigation"
-  >
-    Organize your docs to help users find what they need and succeed with your product.
+  <Card title="Campaign Setup" icon="gear" href="/campaign-setup/new-campaign">
+    Configure your campaign options, rules, and difficulty
   </Card>
-  <Card
-    title="API documentation"
-    icon="terminal"
-    href="/api-reference/introduction"
-  >
-    Auto-generate API documentation from OpenAPI specifications.
+  <Card title="Personnel" icon="users" href="/guides/personnel/overview">
+    Hire, train, and manage your mercenary personnel
   </Card>
-</Columns>
+</CardGroup>
 
-## Create beautiful pages
+## What you can do with MekHQ
 
-Everything you need to create world-class documentation.
+<CardGroup cols={2}>
+  <Card title="Manage your force" icon="chess-knight" href="/guides/units/hangar">
+    Track every BattleMech, vehicle, and aerospace fighter in your hangar. Assign pilots, monitor damage, and schedule maintenance.
+  </Card>
+  <Card title="Fight campaigns with AtB & StratCon" icon="map" href="/guides/missions/stratcon">
+    Use the Against the Bot ruleset and StratCon strategic layer for fully automated, dynamic campaign operations across planetary theaters.
+  </Card>
+  <Card title="Track finances" icon="coins" href="/guides/finances/overview">
+    Manage your C-Bill balance, take out loans, pay salaries, and monitor your unit's financial health with detailed reports.
+  </Card>
+  <Card title="Explore the Inner Sphere" icon="globe" href="/guides/universe/interstellar-map">
+    Navigate a detailed interstellar map, plot jump paths, and track faction borders across the BattleTech universe.
+  </Card>
+</CardGroup>
 
-<Columns cols={2}>
-  <Card
-    title="Write with MDX"
-    icon="pen-fancy"
-    href="/essentials/markdown"
-  >
-    Use MDX to style your docs pages.
-  </Card>
-  <Card
-    title="Code samples"
-    icon="code"
-    href="/essentials/code"
-  >
-    Add sample code to demonstrate how to use your product.
-  </Card>
-  <Card
-    title="Images"
-    icon="image"
-    href="/essentials/images"
-  >
-    Display images and other media.
-  </Card>
-  <Card
-    title="Reusable snippets"
-    icon="recycle"
-    href="/essentials/reusable-snippets"
-  >
-    Write once and reuse across your docs.
-  </Card>
-</Columns>
+## Getting started
 
-## Need inspiration?
+<Steps>
+  <Step title="Install MekHQ">
+    Download the latest release from [GitHub](https://github.com/MegaMek/mekhq/releases) and install Java 17 or later. See the [installation guide](/installation) for platform-specific instructions.
+  </Step>
+  <Step title="Create a new campaign">
+    Launch MekHQ and click **File → New Campaign**. Choose your starting date, faction, and unit type. See [creating a new campaign](/campaign-setup/new-campaign).
+  </Step>
+  <Step title="Configure your options">
+    Adjust campaign rules, personnel options, and difficulty settings in **Campaign Options**. See the [campaign options guide](/campaign-setup/campaign-options).
+  </Step>
+  <Step title="Hire your crew and take a contract">
+    Recruit mechwarriors and support staff, then head to the contract market to find your first mission. Follow the [quickstart guide](/quickstart) for a full walkthrough.
+  </Step>
+</Steps>
 
-<Card
-  title="See complete examples"
-  icon="stars"
-  href="https://mintlify.com/customers"
->
-  Browse our showcase of exceptional documentation sites.
-</Card>
+<Note>
+  MekHQ requires **Java 17 or later**. This is the most common source of startup issues. Check the [MegaMek Discord](https://discord.gg/megamek) for help with Java installation.
+</Note>
+
+## MegaMek Suite
+
+MekHQ is part of the MegaMek suite of BattleTech applications:
+
+<CardGroup cols={3}>
+  <Card title="MegaMek" icon="crosshairs" href="https://github.com/MegaMek/megamek">
+    The tactical battle engine. MekHQ launches MegaMek automatically when you resolve scenarios.
+  </Card>
+  <Card title="MegaMekLab" icon="wrench" href="https://github.com/MegaMek/megameklab">
+    Unit design and customization tool. Build custom 'Mechs and vehicles for your campaign.
+  </Card>
+  <Card title="MekHQ" icon="flag" href="/introduction">
+    Campaign management. You are here.
+  </Card>
+</CardGroup>

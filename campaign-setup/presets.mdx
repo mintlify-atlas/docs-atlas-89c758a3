@@ -1,0 +1,223 @@
+---
+title: "Campaign presets"
+description: "What MekHQ campaign presets are, how to use the built-in ones, and how to create and share your own."
+---
+
+A campaign preset is a saved snapshot of campaign settings that you can apply when starting a new campaign or at any point during an existing one. Instead of configuring dozens of individual options from scratch, you pick a preset and MekHQ applies a curated set of values for you.
+
+## What a preset contains
+
+Presets are stored as XML files (`.xml`) and can bundle two categories of settings:
+
+**Startup values** — used only when creating a new campaign:
+- Start date
+- Starting faction
+- Starting planet
+- Rank system
+- Number of initial contracts to generate
+- GM mode toggle
+- Company generation options
+
+**Continuous values** — can be applied at any time, including mid-campaign:
+- All Campaign Options settings (the full `CampaignOptions` object)
+- MegaMek game options
+- Skill type definitions (target numbers, advancement costs)
+- Random skill generation preferences
+- Special Pilot Abilities (SPA) availability
+
+<Note>
+A preset does not have to include both startup and continuous values. A preset can contain only campaign options (for changing rules mid-campaign) or only startup values (for defining a starting scenario), or any combination.
+</Note>
+
+## Built-in presets
+
+MekHQ ships with presets in `data/campaignPresets/`. The exact set evolves between releases, but the following describes the categories you will typically find:
+
+<AccordionGroup>
+  <Accordion title="Default / Beginner preset">
+    The default preset applies the same values as a freshly installed copy of MekHQ with no changes. It is designed to be broadly accessible:
+
+    - Regular skill level opponents.
+    - Standard tech level (Inner Sphere + early Clan tech).
+    - Maintenance checking enabled on a 30-day cycle.
+    - Core financial rules active (salaries, parts, overhead) but optional complexity disabled (no taxes, no share system).
+    - AtB contract market active; StratCon disabled.
+    - Turnover and relationship systems disabled.
+
+    This preset is the best starting point if you are new to MekHQ.
+  </Accordion>
+
+  <Accordion title="Against the Bot (AtB) preset">
+    Configures the classic AtB rules as documented in the fan-produced *Against the Bot* PDF. This is a mercenary-focused ruleset that generates opponents, contracts, and scenarios using randomized tables:
+
+    - AtB contract market enabled.
+    - Skill level set to Regular.
+    - Full maintenance rules active.
+    - Personnel turnover enabled.
+    - Financial overhead and all payment categories active.
+    - Company generation options pre-configured for a starting mercenary lance.
+
+    <Tip>
+    AtB is the most widely documented MekHQ ruleset. If you find tutorials or YouTube series about MekHQ campaigns, they are almost certainly using AtB rules.
+    </Tip>
+  </Accordion>
+
+  <Accordion title="StratCon preset">
+    Enables the Strategic Context (StratCon) system, which replaces AtB's flat scenario tables with a strategic map layer where you bid forces, hold territory, and manage supply lines across a campaign track.
+
+    - StratCon play type enabled.
+    - BV-based bidding active.
+    - All AtB market settings enabled (StratCon requires the AtB contract market).
+    - Veteran skill level opponents by default.
+    - Full financial simulation active.
+
+    <Warning>
+    StratCon is significantly more complex than standard AtB. Read the [StratCon guide](/guides/missions/stratcon) before using this preset, especially if you are starting mid-campaign.
+    </Warning>
+  </Accordion>
+
+  <Accordion title="Era-specific presets">
+    Some preset bundles target specific BattleTech historical periods and apply tech level, faction availability, and skill level settings appropriate to that era:
+
+    - **Succession Wars (3025)** — Introductory tech, scarce Clan equipment, Regular-to-Veteran opposition.
+    - **Clan Invasion (3050)** — Standard tech with Clan tech available, higher skill ceilings for Clan opponents.
+    - **FedCom Civil War (3067)** — Full Advanced IS tech, high op-tempo contract availability.
+    - **Dark Age (3085+)** — Experimental tech, fragmented faction landscape, HPG blackout simulation.
+
+    These presets set the start date and tech level but leave most other campaign options at defaults.
+  </Accordion>
+</AccordionGroup>
+
+## Creating your own preset
+
+You can save the current state of your campaign options as a new preset at any time.
+
+<Steps>
+  <Step title="Open the Campaign Options dialog">
+    From the main menu bar, select **Manage Campaign → Campaign Options**. The dialog opens showing your current settings.
+
+    Alternatively, during new campaign setup, click **Customize** next to the preset picker to open the same dialog.
+  </Step>
+
+  <Step title="Configure your desired settings">
+    Adjust any settings you want to capture in the preset. You can change settings across any tab — all changes are held in memory until you click OK or save a preset.
+
+    If you are saving a preset to share with others, focus on the settings that differ from defaults, so the preset description is informative.
+  </Step>
+
+  <Step title="Click 'Save Preset'">
+    In the Campaign Options dialog, click the **Save Preset** button (located in the button bar at the bottom). The Create Campaign Preset dialog opens.
+
+    Fill in:
+    - **Preset name** — a short, descriptive title shown in the preset list.
+    - **Description** — optional longer text explaining what the preset is for.
+
+    You can also toggle which startup values to include in the preset:
+    - **Specify date** — include the current campaign date.
+    - **Specify faction** — include the current faction.
+    - **Specify planet** — include the current starting planet.
+    - **Specify rank system** — include the current rank table.
+    - **Contract count** — include the number of initial contracts to generate.
+    - **GM mode** — include the GM mode toggle state.
+    - **Company generation options** — include company generation settings.
+
+    For continuous-only presets (rules changes without startup values), leave all startup checkboxes unchecked.
+  </Step>
+
+  <Step title="Save the file">
+    Click **OK** in the Create Campaign Preset dialog. MekHQ prompts you for a save location.
+
+    By default, user presets save to:
+
+    ```text
+    userdata/data/campaignPresets/
+    ```
+
+    or to the user directory configured in MekHQ preferences. Presets saved here automatically appear in the preset picker on next launch.
+  </Step>
+</Steps>
+
+## Loading a preset
+
+### During new campaign setup
+
+The new campaign dialog includes a **Preset** picker above the campaign options. Click the dropdown, select a preset from the list, and click **Select** to apply it without further changes, or **Customize** to open Campaign Options with the preset values pre-loaded.
+
+### During an existing campaign
+
+<Steps>
+  <Step title="Open Campaign Options">
+    Go to **Manage Campaign → Campaign Options**.
+  </Step>
+  <Step title="Click 'Load Preset'">
+    Click the **Load Preset** button in the button bar. The preset selection dialog opens, listing all built-in and user presets.
+  </Step>
+  <Step title="Select and apply">
+    Choose a preset from the list and click **Select**. The Campaign Options dialog fields update to reflect the preset's values. The preset's startup values (date, faction, planet) are ignored when loading into an existing campaign — only continuous settings are applied.
+  </Step>
+  <Step title="Review and confirm">
+    Inspect the updated settings across the tabs, make any additional adjustments, and click **OK** to apply everything to the live campaign.
+  </Step>
+</Steps>
+
+## Sharing presets
+
+Preset files are plain XML. To share a preset:
+
+1. Locate the `.xml` file in `userdata/data/campaignPresets/` (or wherever you saved it).
+2. Send the file to the recipient.
+3. The recipient places it in their own `userdata/data/campaignPresets/` directory.
+4. On next launch, the preset appears in their preset list automatically.
+
+<Note>
+Presets include a version stamp matching the MekHQ version they were created in. A preset created in a significantly older version may not load correctly. MekHQ checks compatibility against the last milestone release and will log an error if the preset is too old.
+</Note>
+
+## Preset file format
+
+Presets are XML files with the root element `<campaignPreset version="...">`. The version attribute is set to the MekHQ version at save time.
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<campaignPreset version="0.50.07">
+  <title>My Custom Preset</title>
+  <description>Veteran-level StratCon campaign starting in 3067.</description>
+
+  <!-- Startup values -->
+  <date>3067-01-01</date>
+  <faction>MERC</faction>
+
+  <!-- Continuous values -->
+  <campaignOptions>
+    <!-- ... full CampaignOptions fields ... -->
+  </campaignOptions>
+  <randomSkillPreferences>
+    <!-- ... -->
+  </randomSkillPreferences>
+  <skillTypes>
+    <!-- ... -->
+  </skillTypes>
+  <specialAbilities>
+    <!-- ... -->
+  </specialAbilities>
+</campaignPreset>
+```
+
+You do not need to edit this file by hand — the Create Campaign Preset dialog handles serialization. Direct XML editing is only useful for bulk adjustments or scripted preset generation.
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="Creating a new campaign" icon="flag" href="/campaign-setup/new-campaign">
+    Where to apply a preset during initial campaign setup.
+  </Card>
+  <Card title="Campaign options" icon="sliders" href="/campaign-setup/campaign-options">
+    Full reference for every setting a preset can configure.
+  </Card>
+  <Card title="Against the Bot contracts" icon="crosshairs" href="/guides/missions/against-the-bot">
+    The AtB ruleset that most presets are designed around.
+  </Card>
+  <Card title="StratCon" icon="map" href="/guides/missions/stratcon">
+    The strategic layer enabled by StratCon presets.
+  </Card>
+</CardGroup>

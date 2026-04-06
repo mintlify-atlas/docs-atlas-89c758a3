@@ -1,0 +1,183 @@
+---
+title: "Scenario modifiers reference"
+description: "Reference for all scenario modifier fields used in Against the Bot and StratCon scenario generation."
+---
+
+Scenario modifiers are data-driven additions to generated scenarios that can change force composition, skill levels, terrain, objectives, and more. They are applied during scenario generation — either before or after forces are built — and can benefit or hinder any force involved.
+
+<Info>
+  Scenario modifiers are configured in scenario modifier definition files used by the Against the Bot and StratCon systems. Several modifier fields are defined but not yet fully implemented in the current codebase. Implementation status is noted for each field.
+</Info>
+
+## Modifier fields
+
+<ParamField path="modifierName" type="string">
+  The display name of the modifier shown in scenario modifier dropdowns and the scenario briefing. 
+
+  **Status:** Defined but currently not rendering in UI dropdowns.
+</ParamField>
+
+<ParamField path="additionalBriefingText" type="string">
+  Arbitrary text appended to the scenario briefing when this modifier is active. Use this to give players narrative context for unusual conditions — for example, "Enemy scouts have reported heavy fog in the valley" or "Intel suggests the garrison is already depleted."
+
+  **Status:** Implemented and working.
+</ParamField>
+
+<ParamField path="benefitsPlayer" type="boolean">
+  Indicates whether this modifier is advantageous to the player. Used to balance scenario generation — the system can attempt to apply roughly equal numbers of helpful and harmful modifiers.
+
+  **Status:** Defined, currently unused in generation logic.
+</ParamField>
+
+<ParamField path="blockFurtherEvents" type="boolean">
+  When `true`, no additional modifiers should be processed after this one in the same generation pass. Intended to prevent stacking of modifiers that would conflict or produce absurd results.
+
+  **Status:** Likely not functioning correctly.
+</ParamField>
+
+<ParamField path="eventTiming" type="enum">
+  Controls when during scenario generation this modifier is eligible to be applied. Two values are supported:
+
+  - `PreForceGeneration` — Applied before any forces are generated. Use for modifiers that affect what forces are generated (e.g., force size, composition).
+  - `PostForceGeneration` — Applied after forces are generated. Use for modifiers that affect existing units (e.g., damage, skill adjustments).
+
+  **Status:** Implemented.
+</ParamField>
+
+<ParamField path="eventRecipient" type="enum">
+  Specifies which force or forces this modifier applies to. Valid values:
+
+  - `Player` — The player's own forces.
+  - `Allied` — Allied (attached) forces.
+  - `Opposing` — The opposing force (OpFor).
+  - `Third` — A third-party force (civilians, neutral parties).
+  - `PlanetOwner` — The faction that controls the planet where the scenario takes place.
+
+  **Status:** Implemented for most modifier types.
+</ParamField>
+
+<ParamField path="forceDefinition" type="ScenarioForceTemplate">
+  A complete `ScenarioForceTemplate` definition that is added to the scenario when this modifier is applied. This is the primary mechanism for adding entirely new forces — for example, reinforcements, ambush parties, or civilian units.
+
+  **Status:** Implemented.
+</ParamField>
+
+<ParamField path="skillAdjustment" type="integer">
+  Adjusts the skill rating of all units generated for the `eventRecipient` up to the point where this modifier is applied. Positive values improve skill (harder opponent), negative values reduce it (easier). The adjustment is measured in skill level steps, not raw numbers.
+
+  **Status:** Implemented.
+
+  ```xml
+  <!-- Make all OpFor units one skill level better -->
+  <skillAdjustment>1</skillAdjustment>
+  ```
+</ParamField>
+
+<ParamField path="qualityAdjustment" type="integer">
+  Adjusts the equipment quality of all units generated for the `eventRecipient` from this point forward in generation. Positive values improve equipment quality, negative values degrade it.
+
+  **Status:** Implemented.
+
+  ```xml
+  <!-- Degrade OpFor equipment quality by one level -->
+  <qualityAdjustment>-1</qualityAdjustment>
+  ```
+</ParamField>
+
+<ParamField path="battleDamageIntensity" type="integer">
+  Applies pre-battle damage to all units belonging to the `eventRecipient`. Each unit receives between 1 and `battleDamageIntensity` points of armor damage, distributed randomly across locations. No internal structure damage is applied. Use this to simulate units that have already taken damage before the scenario begins.
+
+  **Status:** Implemented.
+
+  ```xml
+  <!-- OpFor units start with up to 10 points of armor damage -->
+  <battleDamageIntensity>10</battleDamageIntensity>
+  ```
+</ParamField>
+
+<ParamField path="ammoExpenditureIntensity" type="integer">
+  Removes a random amount of ammunition from each unit of the `eventRecipient`, simulating prior combat or supply shortages. The value controls how many ammo bins are randomly drawn down.
+
+  **Status:** Likely not implemented.
+</ParamField>
+
+<ParamField path="unitRemovalCount" type="integer">
+  Removes this many randomly selected units from the `eventRecipient`'s forces before the scenario begins. Use this to represent attrition, desertions, or units diverted elsewhere.
+
+  **Status:** Implemented.
+
+  ```xml
+  <!-- Remove 2 random units from the OpFor -->
+  <unitRemovalCount>2</unitRemovalCount>
+  ```
+</ParamField>
+
+<ParamField path="allowedMapLocations" type="list">
+  Restricts which map terrain types this modifier can be applied on. If the scenario's map does not match any entry in this list, the modifier is skipped. Expected values correspond to terrain/biome categories (urban, forest, desert, etc.).
+
+  **Status:** Not implemented.
+</ParamField>
+
+<ParamField path="useAmbushLogic" type="boolean">
+  When `true`, a random number of units from the `eventRecipient` are hidden at the start of the scenario, simulating an ambush setup. The hidden units deploy from concealed positions.
+
+  **Status:** Implementation status uncertain.
+</ParamField>
+
+<ParamField path="switchSides" type="boolean">
+  Causes units from the `eventRecipient` to defect to the opposing side if they are currently allied with the player. This can be used to simulate treachery, coerced defection, or confused identification.
+
+  **Status:** Implementation status uncertain.
+</ParamField>
+
+<ParamField path="objectives" type="list">
+  One or more `ScenarioObjective` definitions to add to the scenario's objective list. This is the primary way to add custom win/loss conditions via modifiers — such as "destroy the convoy" or "hold the hill for 10 turns."
+
+  **Status:** Implemented.
+</ParamField>
+
+## Example modifier definition
+
+The following is a minimal example of a scenario modifier definition in XML format as used in MekHQ scenario data files:
+
+```xml
+<scenarioModifier>
+    <modifierName>Depleted Garrison</modifierName>
+    <additionalBriefingText>
+        Intel reports the garrison has already seen action this week.
+        Expect reduced numbers and battle-worn equipment.
+    </additionalBriefingText>
+    <benefitsPlayer>true</benefitsPlayer>
+    <eventTiming>PostForceGeneration</eventTiming>
+    <eventRecipient>Opposing</eventRecipient>
+    <skillAdjustment>-1</skillAdjustment>
+    <qualityAdjustment>-1</qualityAdjustment>
+    <battleDamageIntensity>8</battleDamageIntensity>
+    <unitRemovalCount>1</unitRemovalCount>
+</scenarioModifier>
+```
+
+## Implementation status summary
+
+| Field | Implemented |
+|---|---|
+| `modifierName` | Partial (defined, not in dropdowns) |
+| `additionalBriefingText` | Yes |
+| `benefitsPlayer` | No |
+| `blockFurtherEvents` | Uncertain |
+| `eventTiming` | Yes |
+| `eventRecipient` | Yes |
+| `forceDefinition` | Yes |
+| `skillAdjustment` | Yes |
+| `qualityAdjustment` | Yes |
+| `battleDamageIntensity` | Yes |
+| `ammoExpenditureIntensity` | No |
+| `unitRemovalCount` | Yes |
+| `allowedMapLocations` | No |
+| `useAmbushLogic` | Uncertain |
+| `switchSides` | Uncertain |
+| `objectives` | Yes |
+
+<Tip>
+  When creating custom scenario modifiers, focus on the implemented fields for reliable results. Fields marked as uncertain or not implemented may be silently ignored during scenario generation.
+</Tip>

@@ -1,0 +1,179 @@
+---
+title: "Maintenance and repairs"
+description: "Understand how the maintenance cycle works, repair combat damage, manage your tech workforce, and refit units with new equipment."
+---
+
+The **Repair** tab is where you manage all technical work on your units. Damage sustained in scenarios, parts destroyed by failed maintenance checks, and equipment changes all flow through this interface. Assigning the right technician to the right job — and keeping up with routine maintenance — is essential to keeping your force combat-ready.
+
+## The Repair tab
+
+The Repair tab is split into two main areas:
+
+- **Unit list (left panel)** — Displays all units that currently have outstanding repair tasks or are undergoing a refit. Units with no pending work do not appear here.
+- **Task list (right panel)** — Shows every individual repair, replacement, salvage, or refit task for the selected unit, along with the assigned tech, estimated time, and target number.
+
+Select a unit on the left to see its work queue on the right. You can assign or reassign techs to individual tasks from the task list.
+
+## How maintenance works
+
+MekHQ runs a maintenance cycle for every unit that has a tech assigned. The cycle operates as follows:
+
+1. **Cycle timer** — Each unit tracks how many days have passed since its last maintenance check. The cycle length (in days) is set in Campaign Options under **Maintenance Cycle Days**.
+2. **Tech time** — When a unit's cycle is due, MekHQ deducts the required minutes from the assigned tech's daily work time. If the tech does not have enough time remaining, maintenance is deferred.
+3. **Maintenance roll** — A 2d6 roll is made for each part on the unit against a target number derived from the tech's skill level (and any applicable modifiers). The margin of success or failure determines whether part quality improves, stays the same, or degrades.
+4. **Part damage** — A sufficiently bad roll can damage or destroy a part outright. Destroyed parts are removed from the unit and must be replaced from the warehouse or purchased.
+
+<AccordionGroup>
+  <Accordion title="Maintenance modifiers">
+    The maintenance target number is affected by several factors:
+
+    - **Tech skill** — The base target number equals the tech's skill value in the relevant technical specialty. Higher skill means a lower target number (easier roll).
+    - **Era modifier** — If era modifiers are enabled, a faction-based penalty is added to reflect the scarcity of technical knowledge in certain eras.
+    - **Planetary conditions** — When maintaining units on a planet without a facility (field conditions), low gravity, high gravity, vacuum, tainted atmospheres, and extreme temperatures all add penalties. The Zero-G Operations skill can offset gravity penalties.
+    - **Shorthanded modifier** — If a tech does not have enough assistant techs (AsTechs) available to help, a shorthanded penalty is applied.
+    - **Extra time** — Spending additional time (x2, x3, or x4 the normal duration) reduces the target number by 1 per multiplier step above 1.
+    - **Unpaid maintenance** — If your campaign cannot afford to pay the maintenance cost (when **Pay for Maintenance** is enabled), a +1 penalty is added to every check.
+  </Accordion>
+  <Accordion title="Maintenance cycle scheduling">
+    MekHQ automatically schedules maintenance across a tech's assigned units to avoid overloading any single day. The scheduler:
+
+    - Sorts units by shortest maintenance time first to maximize the number of units serviced per cycle.
+    - Backfills overloaded days to the nearest earlier day that has remaining tech capacity.
+    - Flags units as **unable to maintain** when no day in the schedule has sufficient minutes, and reports this in the daily log.
+    - Applies a x4 day multiplier to scheduled intervals when the campaign has no active contract, since field maintenance progresses more slowly between deployments.
+  </Accordion>
+  <Accordion title="Part quality and the quality scale">
+    Each part tracks its own quality rating (A through F). The maintenance roll can shift quality up or down:
+
+    - A roll that beats the target by a large margin may improve quality by one step.
+    - A roll that misses the target by a moderate margin may reduce quality by one step.
+    - A roll that misses badly may both reduce quality **and** damage the part.
+
+    Unit overall quality is the aggregate of all its parts. Improving quality requires sustained good maintenance by skilled techs.
+  </Accordion>
+</AccordionGroup>
+
+<Warning>
+Neglecting maintenance — either by leaving units without a tech assigned or by running out of tech time — causes parts to accumulate quality penalties. Over time, this increases the risk of parts being destroyed during the next check, which will require replacements and additional repair time.
+</Warning>
+
+## Repairing damage
+
+When a unit takes damage in a scenario, its damaged parts appear in the task list on the Repair tab. Repairs follow this workflow:
+
+<Steps>
+  <Step title="Select the damaged unit">
+    Open the Repair tab and click the unit in the unit list. All outstanding repair tasks appear in the task panel on the right, including the part name, the type of work required, estimated minutes, and the target number.
+  </Step>
+  <Step title="Assign a technician">
+    Click a task and use the tech assignment control to select an available technician. Only techs with the correct skill (Mech Tech, Aero Tech, Vehicle Tech, etc.) and enough remaining minutes appear as options.
+  </Step>
+  <Step title="Set work time (optional)">
+    You can allocate extra time (x2, x3, or x4) to a repair task. Extra time reduces the target number by 1 per multiplier step, increasing the chance of a clean repair and reducing the risk of a botched job.
+  </Step>
+  <Step title="Advance the day">
+    When you advance the in-game day, all assigned techs perform their queued tasks. Results are reported in the daily log — successful repairs restore the part to service, while failures may leave the part damaged or destroyed.
+  </Step>
+  <Step title="Check for missing parts">
+    If a repair task requires a replacement part that is not in the warehouse, it appears as **waiting on parts**. You must acquire the part (through purchase, salvage, or transfer) before the task can proceed.
+  </Step>
+</Steps>
+
+## Tech skill and repair quality
+
+A technician's skill level directly affects both the difficulty of repair tasks and the quality of the outcome:
+
+- **Target number** — The repair target number is derived from the tech's skill value. A Green tech may roll at TN 8 while a Veteran rolls at TN 5 for the same task.
+- **Botched repairs** — A very bad roll can leave the repaired part at a lower quality than before, or damage it further.
+- **Rush jobs** — Assigning a task with less than the full time allowance increases the target number, raising the risk of a botched repair.
+
+<Info>
+Techs gain experience from performing repair work, which can improve their skill over time if experience gain is enabled in Campaign Options.
+</Info>
+
+## Repair priorities and work queue
+
+When multiple tasks are queued for a tech, MekHQ processes them in the order they appear in the task list. You can reorder tasks by dragging them, or use filters to show only certain task types (repairs, salvage, pod changes).
+
+Tasks that cannot proceed — because the required part is missing, the tech lacks the skill, or the unit is currently deployed — are shown with an indicator and skipped during daily processing.
+
+## Salvaging parts
+
+When a unit is too heavily damaged to be worth repairing, or when you want to strip a captured unit for components, you can salvage it. Right-click the unit in the Hangar tab and select **Salvage Unit**. MekHQ will:
+
+1. Attempt to remove each surviving part and transfer it to the warehouse as a spare.
+2. Parts that were destroyed in combat are not recovered.
+3. Parts at very low quality may be discarded rather than warehoused depending on campaign settings.
+
+Salvage is also performed on battlefield prizes after a scenario — any units listed as salvage in the scenario resolution screen will have their parts stripped and added to your warehouse automatically.
+
+## Refitting units
+
+A refit changes a unit's equipment loadout — swapping weapons, adding or removing jump jets, changing armor types, and so on. Refits require MegaMekLab to design the new configuration.
+
+<Steps>
+  <Step title="Design the new configuration in MegaMekLab">
+    Open MegaMekLab and build or modify the unit variant you want. Save the file in the standard MegaMek unit format (`.mtf` for Mechs, `.blk` for vehicles and aerospace).
+  </Step>
+  <Step title="Initiate the refit in MekHQ">
+    Right-click the unit in the Hangar tab and select **Refit Unit**. A file chooser dialog opens. Navigate to the saved MegaMekLab file and select it.
+  </Step>
+  <Step title="Review the refit plan">
+    MekHQ compares the current configuration with the target configuration and generates a list of parts to remove, add, and modify, along with an estimated time and cost.
+  </Step>
+  <Step title="Assign a technician and start the refit">
+    Assign a technician to oversee the refit. The unit enters **Refitting** status and is unavailable for deployment until the work is complete.
+  </Step>
+  <Step title="Advance days until complete">
+    Refit tasks are processed each day as tech time allows. The Repair tab shows progress. When all tasks are finished, the unit returns to service with its new configuration.
+  </Step>
+</Steps>
+
+<Warning>
+A unit undergoing a refit cannot be deployed. Plan refits during periods of low operational tempo to avoid leaving your force short-handed.
+</Warning>
+
+## Maintenance settings reference
+
+Key campaign options that affect maintenance and repairs:
+
+<AccordionGroup>
+  <Accordion title="Check maintenance">
+    Enables the maintenance cycle. When disabled, units never require maintenance checks and parts do not degrade.
+  </Accordion>
+  <Accordion title="Maintenance cycle days">
+    The number of in-game days between mandatory maintenance checks. Shorter cycles mean more frequent rolls and greater risk of part degradation.
+  </Accordion>
+  <Accordion title="Pay for maintenance">
+    When enabled, each maintenance check deducts a cost from campaign funds. If funds are insufficient, a penalty is applied to all maintenance rolls.
+  </Accordion>
+  <Accordion title="Use unofficial maintenance rules">
+    Reduces the severity of maintenance failures. With this enabled, even very bad rolls are less likely to damage or destroy parts outright.
+  </Accordion>
+  <Accordion title="Use era modifiers">
+    Adds a faction and era-based penalty to maintenance rolls, reflecting how difficult it is to maintain advanced technology in earlier eras or for factions with limited technical access.
+  </Accordion>
+  <Accordion title="Use planetary modifiers">
+    Applies environmental penalties (gravity, atmosphere, temperature) to field maintenance when the campaign is located on a planet without a proper facility.
+  </Accordion>
+  <Accordion title="Log maintenance">
+    Records each maintenance report to the application log. Useful for troubleshooting or reviewing the history of a particular unit's maintenance performance.
+  </Accordion>
+</AccordionGroup>
+
+## Related pages
+
+<CardGroup cols={2}>
+  <Card title="The hangar" icon="warehouse" href="guides/units/hangar">
+    Unit list, crew assignment, mothballing, and removing units from service.
+  </Card>
+  <Card title="Parts and warehouse" icon="boxes-stacked" href="guides/units/parts-and-warehouse">
+    Managing spare parts needed for repairs and refits.
+  </Card>
+  <Card title="Personnel overview" icon="users" href="guides/personnel/overview">
+    Technician skills, experience, and workforce management.
+  </Card>
+  <Card title="Campaign options reference" icon="sliders" href="reference/campaign-options-reference">
+    Full reference for all campaign configuration settings.
+  </Card>
+</CardGroup>

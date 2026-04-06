@@ -1,0 +1,168 @@
+---
+title: "Contributing to MekHQ"
+description: "How to report bugs, submit pull requests, and contribute code or assets to the MekHQ project."
+---
+
+MekHQ is a community-driven open-source project maintained by volunteers. Contributions of all kinds are welcome — bug reports, code changes, data improvements, and documentation. This page explains how to get involved.
+
+<CardGroup cols={2}>
+  <Card title="Report a bug" icon="bug" href="reference/contributing">
+    Found something broken? Open a GitHub issue with details so the team can investigate.
+  </Card>
+  <Card title="Submit a pull request" icon="code-pull-request" href="reference/contributing">
+    Fixed a bug or added a feature? Follow the PR workflow to get your changes reviewed and merged.
+  </Card>
+  <Card title="Join the community" icon="discord" href="reference/contributing">
+    Chat with developers and players on the MegaMek Discord server at discord.gg/megamek.
+  </Card>
+  <Card title="Read the build guide" icon="hammer" href="reference/building-from-source">
+    Need to set up a local development environment? Start with the build guide.
+  </Card>
+</CardGroup>
+
+## Code of conduct
+
+All contributors are expected to follow the [Contributor Covenant Code of Conduct](https://github.com/MegaMek/mekhq/blob/master/CODE_OF_CONDUCT.md). In summary:
+
+- Be respectful and constructive.
+- Harassment, trolling, or personal attacks are not tolerated.
+- Accept responsibility for your mistakes and learn from them.
+- Focus on what is best for the community.
+
+Violations can be reported to the maintainers at **megamekteam@gmail.com**. All reports are reviewed confidentially and promptly.
+
+## Reporting bugs
+
+<Steps>
+  <Step title="Check for existing reports">
+    Search the [open issues](https://github.com/MegaMek/mekhq/issues) on GitHub before filing a new one. If your bug is already reported, add any new information as a comment rather than opening a duplicate.
+  </Step>
+  <Step title="Collect relevant information">
+    Before filing, gather:
+    - Your MekHQ version (shown in the title bar or **Help → About**).
+    - Your Java version (`java -version` in a terminal).
+    - Your operating system and version.
+    - The full text of any error message or stack trace from the MekHQ log files (`MekHQ/logs/`).
+    - Steps to reproduce the issue reliably, if possible.
+  </Step>
+  <Step title="Open a GitHub issue">
+    Go to [github.com/MegaMek/mekhq/issues](https://github.com/MegaMek/mekhq/issues) and click **New Issue**. Select the **Bug Report** template and fill in all sections. The template asks for:
+    - A description of the expected vs. actual behavior.
+    - Steps to reproduce.
+    - Logs and version information.
+  </Step>
+</Steps>
+
+<Info>
+  For feature requests, use the **Request for Enhancement** issue template instead. Enhancement requests are triaged separately from bugs.
+</Info>
+
+## Submitting a pull request
+
+<Steps>
+  <Step title="Fork and clone">
+    Fork the [MekHQ repository](https://github.com/MegaMek/mekhq) on GitHub. Clone your fork locally:
+
+    ```bash
+    git clone https://github.com/YOUR_USERNAME/mekhq.git
+    ```
+
+    Set up the full three-repository workspace as described in the [building from source](/reference/building-from-source) guide.
+  </Step>
+  <Step title="Create a branch">
+    Work on a dedicated branch rather than directly on `master`:
+
+    ```bash
+    git checkout -b fix/my-bug-description
+    ```
+
+    Use descriptive branch names: `fix/`, `feature/`, or `refactor/` prefixes help reviewers understand the intent at a glance.
+  </Step>
+  <Step title="Make your changes">
+    Write your code following the project's style guide (see below). Run tests before committing:
+
+    ```bash
+    ./gradlew test
+    ```
+
+    Ensure the build passes with no new failures.
+  </Step>
+  <Step title="Commit your changes">
+    Write clear commit messages. A good commit message describes *what* changed and *why*:
+
+    ```
+    Fix NPE when loading campaign with missing contract market
+
+    CampaignOptions.getContractMarketMethod() was returning null
+    when loading older save files that predate the field. Added
+    a null check with a fallback to the default value.
+    ```
+  </Step>
+  <Step title="Open a pull request">
+    Push your branch to your fork and open a pull request against the `master` branch of the main MekHQ repository.
+
+    In the PR description:
+    - Summarize what the change does.
+    - Reference any related issues with `Fixes #123` or `Closes #456`.
+    - Note any testing you have done.
+    - Flag any areas of the code you are uncertain about.
+  </Step>
+  <Step title="Respond to review feedback">
+    Maintainers will review your PR and may request changes. Address feedback in new commits — do not force-push to rewrite history on a PR that is under review, as this makes it harder for reviewers to see what changed.
+  </Step>
+</Steps>
+
+## Coding style
+
+MekHQ follows a two-layer style standard:
+
+<AccordionGroup>
+  <Accordion title="EditorConfig">
+    The repository root contains an `.editorconfig` file that your IDE should detect automatically. It sets:
+
+    - **Encoding:** UTF-8
+    - **Line endings:** LF (Unix-style)
+    - **Indentation:** 4 spaces (no tabs)
+    - **Line length:** 120 characters
+
+    Enable EditorConfig support in your IDE:
+    - **IntelliJ:** Settings → Editor → Code Style → Enable EditorConfig support
+    - **VS Code:** Install the EditorConfig extension
+    - **Eclipse:** Install the Eclipse EditorConfig plugin
+  </Accordion>
+  <Accordion title="Google Java Style Guide">
+    For everything not covered by EditorConfig, MekHQ follows the [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html). Key points:
+
+    - Class names in `UpperCamelCase`
+    - Method and variable names in `lowerCamelCase`
+    - Constants in `UPPER_SNAKE_CASE`
+    - One top-level class per file
+    - Braces required for all control structures, even single-line bodies
+    - Javadoc on all public classes and methods
+
+    When in doubt, follow the style of the surrounding code.
+  </Accordion>
+</AccordionGroup>
+
+## Licensing
+
+MekHQ uses a dual-license model. By contributing, you agree that your contributions are licensed under the same terms:
+
+| Content | License |
+|---|---|
+| Source code (`.java`, `.gradle`, scripts) | [GNU General Public License v3.0 (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html) |
+| Game data, artwork, and non-code assets | [Creative Commons Attribution-NonCommercial 4.0 (CC-BY-NC-4.0)](https://creativecommons.org/licenses/by-nc/4.0/) |
+
+<Warning>
+  Do not submit content derived from copyrighted BattleTech source material without confirming that it is permissible under the relevant IP agreements. MegaMek operates under Microsoft's Game Content Usage Rules for electronic games.
+</Warning>
+
+## Where to get help
+
+If you have a question that isn't answered here or in the issue tracker, the Discord server is the fastest way to reach the development team and the broader community:
+
+**Discord:** [discord.gg/megamek](https://discord.gg/megamek)
+
+The server has channels for development discussion, bug triage, and general MekHQ play questions. Introduce yourself and describe what you are working on — contributors are generally happy to give guidance.
+
+You can also read the full contributor list and the project history in [CONTRIBUTORS.md](https://github.com/MegaMek/mekhq/blob/master/CONTRIBUTORS.md) on GitHub.

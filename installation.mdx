@@ -1,0 +1,164 @@
+---
+title: "Installation"
+description: "Download and run MekHQ on Windows, macOS, or Linux."
+---
+
+## System requirements
+
+| Requirement | Minimum |
+|-------------|---------|
+| Java | **17 or later** (required) |
+| Operating system | Windows 10+, macOS 11+, or a modern Linux distribution |
+| RAM | 2 GB available (4 GB recommended) |
+| Disk space | ~500 MB for a full installation |
+
+<Warning>
+  **Java 17 is required.** This is the single most common cause of startup failures. MekHQ will not run on Java 8, 11, or any version below 17. Check your Java version before downloading.
+
+  ```bash
+  java -version
+  ```
+
+  The output should show `version "17"` or higher. If it does not, install a current JDK before proceeding.
+</Warning>
+
+## Download
+
+MekHQ releases are distributed as ZIP archives on GitHub. Each release includes MegaMek and MegaMekLab bundled together.
+
+<Steps>
+  <Step title="Go to the releases page">
+    Open [https://github.com/MegaMek/mekhq/releases](https://github.com/MegaMek/mekhq/releases) in your browser.
+  </Step>
+  <Step title="Choose a release">
+    The latest stable release is listed first. Download the ZIP file for your platform:
+
+    - `MekHQ-VERSION-windows.zip` — Windows
+    - `MekHQ-VERSION-mac.tar.gz` — macOS
+    - `MekHQ-VERSION-unix.tar.gz` — Linux
+
+    If you want the most recent features (and are comfortable with potential instability), milestone releases are also available.
+  </Step>
+  <Step title="Extract the archive">
+    Extract the downloaded file to a directory of your choice. Avoid paths that contain spaces, or that require administrator privileges to write to (such as `C:\Program Files` on Windows).
+  </Step>
+</Steps>
+
+## Running MekHQ
+
+<Tabs>
+  <Tab title="Windows">
+    <Steps>
+      <Step title="Open the extracted folder">
+        Navigate to the folder you extracted the ZIP into.
+      </Step>
+      <Step title="Run the launcher">
+        Double-click `MekHQ.exe` or `MekHQ.bat` to start the application.
+
+        If nothing happens or you see an error, right-click `MekHQ.bat` and select **Open with → Command Prompt** to see the error output.
+      </Step>
+      <Step title="Verify Java if the launcher fails">
+        Open a Command Prompt and run:
+
+        ```cmd
+        java -version
+        ```
+
+        If this command is not found, or reports a version below 17, download and install [Adoptium Temurin 17](https://adoptium.net/) and try again.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="macOS">
+    <Steps>
+      <Step title="Open the extracted folder">
+        Navigate to the folder you extracted the archive into.
+      </Step>
+      <Step title="Run the launcher">
+        Double-click `MekHQ.command`, or open Terminal and run:
+
+        ```bash
+        ./MekHQ.command
+        ```
+
+        If macOS blocks the file because it is from an unidentified developer, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+      </Step>
+      <Step title="Verify Java if the launcher fails">
+        Open Terminal and run:
+
+        ```bash
+        java -version
+        ```
+
+        If the version is below 17, install [Adoptium Temurin 17](https://adoptium.net/) for macOS and try again.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Linux">
+    <Steps>
+      <Step title="Make the launcher executable">
+        Open a terminal in the extracted directory and run:
+
+        ```bash
+        chmod +x MekHQ.sh
+        ```
+      </Step>
+      <Step title="Run the launcher">
+        ```bash
+        ./MekHQ.sh
+        ```
+
+        Alternatively, run MekHQ directly with Java:
+
+        ```bash
+        java -jar MekHQ.jar
+        ```
+      </Step>
+      <Step title="Verify Java if the launcher fails">
+        ```bash
+        java -version
+        ```
+
+        If the version is below 17, install OpenJDK 17 using your distribution's package manager:
+
+        ```bash
+        # Debian / Ubuntu
+        sudo apt install openjdk-17-jdk
+
+        # Fedora / RHEL
+        sudo dnf install java-17-openjdk
+        ```
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## Common issues
+
+<AccordionGroup>
+  <Accordion title="MekHQ does not start at all">
+    The most common cause is a missing or incompatible Java installation. Run `java -version` in your terminal. If you get "command not found" or a version below 17, install [Adoptium Temurin 17](https://adoptium.net/) and retry.
+  </Accordion>
+  <Accordion title="'Unable to find main class' error">
+    This usually means the archive was not fully extracted, or the JAR files are missing. Delete the extracted folder and extract the ZIP again, ensuring the extraction completes without errors.
+  </Accordion>
+  <Accordion title="Application opens but crashes immediately">
+    Check the `logs/` directory inside the MekHQ folder for a file named `mekhq.log`. The last few lines will usually describe the error. Bring this log to the [Discord](https://discord.gg/megamek) if you need help diagnosing it.
+  </Accordion>
+  <Accordion title="macOS says the app is from an unidentified developer">
+    Go to **System Settings → Privacy & Security** and click **Open Anyway** next to the blocked item. You may need to do this once for MekHQ and once for MegaMek.
+  </Accordion>
+  <Accordion title="Out of memory errors">
+    MekHQ loads a large amount of BattleTech data at startup. If you see `OutOfMemoryError` in the logs, increase the Java heap size by editing the launcher script and adding `-Xmx2g` (for 2 GB) to the Java arguments.
+  </Accordion>
+</AccordionGroup>
+
+## What's next
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="bolt" href="/quickstart">
+    Get from installation to your first battle in minutes.
+  </Card>
+  <Card title="Building from source" icon="code" href="/reference/building-from-source">
+    Compile MekHQ yourself from the GitHub repository.
+  </Card>
+</CardGroup>
